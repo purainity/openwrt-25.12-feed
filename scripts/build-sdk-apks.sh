@@ -58,13 +58,13 @@ git clone --depth=1 https://github.com/sirpdboy/luci-app-ddns-go.git "$CUSTOM_DI
 mv "$CUSTOM_DIR/_ddnsgo/luci-app-ddns-go" "$CUSTOM_DIR/luci-app-ddns-go"
 rm -rf "$CUSTOM_DIR/_ddnsgo"
 
-echo "==> 2. 仅初始化 base 与 luci-base（避免把 packages feed 的 syncthing/rclone/zerotier 等官方核心拉入重编）"
+echo "==> 2. 仅初始化 base 与必要的 luci 基础包（避免把 packages feed 的 syncthing/rclone 等官方核心拉入重编）"
 cd "$SDK_DIR"
 ./scripts/feeds update base luci
 ./scripts/feeds install -a -p base
-./scripts/feeds install luci-base
+./scripts/feeds install luci-base luci-lib-nixio luci-lib-jsonc luci-lib-ip
 
-# 创建最小化 .config（不启用 ALL，开启 zh_Hans 自动产出全部中文语言包）
+# 创建最小化 .config：关闭 ALL，显式以 =m 选中全部自定义包及中文语言包
 cat > .config <<'EOF'
 CONFIG_TARGET_x86=y
 CONFIG_TARGET_x86_64=y
@@ -73,8 +73,28 @@ CONFIG_LUCI_LANG_zh_Hans=y
 # CONFIG_ALL is not set
 # CONFIG_ALL_NONSHARED is not set
 # CONFIG_ALL_KMODS is not set
+CONFIG_PACKAGE_luci-app-syncthing=m
+CONFIG_PACKAGE_luci-i18n-syncthing-zh-cn=m
+CONFIG_PACKAGE_luci-app-rclone=m
+CONFIG_PACKAGE_luci-i18n-rclone-zh-cn=m
+CONFIG_PACKAGE_luci-app-poweroffdevice=m
+CONFIG_PACKAGE_luci-i18n-poweroffdevice-zh-cn=m
+CONFIG_PACKAGE_luci-app-zerotier=m
+CONFIG_PACKAGE_luci-i18n-zerotier-zh-cn=m
+CONFIG_PACKAGE_luci-app-socat=m
+CONFIG_PACKAGE_luci-i18n-socat-zh-cn=m
+CONFIG_PACKAGE_luci-app-cloudflared=m
+CONFIG_PACKAGE_lucky=m
+CONFIG_PACKAGE_luci-app-lucky=m
+CONFIG_PACKAGE_luci-i18n-lucky-zh-cn=m
+CONFIG_PACKAGE_ddns-go=m
+CONFIG_PACKAGE_luci-app-ddns-go=m
+CONFIG_PACKAGE_luci-i18n-ddns-go-zh-cn=m
 EOF
 make defconfig
+
+echo "==> 校验自定义包已在 .config 中处于 =m 状态"
+grep -E '^CONFIG_PACKAGE_(luci-app-syncthing|luci-app-rclone|luci-app-poweroffdevice|luci-app-zerotier|luci-app-socat|luci-app-cloudflared|lucky|luci-app-lucky|ddns-go|luci-app-ddns-go|luci-i18n-(syncthing|rclone|poweroffdevice|zerotier|socat|lucky|ddns-go)-zh-cn)=' .config || true
 
 BUILD_TARGETS=(
   "package/custom-feed/luci-app-syncthing"

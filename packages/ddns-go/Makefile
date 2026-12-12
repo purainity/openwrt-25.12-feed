@@ -19,7 +19,7 @@ define Package/ddns-go
   SUBMENU:=IP Addresses and Names
   TITLE:=DDNS-GO (official prebuilt binary)
   URL:=https://github.com/jeessy2/ddns-go
-  DEPENDS:=@x86_64 +ca-bundle
+  DEPENDS:=@TARGET_x86_64 +ca-bundle
 endef
 
 define Package/ddns-go/description
