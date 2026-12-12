@@ -58,8 +58,10 @@ for f in "${RAW_FILES[@]}"; do
   echo "  $(basename "$f") -> $canon"
 done
 
-echo "==> 2. 统一使用仓库 EC 私钥为每个 APK 重签名 (apk adbsign)"
-"$APK_BIN" adbsign --allow-untrusted --reset-signatures --sign-key "$KEY_FILE" "$PKG_DIR"/*.apk
+echo "==> 2. 统一使用仓库 EC 私钥逐个为每个 APK 重签名 (apk adbsign)"
+for f in "$PKG_DIR"/*.apk; do
+  "$APK_BIN" adbsign --allow-untrusted --reset-signatures --sign-key "$KEY_FILE" "$f"
+done
 
 echo "==> 3. 生成签名索引 packages.adb (apk mkndx)"
 (
