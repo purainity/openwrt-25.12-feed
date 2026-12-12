@@ -58,13 +58,11 @@ git clone --depth=1 https://github.com/sirpdboy/luci-app-ddns-go.git "$CUSTOM_DI
 mv "$CUSTOM_DIR/_ddnsgo/luci-app-ddns-go" "$CUSTOM_DIR/luci-app-ddns-go"
 rm -rf "$CUSTOM_DIR/_ddnsgo"
 
-echo "==> 2. 更新并安装 SDK 全部 feeds（确保 base/ucode、luci、packages 依赖完整）"
+echo "==> 2. 仅初始化 base 与 luci-base（避免把 packages feed 的 syncthing/rclone/zerotier 等官方核心拉入重编）"
 cd "$SDK_DIR"
-./scripts/feeds update -a
-./scripts/feeds install -a
-
-# 规避上游 luci-app-weechat 的 Kconfig 递归依赖告警
-rm -rf package/feeds/luci/luci-app-weechat
+./scripts/feeds update base luci
+./scripts/feeds install -a -p base
+./scripts/feeds install luci-base
 
 # 创建最小化 .config（不启用 ALL，开启 zh_Hans 自动产出全部中文语言包）
 cat > .config <<'EOF'
