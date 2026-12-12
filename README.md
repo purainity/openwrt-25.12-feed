@@ -18,7 +18,7 @@
 - **安全网页关机**：`luci-app-poweroffdevice` + 中文包（`sirpdboy/luci-app-poweroffdevice`，纯 JS + ubus）
 - **ZeroTier 纯 JS 界面**：`luci-app-zerotier` + 中文包（`rabbitrogi/luci-app-zerotier`，搭配官方源 `zerotier` 核心）
 - **Socat 纯 JS 界面**：`luci-app-socat` + 中文包（`sbwml/openwrt_pkgs`，纯 JS + procd，搭配官方源 `socat` 核心）
-- **Cloudflared 增强纯 JS 界面**：`luci-app-cloudflared`（`Lancenas/luci-app-cloudflared`，支持 Token/YAML/状态/一键升级）
+- **Cloudflared 增强纯 JS 界面**：`luci-app-cloudflared` + 中文包（本仓库维护，100% 兼容官方 `cloudflared` 核心，零文件冲突；支持实时状态与版本号、Token/YAML 双模式、全参数配置、在线 YAML 编辑器与实时日志查看）
 - **Syncthing 极简纯 JS 界面**：`luci-app-syncthing` + 中文包（本仓库维护，控制官方源 `syncthing` 启停、目录与 `:8384` WebUI 跳转）
 - **Rclone 极简纯 JS 界面**：`luci-app-rclone` + 中文包（本仓库维护，控制官方源 `rclone` / `rclone-config` / `rclone-webui-react` 与 `:5572` WebUI 跳转）
 
@@ -69,6 +69,6 @@ apk update
 - 安装覆盖官方源的增强同名包（加上 `@custom` 锁定源）：
   ```sh
   apk add adguardhome luci-app-adguardhome@custom luci-i18n-adguardhome-zh-cn@custom
-  apk add cloudflared luci-app-cloudflared@custom
+  apk add cloudflared luci-app-cloudflared@custom luci-i18n-cloudflared-zh-cn@custom
   ```
 - 保留配置升级固件时，可将 `/etc/apk/keys/custom-25.12-feed.pem` 加入 `/etc/sysupgrade.conf` 一并备份。

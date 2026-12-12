@@ -20,9 +20,10 @@ CUSTOM_DIR="$SDK_DIR/package/custom-feed"
 rm -rf "$CUSTOM_DIR"
 mkdir -p "$CUSTOM_DIR"
 
-# 1) 本仓库自维护包：luci-app-syncthing, luci-app-rclone, ddns-go (官方二进制封装)
+# 1) 本仓库自维护包：luci-app-syncthing, luci-app-rclone, luci-app-cloudflared, ddns-go (官方二进制封装)
 cp -a "$REPO_ROOT/packages/luci-app-syncthing" "$CUSTOM_DIR/"
 cp -a "$REPO_ROOT/packages/luci-app-rclone" "$CUSTOM_DIR/"
+cp -a "$REPO_ROOT/packages/luci-app-cloudflared" "$CUSTOM_DIR/"
 cp -a "$REPO_ROOT/packages/ddns-go" "$CUSTOM_DIR/"
 
 # 自动探测 ddns-go 最新版本号
@@ -44,16 +45,13 @@ git -C "$CUSTOM_DIR/_sbwml" sparse-checkout set luci-app-socat
 mv "$CUSTOM_DIR/_sbwml/luci-app-socat" "$CUSTOM_DIR/luci-app-socat"
 rm -rf "$CUSTOM_DIR/_sbwml"
 
-# 5) Lancenas/luci-app-cloudflared (纯 JS 增强三页管理 + 一键升级)
-git clone --depth=1 https://github.com/Lancenas/luci-app-cloudflared.git "$CUSTOM_DIR/luci-app-cloudflared"
-
-# 6) gdy666/luci-app-lucky (lucky v3 官方最新预编译二进制 + 纯 JS LuCI)
+# 5) gdy666/luci-app-lucky (lucky v3 官方最新预编译二进制 + 纯 JS LuCI)
 git clone --depth=1 https://github.com/gdy666/luci-app-lucky.git "$CUSTOM_DIR/_lucky"
 mv "$CUSTOM_DIR/_lucky/lucky" "$CUSTOM_DIR/lucky"
 mv "$CUSTOM_DIR/_lucky/luci-app-lucky" "$CUSTOM_DIR/luci-app-lucky"
 rm -rf "$CUSTOM_DIR/_lucky"
 
-# 7) sirpdboy/luci-app-ddns-go (纯 JS DDNS-GO 界面，配合官方二进制 ddns-go 包)
+# 6) sirpdboy/luci-app-ddns-go (纯 JS DDNS-GO 界面，配合官方二进制 ddns-go 包)
 git clone --depth=1 https://github.com/sirpdboy/luci-app-ddns-go.git "$CUSTOM_DIR/_ddnsgo"
 mv "$CUSTOM_DIR/_ddnsgo/luci-app-ddns-go" "$CUSTOM_DIR/luci-app-ddns-go"
 rm -rf "$CUSTOM_DIR/_ddnsgo"
@@ -84,6 +82,7 @@ CONFIG_PACKAGE_luci-i18n-zerotier-zh-cn=m
 CONFIG_PACKAGE_luci-app-socat=m
 CONFIG_PACKAGE_luci-i18n-socat-zh-cn=m
 CONFIG_PACKAGE_luci-app-cloudflared=m
+CONFIG_PACKAGE_luci-i18n-cloudflared-zh-cn=m
 CONFIG_PACKAGE_lucky=m
 CONFIG_PACKAGE_luci-app-lucky=m
 CONFIG_PACKAGE_luci-i18n-lucky-zh-cn=m
@@ -94,7 +93,7 @@ EOF
 make defconfig
 
 echo "==> 校验自定义包已在 .config 中处于 =m 状态"
-grep -E '^CONFIG_PACKAGE_(luci-app-syncthing|luci-app-rclone|luci-app-poweroffdevice|luci-app-zerotier|luci-app-socat|luci-app-cloudflared|lucky|luci-app-lucky|ddns-go|luci-app-ddns-go|luci-i18n-(syncthing|rclone|poweroffdevice|zerotier|socat|lucky|ddns-go)-zh-cn)=' .config || true
+grep -E '^CONFIG_PACKAGE_(luci-app-syncthing|luci-app-rclone|luci-app-poweroffdevice|luci-app-zerotier|luci-app-socat|luci-app-cloudflared|lucky|luci-app-lucky|ddns-go|luci-app-ddns-go|luci-i18n-(syncthing|rclone|poweroffdevice|zerotier|socat|cloudflared|lucky|ddns-go)-zh-cn)=' .config || true
 
 BUILD_TARGETS=(
   "package/custom-feed/luci-app-syncthing"
