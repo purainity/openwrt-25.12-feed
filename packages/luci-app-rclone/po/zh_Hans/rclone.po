@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
+
+msgid "Rclone"
+msgstr "Rclone 网盘同步"
+
+msgid "Cloud storage sync and mount tool. Manage Rclone RCD daemon and WebUI access here."
+msgstr "多云盘同步与 FUSE 挂载工具。在此控制 Rclone RCD 守护进程与 WebUI 网页管理。"
+
+msgid "General Settings"
+msgstr "基本设置"
+
+msgid "Service Status"
+msgstr "运行状态"
+
+msgid "Rclone RUNNING"
+msgstr "Rclone 运行中"
+
+msgid "Rclone NOT RUNNING"
+msgstr "Rclone 未运行"
+
+msgid "Open WebUI"
+msgstr "打开管理界面"
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "WebUI & Config"
+msgstr "WebUI 与配置"
+
+msgid "Listen Scope"
+msgstr "监听范围"
+
+msgid "Local only (127.0.0.1)"
+msgstr "仅本机 (127.0.0.1)"
+
+msgid "LAN Address"
+msgstr "局域网 (LAN)"
+
+msgid "All Interfaces (0.0.0.0)"
+msgstr "全部地址 (0.0.0.0)"
+
+msgid "WebUI Port"
+msgstr "WebUI 端口"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Config File Path"
+msgstr "配置文件路径"
+
+msgid "Proxy Settings"
+msgstr "代理设置"
+
+msgid "Enable Proxy"
+msgstr "启用代理"
+
+msgid "Proxy Address"
+msgstr "代理地址"
+
+msgid "Logging"
+msgstr "日志设置"
+
+msgid "Log File Path"
+msgstr "日志路径"

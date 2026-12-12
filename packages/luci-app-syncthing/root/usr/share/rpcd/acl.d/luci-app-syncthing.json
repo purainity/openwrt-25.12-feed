@@ -1,0 +1,14 @@
+{
+	"luci-app-syncthing": {
+		"description": "Grant UCI and service access for luci-app-syncthing",
+		"read": {
+			"ubus": {
+				"service": [ "list" ]
+			},
+			"uci": [ "syncthing" ]
+		},
+		"write": {
+			"uci": [ "syncthing" ]
+		}
+	}
+}

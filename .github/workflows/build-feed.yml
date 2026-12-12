@@ -1,0 +1,105 @@
+name: Build & Publish OpenWrt 25.12 Signed APK Feed
+
+on:
+  workflow_dispatch:
+    inputs:
+      openwrt_release:
+        description: "OpenWrt 25.12 SDK 版本"
+        required: true
+        default: "25.12.6"
+  schedule:
+    # 每天北京时间 04:00 自动检查上游更新并重建签名源
+    - cron: "0 20 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-apk-feed"
+  cancel-in-progress: false
+
+env:
+  OPENWRT_RELEASE: ${{ github.event.inputs.openwrt_release || '25.12.6' }}
+  TZ: Asia/Shanghai
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify APK_SIGNING_KEY secret is configured
+        env:
+          APK_SIGNING_KEY: ${{ secrets.APK_SIGNING_KEY }}
+        run: |
+          if [[ -z "$APK_SIGNING_KEY" ]]; then
+            echo "ERROR: 请先在仓库 Settings -> Secrets and variables -> Actions 中添加 APK_SIGNING_KEY！" >&2
+            echo "生成命令: openssl ecparam -name prime256v1 -genkey -noout" >&2
+            exit 1
+          fi
+
+      - name: Install build dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo -E apt-get update -y
+          sudo -E apt-get install -y --no-install-recommends \
+            build-essential ca-certificates curl file gawk gettext git \
+            libncurses-dev libssl-dev openssl python3 python3-setuptools \
+            rsync swig unzip wget zlib1g-dev zstd
+
+      - name: Download OpenWrt ${{ env.OPENWRT_RELEASE }} x86_64 SDK
+        run: |
+          SDK_BASE="https://downloads.openwrt.org/releases/${OPENWRT_RELEASE}/targets/x86/64"
+          curl -fsSL "${SDK_BASE}/sha256sums" -o sha256sums
+          SDK_FILE="$(grep -oE 'openwrt-sdk-[^ ]*x86-64[^ ]*\.tar\.(zst|xz)' sha256sums | head -n 1)"
+          if [[ -z "$SDK_FILE" ]]; then
+            echo "ERROR: Failed to locate x86_64 SDK filename in sha256sums" >&2
+            exit 1
+          fi
+          echo "Downloading ${SDK_FILE}..."
+          curl -fsSL "${SDK_BASE}/${SDK_FILE}" -o "${SDK_FILE}"
+          mkdir -p sdk
+          tar -xf "${SDK_FILE}" --strip-components=1 -C sdk
+          rm -f "${SDK_FILE}" sha256sums
+          sdk/staging_dir/host/bin/apk --version
+
+      - name: Sync upstream prebuilt 25.12 APKs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/*.sh scripts/*.py
+          python3 scripts/fetch-upstream-apks.py work/apks
+
+      - name: Build pure-JS LuCI & binary wrapper APKs via OpenWrt SDK
+        run: |
+          ./scripts/build-sdk-apks.sh sdk work/apks
+
+      - name: Normalize filenames, sign APKs & build verified packages.adb
+        env:
+          APK_SIGNING_KEY: ${{ secrets.APK_SIGNING_KEY }}
+        run: |
+          KEY_TMP="$(mktemp)"
+          trap 'rm -f "$KEY_TMP"' EXIT
+          chmod 600 "$KEY_TMP"
+          printf '%s\n' "$APK_SIGNING_KEY" > "$KEY_TMP"
+          ./scripts/sign-and-index.sh sdk work/apks site "$KEY_TMP"
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

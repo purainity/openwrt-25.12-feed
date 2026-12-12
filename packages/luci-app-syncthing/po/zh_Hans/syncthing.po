@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
+
+msgid "Syncthing"
+msgstr "Syncthing 同步"
+
+msgid "Continuous file synchronization service. Manage startup, config directory, and WebUI listen address here."
+msgstr "去中心化实时文件同步服务。在此控制开机自启、数据目录与 WebUI 监听地址。"
+
+msgid "Service Status"
+msgstr "运行状态"
+
+msgid "Syncthing RUNNING"
+msgstr "Syncthing 运行中"
+
+msgid "Syncthing NOT RUNNING"
+msgstr "Syncthing 未运行"
+
+msgid "Open WebUI"
+msgstr "打开管理界面"
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "WebUI Listen Address"
+msgstr "WebUI 监听地址"
+
+msgid "Use http://0.0.0.0:8384 to allow LAN access (default 127.0.0.1:8384 only allows local access)."
+msgstr "填写 http://0.0.0.0:8384 允许局域网访问（默认 127.0.0.1:8384 仅限本机访问）。"
+
+msgid "Config Directory"
+msgstr "配置与数据库目录"
+
+msgid "Directory storing Syncthing database and config (recommend pointing to external storage)."
+msgstr "存放 Syncthing 配置与索引数据库的目录（建议指向外置数据盘）。"
+
+msgid "Run as User"
+msgstr "运行用户"
+
+msgid "Process Priority (nice)"
+msgstr "进程优先级 (nice)"

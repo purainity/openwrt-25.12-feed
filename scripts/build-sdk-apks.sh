@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 使用 OpenWrt 25.12.6 官方 x86_64 SDK 编译源码类纯 JS LuCI 与预编译封装包
+# 用法: ./scripts/build-sdk-apks.sh <SDK目录> <输出APK目录>
+
+SDK_DIR="${1:-sdk}"
+OUT_DIR="$(realpath -m "${2:-work/apks}")"
+REPO_ROOT="$(realpath "$(dirname "$0")/..")"
+
+mkdir -p "$OUT_DIR"
+
+if [[ ! -f "$SDK_DIR/Makefile" ]]; then
+  echo "ERROR: OpenWrt SDK not found in $SDK_DIR" >&2
+  exit 1
+fi
+
+echo "==> 1. 准备第三方纯 JS LuCI 与应用源码到 SDK package/ 目录"
+CUSTOM_DIR="$SDK_DIR/package/custom-feed"
+rm -rf "$CUSTOM_DIR"
+mkdir -p "$CUSTOM_DIR"
+
+# 1) 本仓库自维护包：luci-app-syncthing, luci-app-rclone, ddns-go (官方二进制封装)
+cp -a "$REPO_ROOT/packages/luci-app-syncthing" "$CUSTOM_DIR/"
+cp -a "$REPO_ROOT/packages/luci-app-rclone" "$CUSTOM_DIR/"
+cp -a "$REPO_ROOT/packages/ddns-go" "$CUSTOM_DIR/"
+
+# 自动探测 ddns-go 最新版本号
+DDNS_GO_VER="$(curl -fsSL https://api.github.com/repos/jeessy2/ddns-go/releases/latest | python3 -c 'import sys,json; print(json.load(sys.stdin)["tag_name"].lstrip("v"))' || echo "6.18.2")"
+echo "  ddns-go latest version: $DDNS_GO_VER"
+export DDNS_GO_VERSION="$DDNS_GO_VER"
+
+# 2) sirpdboy/luci-app-poweroffdevice (纯 JS 安全关机)
+git clone --depth=1 https://github.com/sirpdboy/luci-app-poweroffdevice.git "$CUSTOM_DIR/_poweroff"
+mv "$CUSTOM_DIR/_poweroff/luci-app-poweroffdevice" "$CUSTOM_DIR/luci-app-poweroffdevice"
+rm -rf "$CUSTOM_DIR/_poweroff"
+
+# 3) rabbitrogi/luci-app-zerotier (24.10/25.12 纯 JS ZeroTier)
+git clone --depth=1 https://github.com/rabbitrogi/luci-app-zerotier.git "$CUSTOM_DIR/luci-app-zerotier"
+
+# 4) sbwml/openwrt_pkgs -> luci-app-socat (25.12 纯 JS + procd)
+git clone --depth=1 --filter=blob:none --sparse https://github.com/sbwml/openwrt_pkgs.git "$CUSTOM_DIR/_sbwml"
+git -C "$CUSTOM_DIR/_sbwml" sparse-checkout set luci-app-socat
+mv "$CUSTOM_DIR/_sbwml/luci-app-socat" "$CUSTOM_DIR/luci-app-socat"
+rm -rf "$CUSTOM_DIR/_sbwml"
+
+# 5) Lancenas/luci-app-cloudflared (纯 JS 增强三页管理 + 一键升级)
+git clone --depth=1 https://github.com/Lancenas/luci-app-cloudflared.git "$CUSTOM_DIR/luci-app-cloudflared"
+
+# 6) gdy666/luci-app-lucky (lucky v3 官方最新预编译二进制 + 纯 JS LuCI)
+git clone --depth=1 https://github.com/gdy666/luci-app-lucky.git "$CUSTOM_DIR/_lucky"
+mv "$CUSTOM_DIR/_lucky/lucky" "$CUSTOM_DIR/lucky"
+mv "$CUSTOM_DIR/_lucky/luci-app-lucky" "$CUSTOM_DIR/luci-app-lucky"
+rm -rf "$CUSTOM_DIR/_lucky"
+
+# 7) sirpdboy/luci-app-ddns-go (纯 JS DDNS-GO 界面，配合官方二进制 ddns-go 包)
+git clone --depth=1 https://github.com/sirpdboy/luci-app-ddns-go.git "$CUSTOM_DIR/_ddnsgo"
+mv "$CUSTOM_DIR/_ddnsgo/luci-app-ddns-go" "$CUSTOM_DIR/luci-app-ddns-go"
+rm -rf "$CUSTOM_DIR/_ddnsgo"
+
+echo "==> 2. 更新 SDK feeds（仅拉取 luci.mk 与必要元数据）"
+cd "$SDK_DIR"
+./scripts/feeds update luci packages
+./scripts/feeds install -a -p luci
+
+# 创建最小化 .config（不启用 ALL，只按需编我们指定的自定义包）
+cat > .config <<'EOF'
+CONFIG_TARGET_x86=y
+CONFIG_TARGET_x86_64=y
+CONFIG_USE_APK=y
+# CONFIG_ALL is not set
+# CONFIG_ALL_NONSHARED is not set
+# CONFIG_ALL_KMODS is not set
+EOF
+make defconfig
+
+BUILD_TARGETS=(
+  "package/custom-feed/luci-app-syncthing"
+  "package/custom-feed/luci-app-rclone"
+  "package/custom-feed/luci-app-poweroffdevice"
+  "package/custom-feed/luci-app-zerotier"
+  "package/custom-feed/luci-app-socat"
+  "package/custom-feed/luci-app-cloudflared"
+  "package/custom-feed/lucky"
+  "package/custom-feed/luci-app-lucky"
+  "package/custom-feed/ddns-go"
+  "package/custom-feed/luci-app-ddns-go"
+)
+
+echo "==> 3. 逐个编译自定义 APK 包"
+for tgt in "${BUILD_TARGETS[@]}"; do
+  echo "  ---> Building $tgt"
+  make "${tgt}/compile" V=s -j"$(nproc)" || make "${tgt}/compile" V=s -j1
+done
+
+echo "==> 4. 收集 SDK 产出的所有自定义 APK（排除官方基础依赖包）"
+# SDK 会把我们编的包放在 bin/packages/x86_64/base/ 下
+COLLECT_PATTERNS=(
+  "luci-app-syncthing"
+  "luci-i18n-syncthing-"
+  "luci-app-rclone"
+  "luci-i18n-rclone-"
+  "luci-app-poweroffdevice"
+  "luci-i18n-poweroffdevice-"
+  "luci-app-zerotier"
+  "luci-i18n-zerotier-"
+  "luci-app-socat"
+  "luci-i18n-socat-"
+  "luci-app-cloudflared"
+  "luci-i18n-cloudflared-"
+  "lucky-"
+  "luci-app-lucky"
+  "luci-i18n-lucky-"
+  "ddns-go-"
+  "luci-app-ddns-go"
+  "luci-i18n-ddns-go-"
+)
+
+FOUND=0
+while IFS= read -r -d '' f; do
+  bn="$(basename "$f")"
+  for pat in "${COLLECT_PATTERNS[@]}"; do
+    if [[ "$bn" == ${pat}* ]]; then
+      # 仅保留简体中文或主包，不打包多余小语种（如需其他语言可放开）
+      if [[ "$bn" == luci-i18n-* && "$bn" != *-zh-cn-* ]]; then
+        continue 2
+      fi
+      cp -f "$f" "$OUT_DIR/$bn"
+      echo "  [COLLECTED] $bn"
+      FOUND=$((FOUND + 1))
+      break
+    fi
+  done
+done < <(find bin/packages -type f -name "*.apk" -print0)
+
+echo "==> SDK 共产出并收集 $FOUND 个 APK 文件"
+if [[ "$FOUND" -eq 0 ]]; then
+  echo "ERROR: No APKs collected from SDK!" >&2
+  exit 1
+fi

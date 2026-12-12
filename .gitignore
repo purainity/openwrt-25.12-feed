@@ -1,0 +1,7 @@
+sdk/
+work/
+site/
+*.pem
+*.apk
+*.adb
+__pycache__/

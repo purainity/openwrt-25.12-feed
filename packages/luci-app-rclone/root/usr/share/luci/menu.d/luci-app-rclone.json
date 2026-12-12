@@ -1,0 +1,14 @@
+{
+	"admin/services/rclone": {
+		"title": "Rclone",
+		"order": 61,
+		"action": {
+			"type": "view",
+			"path": "rclone/config"
+		},
+		"depends": {
+			"acl": [ "luci-app-rclone" ],
+			"uci": { "rclone": true }
+		}
+	}
+}
