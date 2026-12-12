@@ -58,16 +58,20 @@ git clone --depth=1 https://github.com/sirpdboy/luci-app-ddns-go.git "$CUSTOM_DI
 mv "$CUSTOM_DIR/_ddnsgo/luci-app-ddns-go" "$CUSTOM_DIR/luci-app-ddns-go"
 rm -rf "$CUSTOM_DIR/_ddnsgo"
 
-echo "==> 2. 更新 SDK feeds（仅拉取 luci.mk 与必要元数据）"
+echo "==> 2. 更新并安装 SDK 全部 feeds（确保 base/ucode、luci、packages 依赖完整）"
 cd "$SDK_DIR"
-./scripts/feeds update luci packages
-./scripts/feeds install -a -p luci
+./scripts/feeds update -a
+./scripts/feeds install -a
 
-# 创建最小化 .config（不启用 ALL，只按需编我们指定的自定义包）
+# 规避上游 luci-app-weechat 的 Kconfig 递归依赖告警
+rm -rf package/feeds/luci/luci-app-weechat
+
+# 创建最小化 .config（不启用 ALL，开启 zh_Hans 自动产出全部中文语言包）
 cat > .config <<'EOF'
 CONFIG_TARGET_x86=y
 CONFIG_TARGET_x86_64=y
 CONFIG_USE_APK=y
+CONFIG_LUCI_LANG_zh_Hans=y
 # CONFIG_ALL is not set
 # CONFIG_ALL_NONSHARED is not set
 # CONFIG_ALL_KMODS is not set
