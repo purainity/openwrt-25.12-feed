@@ -1,0 +1,25 @@
+{
+	"luci-app-cloudflared2": {
+		"description": "Grant UCI, service, YAML config, and log access for luci-app-cloudflared2",
+		"read": {
+			"ubus": {
+				"service": [ "list" ]
+			},
+			"uci": [ "cloudflared2" ],
+			"file": {
+				"/etc/cloudflared/*": [ "read" ],
+				"/var/log/cloudflared*": [ "read" ],
+				"/usr/bin/cloudflared": [ "exec" ]
+			}
+		},
+		"write": {
+			"uci": [ "cloudflared2" ],
+			"file": {
+				"/etc/cloudflared/*": [ "write" ],
+				"/var/log/cloudflared*": [ "write" ],
+				"/etc/init.d/cloudflared2": [ "exec" ],
+				"/bin/mkdir": [ "exec" ]
+			}
+		}
+	}
+}

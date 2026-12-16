@@ -1,0 +1,28 @@
+{
+	"luci-app-adguardhome2": {
+		"description": "Grant UCI, service, YAML config, RAM writeback, and log access for luci-app-adguardhome2",
+		"read": {
+			"ubus": {
+				"service": [ "list" ]
+			},
+			"uci": [ "adguardhome2" ],
+			"file": {
+				"/etc/AdGuardHome/*": [ "read" ],
+				"/var/log/adguardhome2*": [ "read" ],
+				"/tmp/adguardhome2-yaml-check.yml": [ "read" ],
+				"/usr/libexec/adguardhome2-ctl": [ "exec" ]
+			}
+		},
+		"write": {
+			"uci": [ "adguardhome2" ],
+			"file": {
+				"/etc/AdGuardHome/*": [ "write" ],
+				"/var/log/adguardhome2*": [ "write" ],
+				"/tmp/adguardhome2-yaml-check.yml": [ "write" ],
+				"/etc/init.d/adguardhome2": [ "exec" ],
+				"/usr/libexec/adguardhome2-ctl": [ "exec" ],
+				"/bin/mkdir": [ "exec" ]
+			}
+		}
+	}
+}

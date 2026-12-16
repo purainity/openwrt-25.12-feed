@@ -6,8 +6,23 @@ msgstr ""
 msgid "Syncthing"
 msgstr "Syncthing 同步"
 
-msgid "Continuous file synchronization service. Manage startup, config directory, and WebUI listen address here."
-msgstr "去中心化实时文件同步服务。在此控制开机自启、数据目录与 WebUI 监听地址。"
+msgid "Settings"
+msgstr "基本设置"
+
+msgid "Logs"
+msgstr "运行日志"
+
+msgid "Continuous P2P file synchronization daemon with full CLI parameter and Go runtime tuning support."
+msgstr "去中心化点对点文件同步服务（完整 serve CLI 参数与 Go 运行时调优支持）。"
+
+msgid "General & WebUI"
+msgstr "常规与 WebUI"
+
+msgid "Database, Logs & Audit"
+msgstr "数据库、日志与审计"
+
+msgid "Runtime & Go Tuning"
+msgstr "进程与 Go 调优"
 
 msgid "Service Status"
 msgstr "运行状态"
@@ -18,26 +33,170 @@ msgstr "Syncthing 运行中"
 msgid "Syncthing NOT RUNNING"
 msgstr "Syncthing 未运行"
 
-msgid "Open WebUI"
-msgstr "打开管理界面"
+msgid "Core Version"
+msgstr "核心版本"
+
+msgid "Open Syncthing WebUI"
+msgstr "打开 Syncthing WebUI"
+
+msgid "Restart Service"
+msgstr "重启服务"
+
+msgid "Syncthing service restarted."
+msgstr "Syncthing 服务已重启。"
+
+msgid "Restart failed: "
+msgstr "重启失败："
 
 msgid "Enable"
 msgstr "启用"
 
-msgid "WebUI Listen Address"
-msgstr "WebUI 监听地址"
+msgid "Disable"
+msgstr "禁用"
 
-msgid "Use http://0.0.0.0:8384 to allow LAN access (default 127.0.0.1:8384 only allows local access)."
-msgstr "填写 http://0.0.0.0:8384 允许局域网访问（默认 127.0.0.1:8384 仅限本机访问）。"
+msgid "Default"
+msgstr "默认"
 
-msgid "Config Directory"
-msgstr "配置与数据库目录"
+msgid "GUI Listen Address (--gui-address)"
+msgstr "WebUI 监听地址 (--gui-address)"
 
-msgid "Directory storing Syncthing database and config (recommend pointing to external storage)."
-msgstr "存放 Syncthing 配置与索引数据库的目录（建议指向外置数据盘）。"
+msgid "Override GUI API Key (--gui-apikey)"
+msgstr "覆盖 GUI API 密钥 (--gui-apikey)"
 
-msgid "Run as User"
+msgid "Home Directory (--home)"
+msgstr "主目录 (--home)"
+
+msgid "Combined configuration and data directory (ignored if --config or --data is specified)."
+msgstr "配置与数据库合用目录（若单独填写了 --config 或 --data 则忽略此项）。"
+
+msgid "Config Directory (--config)"
+msgstr "配置目录 (--config)"
+
+msgid "Optional separate directory for config.xml and keys."
+msgstr "可选：单独存放 config.xml 与密钥的目录。"
+
+msgid "Data Directory (--data)"
+msgstr "数据目录 (--data)"
+
+msgid "Optional separate directory for database and logs."
+msgstr "可选：单独存放索引数据库与日志的目录。"
+
+msgid "Start Paused (--paused)"
+msgstr "启动时暂停同步 (--paused)"
+
+msgid "Start with all devices and folders paused."
+msgstr "启动后所有设备与文件夹处于暂停状态。"
+
+msgid "Start Unpaused (--unpaused)"
+msgstr "启动时恢复同步 (--unpaused)"
+
+msgid "Start with all devices and folders unpaused."
+msgstr "启动后强制恢复所有设备与文件夹同步。"
+
+msgid "Allow Newer Config (--allow-newer-config)"
+msgstr "允许加载新版配置 (--allow-newer-config)"
+
+msgid "Disable Auto Browser (--no-browser)"
+msgstr "禁用自动打开浏览器 (--no-browser)"
+
+msgid "Disable Port Probing (--no-port-probing)"
+msgstr "禁用首次自动探测端口 (--no-port-probing)"
+
+msgid "Disable Self Restart (--no-restart)"
+msgstr "禁用内置自重启 (--no-restart)"
+
+msgid "Disable Auto Upgrade (--no-upgrade)"
+msgstr "禁用内置自动升级 (--no-upgrade)"
+
+msgid "Custom GUI Assets Directory (--debug-gui-assets-dir)"
+msgstr "自定义前端静态资源目录 (--debug-gui-assets-dir)"
+
+msgid "DB Maintenance Interval (--db-maintenance-interval)"
+msgstr "数据库维护周期 (--db-maintenance-interval)"
+
+msgid "DB Delete Retention (--db-delete-retention-interval)"
+msgstr "数据库已删除项保留时长 (--db-delete-retention-interval)"
+
+msgid "Log File Path (--log-file)"
+msgstr "日志文件路径 (--log-file)"
+
+msgid "Log Level (--log-level)"
+msgstr "日志级别 (--log-level)"
+
+msgid "Max Old Log Files (--log-max-old-files)"
+msgstr "保留历史日志文件数 (--log-max-old-files)"
+
+msgid "Max Log File Size Bytes (--log-max-size)"
+msgstr "单日志文件最大字节数 (--log-max-size)"
+
+msgid "Log Timestamp Format (--log-format-timestamp)"
+msgstr "日志时间戳格式 (--log-format-timestamp)"
+
+msgid "Include Level String (--log-format-level-string)"
+msgstr "日志包含级别字符串 (--log-format-level-string)"
+
+msgid "Syslog Level Prefix (--log-format-level-syslog)"
+msgstr "日志使用 Syslog 级别前缀 (--log-format-level-syslog)"
+
+msgid "Enable Event Audit Log (--audit)"
+msgstr "启用事件审计日志 (--audit)"
+
+msgid "Audit Log File (--auditfile)"
+msgstr "审计日志文件路径 (--auditfile)"
+
+msgid "Run As User"
 msgstr "运行用户"
 
-msgid "Process Priority (nice)"
-msgstr "进程优先级 (nice)"
+msgid "Run As Group"
+msgstr "运行用户组"
+
+msgid "Process Nice Priority (-20 ~ 19)"
+msgstr "进程 Nice 优先级 (-20 ~ 19)"
+
+msgid "Go GC Target Percent (GOGC)"
+msgstr "Go GC 阈值 (GOGC)"
+
+msgid "0 uses Go default (100). Lower values reduce memory usage at the cost of CPU."
+msgstr "0 使用 Go 默认值 (100)；适当调低可减少内存占用。"
+
+msgid "Go Max CPU Threads (GOMAXPROCS)"
+msgstr "Go 最大 CPU 线程数 (GOMAXPROCS)"
+
+msgid "0 uses all available CPU cores."
+msgstr "0 表示使用全部可用核心。"
+
+msgid "Go Soft Memory Limit (GOMEMLIMIT)"
+msgstr "Go 软内存上限 (GOMEMLIMIT)"
+
+msgid "0 disables limit. Example: 256MiB or 512MiB."
+msgstr "0 表示不限制，例如 256MiB 或 512MiB。"
+
+msgid "Extra CLI Arguments"
+msgstr "附加自定义 CLI 参数"
+
+msgid "One argument per entry, passed directly to \"syncthing serve\"."
+msgstr "每行一个参数，直接追加至 syncthing serve 命令行。"
+
+msgid "Syncthing Logs"
+msgstr "Syncthing 运行日志"
+
+msgid "Showing latest 200 lines (newest first) from: "
+msgstr "显示最近 200 行（最新在前），来源："
+
+msgid "Log file is empty."
+msgstr "日志文件为空。"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Clear Log"
+msgstr "清空日志"
+
+msgid "Log cleared."
+msgstr "日志已清空。"
+
+msgid "Clear failed: "
+msgstr "清空失败："
+
+msgid "Unknown"
+msgstr "未知"

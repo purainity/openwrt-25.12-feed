@@ -6,11 +6,29 @@ msgstr ""
 msgid "Rclone"
 msgstr "Rclone 网盘同步"
 
-msgid "Cloud storage sync and mount tool. Manage Rclone RCD daemon and WebUI access here."
-msgstr "多云盘同步与 FUSE 挂载工具。在此控制 Rclone RCD 守护进程与 WebUI 网页管理。"
-
-msgid "General Settings"
+msgid "Settings"
 msgstr "基本设置"
+
+msgid "rclone.conf"
+msgstr "配置文件 (rclone.conf)"
+
+msgid "Logs"
+msgstr "运行日志"
+
+msgid "Cloud storage sync and mount daemon (rclone rcd) with full CLI parameter, TLS, metrics, and WebUI support."
+msgstr "多云盘同步与挂载守护进程 (rclone rcd)，完整覆盖 CLI 参数、TLS、监控指标、WebUI 与在线配置编辑。"
+
+msgid "General & WebUI"
+msgstr "常规与 WebUI"
+
+msgid "Auth & TLS"
+msgstr "认证与 TLS 安全"
+
+msgid "Serve, Metrics & Timeouts"
+msgstr "远程服务、指标与超时"
+
+msgid "Transfer, Proxy & Logs"
+msgstr "传输、代理与日志"
 
 msgid "Service Status"
 msgstr "运行状态"
@@ -21,50 +39,215 @@ msgstr "Rclone 运行中"
 msgid "Rclone NOT RUNNING"
 msgstr "Rclone 未运行"
 
-msgid "Open WebUI"
-msgstr "打开管理界面"
+msgid "Open Rclone WebUI"
+msgstr "打开 Rclone WebUI"
+
+msgid "Restart Service"
+msgstr "重启服务"
+
+msgid "Rclone service restarted."
+msgstr "Rclone 服务已重启。"
+
+msgid "Restart failed: "
+msgstr "重启失败："
 
 msgid "Enable"
 msgstr "启用"
 
-msgid "WebUI & Config"
-msgstr "WebUI 与配置"
+msgid "Default"
+msgstr "默认"
 
-msgid "Listen Scope"
-msgstr "监听范围"
+msgid "Config File (--config)"
+msgstr "配置文件路径 (--config)"
 
-msgid "Local only (127.0.0.1)"
-msgstr "仅本机 (127.0.0.1)"
+msgid "RC Listen Address (--rc-addr)"
+msgstr "监听地址与端口 (--rc-addr)"
 
-msgid "LAN Address"
-msgstr "局域网 (LAN)"
+msgid "Enable WebGUI (--rc-web-gui)"
+msgstr "启用 WebGUI (--rc-web-gui)"
 
-msgid "All Interfaces (0.0.0.0)"
-msgstr "全部地址 (0.0.0.0)"
+msgid "Disable Auto Browser (--rc-web-gui-no-open-browser)"
+msgstr "禁用自动打开浏览器 (--rc-web-gui-no-open-browser)"
 
-msgid "WebUI Port"
-msgstr "WebUI 端口"
+msgid "Local WebUI / Static Files (--rc-files)"
+msgstr "本地前端静态文件目录 (--rc-files)"
 
-msgid "Username"
-msgstr "用户名"
+msgid "Path to local static files (e.g. /www/rclone-webui-react if rclone-webui-react is installed)."
+msgstr "本地前端目录（如已装官方 rclone-webui-react 可填 /www/rclone-webui-react）。"
 
-msgid "Password"
-msgstr "密码"
+msgid "URL Prefix (--rc-baseurl)"
+msgstr "URL 路径前缀 (--rc-baseurl)"
 
-msgid "Config File Path"
-msgstr "配置文件路径"
+msgid "Custom HTML Template (--rc-template)"
+msgstr "自定义 HTML 模板 (--rc-template)"
 
-msgid "Proxy Settings"
-msgstr "代理设置"
+msgid "Auto Check WebGUI Update (--rc-web-gui-update)"
+msgstr "自动检查 WebGUI 更新 (--rc-web-gui-update)"
 
-msgid "Enable Proxy"
-msgstr "启用代理"
+msgid "Force Update WebGUI (--rc-web-gui-force-update)"
+msgstr "强制更新 WebGUI (--rc-web-gui-force-update)"
 
-msgid "Proxy Address"
-msgstr "代理地址"
+msgid "WebGUI Release URL (--rc-web-fetch-url)"
+msgstr "WebGUI 发布源 URL (--rc-web-fetch-url)"
 
-msgid "Logging"
-msgstr "日志设置"
+msgid "Disable Authentication (--rc-no-auth)"
+msgstr "禁用身份认证 (--rc-no-auth)"
 
-msgid "Log File Path"
-msgstr "日志路径"
+msgid "Not recommended on untrusted networks."
+msgstr "仅建议在可信内网或反代鉴权场景下开启。"
+
+msgid "Username (--rc-user)"
+msgstr "用户名 (--rc-user)"
+
+msgid "Password (--rc-pass)"
+msgstr "密码 (--rc-pass)"
+
+msgid "htpasswd File (--rc-htpasswd)"
+msgstr "htpasswd 认证文件 (--rc-htpasswd)"
+
+msgid "Auth Realm (--rc-realm)"
+msgstr "认证域 Realm (--rc-realm)"
+
+msgid "Password Hash Salt (--rc-salt)"
+msgstr "密码哈希盐值 (--rc-salt)"
+
+msgid "Username From HTTP Header (--rc-user-from-header)"
+msgstr "从 HTTP 请求头读取用户名 (--rc-user-from-header)"
+
+msgid "CORS Allow Origin (--rc-allow-origin)"
+msgstr "CORS 允许来源 (--rc-allow-origin)"
+
+msgid "TLS Certificate PEM (--rc-cert)"
+msgstr "TLS 证书 PEM (--rc-cert)"
+
+msgid "TLS Private Key PEM (--rc-key)"
+msgstr "TLS 私钥 PEM (--rc-key)"
+
+msgid "TLS Client CA (--rc-client-ca)"
+msgstr "TLS 客户端校验 CA (--rc-client-ca)"
+
+msgid "Minimum TLS Version (--rc-min-tls-version)"
+msgstr "最低 TLS 版本 (--rc-min-tls-version)"
+
+msgid "Serve Remote Objects (--rc-serve)"
+msgstr "启用远程对象浏览服务 (--rc-serve)"
+
+msgid "Skip Reading ModTime (--rc-serve-no-modtime)"
+msgstr "跳过读取修改时间加速列表 (--rc-serve-no-modtime)"
+
+msgid "Enable Prometheus Metrics (--rc-enable-metrics)"
+msgstr "启用 Prometheus 监控指标 (--rc-enable-metrics)"
+
+msgid "Server Read Timeout (--rc-server-read-timeout)"
+msgstr "服务端读超时 (--rc-server-read-timeout)"
+
+msgid "Server Write Timeout (--rc-server-write-timeout)"
+msgstr "服务端写超时 (--rc-server-write-timeout)"
+
+msgid "Async Job Expire Duration (--rc-job-expire-duration)"
+msgstr "异步任务过期时长 (--rc-job-expire-duration)"
+
+msgid "Async Job Expire Interval (--rc-job-expire-interval)"
+msgstr "异步任务清理间隔 (--rc-job-expire-interval)"
+
+msgid "Max Request Header Bytes (--rc-max-header-bytes)"
+msgstr "最大请求头字节数 (--rc-max-header-bytes)"
+
+msgid "Custom Response Headers (--rc-response-header)"
+msgstr "自定义 HTTP 响应头 (--rc-response-header)"
+
+msgid "Log File (--log-file)"
+msgstr "日志文件路径 (--log-file)"
+
+msgid "Log Level (--log-level)"
+msgstr "日志级别 (--log-level)"
+
+msgid "Bandwidth Limit (--bwlimit)"
+msgstr "带宽限速 (--bwlimit)"
+
+msgid "Parallel Transfers (--transfers)"
+msgstr "并发传输数 (--transfers)"
+
+msgid "Parallel Checkers (--checkers)"
+msgstr "并发校验数 (--checkers)"
+
+msgid "In-Memory Buffer Size (--buffer-size)"
+msgstr "内存缓冲区大小 (--buffer-size)"
+
+msgid "Cache Directory (--cache-dir)"
+msgstr "缓存目录 (--cache-dir)"
+
+msgid "Temp Directory (--temp-dir)"
+msgstr "临时目录 (--temp-dir)"
+
+msgid "Enable Outbound Proxy"
+msgstr "启用出站代理"
+
+msgid "Proxy Address (HTTP/SOCKS5)"
+msgstr "代理地址 (HTTP/SOCKS5)"
+
+msgid "No Proxy List (NO_PROXY)"
+msgstr "不走代理列表 (NO_PROXY)"
+
+msgid "Run As User"
+msgstr "运行用户"
+
+msgid "Run As Group"
+msgstr "运行用户组"
+
+msgid "Process Nice Priority (-20 ~ 19)"
+msgstr "进程 Nice 优先级 (-20 ~ 19)"
+
+msgid "Extra CLI Arguments"
+msgstr "附加自定义 CLI 参数"
+
+msgid "One argument per entry, passed directly to \"rclone rcd\"."
+msgstr "每行一个参数，直接追加至 rclone rcd 命令行。"
+
+msgid "Rclone Configuration (rclone.conf)"
+msgstr "Rclone 配置文件 (rclone.conf)"
+
+msgid "Editing file: "
+msgstr "正在编辑文件："
+
+msgid "Save Config"
+msgstr "保存配置"
+
+msgid "Save & Restart"
+msgstr "保存并重启"
+
+msgid "Saved: "
+msgstr "已保存："
+
+msgid "Save failed: "
+msgstr "保存失败："
+
+msgid "Saved and restarted Rclone."
+msgstr "配置已保存并重启 Rclone。"
+
+msgid "Operation failed: "
+msgstr "操作失败："
+
+msgid "Rclone Logs"
+msgstr "Rclone 运行日志"
+
+msgid "Showing latest 200 lines (newest first) from: "
+msgstr "显示最近 200 行（最新在前），来源："
+
+msgid "Log file is empty."
+msgstr "日志文件为空。"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Clear Log"
+msgstr "清空日志"
+
+msgid "Log cleared."
+msgstr "日志已清空。"
+
+msgid "Clear failed: "
+msgstr "清空失败："
+
+msgid "Unknown"
+msgstr "未知"

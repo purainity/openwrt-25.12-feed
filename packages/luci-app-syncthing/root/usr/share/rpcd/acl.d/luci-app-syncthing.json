@@ -1,14 +1,22 @@
 {
 	"luci-app-syncthing": {
-		"description": "Grant UCI and service access for luci-app-syncthing",
+		"description": "Grant UCI, service, and log access for luci-app-syncthing",
 		"read": {
 			"ubus": {
 				"service": [ "list" ]
 			},
-			"uci": [ "syncthing" ]
+			"uci": [ "syncthing-luci" ],
+			"file": {
+				"/var/log/syncthing*": [ "read" ],
+				"/usr/bin/syncthing": [ "exec" ]
+			}
 		},
 		"write": {
-			"uci": [ "syncthing" ]
+			"uci": [ "syncthing-luci" ],
+			"file": {
+				"/var/log/syncthing*": [ "write" ],
+				"/etc/init.d/syncthing-luci": [ "exec" ]
+			}
 		}
 	}
 }

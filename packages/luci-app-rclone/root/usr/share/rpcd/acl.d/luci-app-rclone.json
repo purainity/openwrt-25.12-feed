@@ -1,14 +1,25 @@
 {
 	"luci-app-rclone": {
-		"description": "Grant UCI and service access for luci-app-rclone",
+		"description": "Grant UCI, service, rclone.conf, and log access for luci-app-rclone",
 		"read": {
 			"ubus": {
 				"service": [ "list" ]
 			},
-			"uci": [ "rclone" ]
+			"uci": [ "rclone-luci" ],
+			"file": {
+				"/etc/rclone/*": [ "read" ],
+				"/var/log/rclone*": [ "read" ],
+				"/usr/bin/rclone": [ "exec" ]
+			}
 		},
 		"write": {
-			"uci": [ "rclone" ]
+			"uci": [ "rclone-luci" ],
+			"file": {
+				"/etc/rclone/*": [ "write" ],
+				"/var/log/rclone*": [ "write" ],
+				"/etc/init.d/rclone-luci": [ "exec" ],
+				"/bin/mkdir": [ "exec" ]
+			}
 		}
 	}
 }

@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
+
+msgid "AdGuard Home"
+msgstr "AdGuard Home"
+
+msgid "Settings"
+msgstr "基本设置"
+
+msgid "YAML Config"
+msgstr "YAML 配置"
+
+msgid "Logs"
+msgstr "运行日志"
+
+msgid "All-in-one pure-JS LuCI for AdGuard Home: 4 fw4/IPv6 DNS modes with PassWall sync, RAM mode with non-restart incremental writeback, querylog space guard, full CLI options, Go runtime tuning, and procd jail."
+msgstr "全功能纯 JS AdGuard Home 界面：支持 4 种 fw4/IPv6 DNS 接管与 PassWall 联动、内存模式与无重启增量回写、查询日志空间防爆盘保护、完整 CLI 开关、Go 调优与 procd 沙箱。"
+
+msgid "General & DNS Mode"
+msgstr "常规与 DNS 接管"
+
+msgid "RAM Mode & Space Guard"
+msgstr "内存模式与防爆盘"
+
+msgid "CLI, Go Tuning & Jail"
+msgstr "CLI、Go 调优与沙箱"
+
+msgid "Scheduled Tasks & Backup"
+msgstr "计划任务与升级保留"
+
+msgid "Service Status"
+msgstr "运行状态"
+
+msgid "AdGuard Home RUNNING"
+msgstr "AdGuard Home 运行中"
+
+msgid "AdGuard Home NOT RUNNING"
+msgstr "AdGuard Home 未运行"
+
+msgid "RAM Mode"
+msgstr "内存模式"
+
+msgid "Disk Mode"
+msgstr "磁盘模式"
+
+msgid "Disk"
+msgstr "磁盘"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Storage"
+msgstr "存储"
+
+msgid "Open WebUI"
+msgstr "打开管理页面"
+
+msgid "Restart Service"
+msgstr "重启服务"
+
+msgid "AdGuard Home restarted."
+msgstr "AdGuard Home 服务已重启。"
+
+msgid "Restart failed: "
+msgstr "重启失败："
+
+msgid "Write Back Now"
+msgstr "立即回写到磁盘"
+
+msgid "RAM data written back to disk without restart."
+msgstr "已无重启将内存数据增量回写至磁盘。"
+
+msgid "Writeback failed: "
+msgstr "回写失败："
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "DNS Integration Mode"
+msgstr "DNS 集成模式"
+
+msgid "Recommended with PassWall / PassWall2: use \"As dnsmasq Upstream\" and keep PassWall direct DNS on Auto."
+msgstr "搭配 PassWall / PassWall2 分流时，推荐使用「作为 dnsmasq 上游」并保持分流直连 DNS 为自动。"
+
+msgid "None (Manual / No Takeover)"
+msgstr "不接管（手动配置）"
+
+msgid "As dnsmasq Upstream (Recommended for PassWall)"
+msgstr "作为 dnsmasq 上游（推荐，适配 PassWall）"
+
+msgid "Redirect Port 53 via fw4/nftables"
+msgstr "通过 fw4/nftables 重定向 53 端口"
+
+msgid "Replace dnsmasq on Port 53"
+msgstr "直接替换 dnsmasq 占用 53 端口"
+
+msgid "PassWall / PassWall2 Auto DNS Sync"
+msgstr "PassWall / PassWall2 直连 DNS 自动联动"
+
+msgid "Automatically reload PassWall / PassWall2 when AdGuard Home starts, stops, or changes upstream port."
+msgstr "启停或修改端口时自动通知 PassWall / PassWall2 重载直连 DNS。"
+
+msgid "Redirect IPv4 Port 53 (fw4)"
+msgstr "重定向 IPv4 53 端口 (fw4)"
+
+msgid "Redirect IPv6 Port 53 (fw4)"
+msgstr "重定向 IPv6 53 端口 (fw4)"
+
+msgid "Fallback dnsmasq Port"
+msgstr "dnsmasq 退避备用端口"
+
+msgid "Port to move dnsmasq onto when AdGuard Home takes over port 53 directly."
+msgstr "当 AdGuard Home 直接占用 53 端口时，自动将 dnsmasq 改至该端口。"
+
+msgid "Work Directory (-w)"
+msgstr "工作目录 (-w)"
+
+msgid "YAML Config File (-c)"
+msgstr "YAML 配置文件 (-c)"
+
+msgid "Override WebUI Address (--web-addr)"
+msgstr "覆盖管理页监听地址 (--web-addr)"
+
+msgid "Optional host:port override (e.g. 0.0.0.0:3000). Leave empty to follow YAML."
+msgstr "可选 host:port（如 0.0.0.0:3000），留空则按 YAML 生效。"
+
+msgid "Log File (-l)"
+msgstr "核心日志文件 (-l)"
+
+msgid "Path to log file, or \"syslog\" to write to system log."
+msgstr "日志文件路径，或填写 syslog 写入系统日志。"
+
+msgid "Run Data Directory in RAM"
+msgstr "data 数据目录运行于内存 (RAM)"
+
+msgid "Keeps YAML on disk while running data/ (stats & querylog) in /tmp RAM to reduce flash wear and speed up queries."
+msgstr "YAML 保留在持久磁盘，仅将高频读写的 data/（统计与查询日志）放入 /tmp 内存运行，减少闪存磨损。"
+
+msgid "Periodic Writeback Interval (Minutes)"
+msgstr "定时回写间隔（分钟）"
+
+msgid "Non-restart incremental rsync writeback from RAM to disk. Set 0 to disable periodic writeback (still writes back on stop)."
+msgstr "不重启核心的块级增量回写间隔；填 0 关闭定时回写（正常停服时仍会自动回写）。"
+
+msgid "Enable Querylog Disk Space Guard"
+msgstr "启用查询日志防爆盘保护"
+
+msgid "Periodically checks free space on data partition and automatically cleans querylog.json.1 / querylog.json before disk fills up."
+msgstr "后台定期检测数据分区余量，空间不足时自动先清轮转日志再截短当前查询日志，杜绝写满分区。"
+
+msgid "Minimum Free Partition Space (%)"
+msgstr "分区最低预留可用比例 (%)"
+
+msgid "Minimum Free Partition Space (MiB)"
+msgstr "分区最低预留空间 (MiB)"
+
+msgid "Core Binary Path"
+msgstr "核心程序路径"
+
+msgid "PID File (--pidfile)"
+msgstr "PID 文件路径 (--pidfile)"
+
+msgid "Disable Built-in Update Check (--no-check-update)"
+msgstr "禁用内置更新检查 (--no-check-update)"
+
+msgid "Verbose Logging (-v / --verbose)"
+msgstr "详细日志输出 (-v / --verbose)"
+
+msgid "Use Local Frontend (--local-frontend)"
+msgstr "使用本地前端目录 (--local-frontend)"
+
+msgid "GL-iNet Compatibility Mode (--glinet)"
+msgstr "GL-iNet 兼容模式 (--glinet)"
+
+msgid "Skip Permission Check (--no-permcheck)"
+msgstr "跳过敏感文件权限检查 (--no-permcheck)"
+
+msgid "Run As User"
+msgstr "运行用户"
+
+msgid "Run As Group"
+msgstr "运行用户组"
+
+msgid "Process Nice Priority (-20 ~ 19)"
+msgstr "进程 Nice 优先级 (-20 ~ 19)"
+
+msgid "Go GC Percent (GOGC)"
+msgstr "Go GC 阈值 (GOGC)"
+
+msgid "0 uses Go default (100)."
+msgstr "0 使用 Go 默认值 (100)。"
+
+msgid "Go Max CPU Threads (GOMAXPROCS)"
+msgstr "Go 最大 CPU 线程数 (GOMAXPROCS)"
+
+msgid "0 uses all available cores."
+msgstr "0 表示使用全部可用核心。"
+
+msgid "Go Soft Memory Limit (GOMEMLIMIT)"
+msgstr "Go 软内存上限 (GOMEMLIMIT)"
+
+msgid "0 disables limit. Example: 128MiB or 256MiB."
+msgstr "0 表示不限制，例如 128MiB 或 256MiB。"
+
+msgid "Enable procd Filesystem Jail"
+msgstr "启用 procd 文件系统沙箱"
+
+msgid "Jail Read-Only Paths"
+msgstr "沙箱只读挂载路径"
+
+msgid "Additional files or directories mounted read-only inside the procd jail (e.g. ACME TLS certs)."
+msgstr "挂载进沙箱的额外只读目录（例如 ACME TLS 证书目录）。"
+
+msgid "Jail Read-Write Paths"
+msgstr "沙箱读写挂载路径"
+
+msgid "Extra CLI Arguments"
+msgstr "附加自定义 CLI 参数"
+
+msgid "One argument per entry, passed directly to AdGuardHome."
+msgstr "每行一个参数，直接追加至 AdGuardHome 命令行。"
+
+msgid "Hourly Querylog Line Limit (Cron)"
+msgstr "每小时自动截短查询日志 (Cron)"
+
+msgid "Querylog Max Lines"
+msgstr "查询日志保留最大行数"
+
+msgid "Daily Run Log Line Limit (Cron)"
+msgstr "每日自动截短运行日志 (Cron)"
+
+msgid "Run Log Max Lines"
+msgstr "运行日志保留最大行数"
+
+msgid "Reload After Boot Network Ready"
+msgstr "开机等联网就绪后自动重载"
+
+msgid "Waits for internet connectivity after boot and sends SIGHUP so blocklist filters refresh cleanly."
+msgstr "开机检测到外网连通后自动发送 SIGHUP，防止启动时过滤器列表拉取失败。"
+
+msgid "Sysupgrade Preserved Paths"
+msgstr "系统升级保留文件列表"
+
+msgid "Files or directories written to /lib/upgrade/keep.d/luci-app-adguardhome2 to survive firmware upgrades."
+msgstr "自动写入 /lib/upgrade/keep.d/luci-app-adguardhome2，保留配置升级固件时不丢失。"
+
+msgid "AdGuard Home YAML Configuration"
+msgstr "AdGuard Home YAML 配置文件"
+
+msgid "Editing file: "
+msgstr "正在编辑文件："
+
+msgid "Validated with \"AdGuardHome --check-config\" before saving."
+msgstr "保存前自动调用 AdGuardHome --check-config 校验配置合法性。"
+
+msgid "Load Recommended Template"
+msgstr "载入推荐模板"
+
+msgid "Loaded recommended template into editor (not yet saved)."
+msgstr "已载入推荐模板到编辑器（尚未保存）。"
+
+msgid "Validate & Save"
+msgstr "校验并保存"
+
+msgid "Validate, Save & Restart"
+msgstr "校验、保存并重启"
+
+msgid "YAML validation failed (not saved):\n"
+msgstr "YAML 校验失败（未写入）：\n"
+
+msgid "Validated, saved, and restarted AdGuard Home."
+msgstr "校验通过，已保存并重启 AdGuard Home。"
+
+msgid "Validated and saved: "
+msgstr "校验通过并已保存："
+
+msgid "Operation failed: "
+msgstr "操作失败："
+
+msgid "AdGuard Home Logs"
+msgstr "AdGuard Home 运行日志"
+
+msgid "Showing latest 200 lines (newest first):"
+msgstr "显示最近 200 行（最新在前）："
+
+msgid "Core Log"
+msgstr "核心日志"
+
+msgid "Plugin Events Log"
+msgstr "插件事件日志"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Clear Log"
+msgstr "清空日志"
+
+msgid "Truncate Logs Now"
+msgstr "立即截短日志"
+
+msgid "Logs truncated to configured line limits."
+msgstr "已按设定最大行数截短日志。"
+
+msgid "Truncate failed: "
+msgstr "截短失败："
+
+msgid "Log file is empty."
+msgstr "日志文件为空。"
+
+msgid "Log cleared."
+msgstr "日志已清空。"
+
+msgid "Clear failed: "
+msgstr "清空失败："
+
+msgid "Unknown"
+msgstr "未知"

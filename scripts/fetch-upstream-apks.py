@@ -103,13 +103,7 @@ def main():
     failures = []
 
     jobs = [
-        # 1. terrytyc/luci-app-adguardhome (pure JS + ucode + RAM data sync)
-        ("terrytyc/luci-app-adguardhome", [
-            r"luci-app-adguardhome-.*\.apk",
-            r"luci-i18n-adguardhome-zh-cn-.*\.apk",
-        ], ()),
-
-        # 2. Bandix (eBPF traffic monitor & rate limit)
+        # 1. Bandix (eBPF traffic monitor & rate limit)
         ("timsaya/openwrt-bandix", [
             r"bandix-.*x86_64\.apk",
         ], ()),
@@ -118,26 +112,31 @@ def main():
             r"luci-i18n-bandix-zh-cn-.*\.apk",
         ], ()),
 
-        # 3. sbwml/luci-app-openlist2 (latest OpenList + LuCI)
+        # 2. sbwml/luci-app-openlist2 (latest OpenList + LuCI)
         ("sbwml/luci-app-openlist2", [
             r"openwrt-25\.12-x86_64\.tar\.gz",
         ], ()),
 
-        # 4. sbwml/luci-app-mosdns (MosDNS v5 + geo data)
+        # 3. sbwml/luci-app-mosdns (MosDNS v5; exclude v2ray-geoip/geosite already in OpenWrt 25.12 official feed)
         ("sbwml/luci-app-mosdns", [
             r"x86_64-openwrt-25\.12\.tar\.gz",
-        ], ()),
+        ], (r"^v2ray-geoip", r"^v2ray-geosite")),
 
-        # 5. EasyTier (decentralized P2P mesh VPN, exclude noweb variant to avoid conflict)
+        # 4. EasyTier (decentralized P2P mesh VPN; exclude noweb variant to avoid conflict)
         ("EasyTier/luci-app-easytier", [
             r"EasyTier-.*-x86_64-SNAPSHOT\.zip",
         ], (r"easytier-noweb",)),
 
-        # 6. rtp2httpd (modern IPTV multicast/RTSP/FCC forwarder)
+        # 5. rtp2httpd (modern IPTV multicast/RTSP/FCC forwarder)
         ("stackia/rtp2httpd", [
             r"rtp2httpd-.*x86_64\.apk",
             r"luci-app-rtp2httpd-.*\.apk",
             r"luci-i18n-rtp2httpd-zh-cn-.*\.apk",
+        ], ()),
+
+        # 6. sbwml/luci-app-airconnect (DLNA/Chromecast -> AirPlay bridge)
+        ("sbwml/luci-app-airconnect", [
+            r"airconnect-x86_64-openwrt-25\.12\.tar\.gz",
         ], ()),
     ]
 

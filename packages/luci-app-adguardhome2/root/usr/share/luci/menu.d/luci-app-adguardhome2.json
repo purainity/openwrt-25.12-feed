@@ -1,0 +1,37 @@
+{
+	"admin/services/adguardhome2": {
+		"title": "AdGuard Home",
+		"order": 55,
+		"action": {
+			"type": "firstchild"
+		},
+		"depends": {
+			"acl": [ "luci-app-adguardhome2" ],
+			"uci": { "adguardhome2": true }
+		}
+	},
+	"admin/services/adguardhome2/config": {
+		"title": "Settings",
+		"order": 1,
+		"action": {
+			"type": "view",
+			"path": "adguardhome2/config"
+		}
+	},
+	"admin/services/adguardhome2/yaml": {
+		"title": "YAML Config",
+		"order": 2,
+		"action": {
+			"type": "view",
+			"path": "adguardhome2/yaml"
+		}
+	},
+	"admin/services/adguardhome2/log": {
+		"title": "Logs",
+		"order": 3,
+		"action": {
+			"type": "view",
+			"path": "adguardhome2/log"
+		}
+	}
+}

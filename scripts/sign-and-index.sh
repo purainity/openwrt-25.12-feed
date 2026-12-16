@@ -116,10 +116,10 @@ cat <<EOF
 <h2>一键添加到路由器</h2>
 <pre>mkdir -p /etc/apk/keys /etc/apk/repositories.d
 wget -O /etc/apk/keys/custom-25.12-feed.pem ${PAGES_BASE}/keys/feed.pub.pem
-feed='@custom ${PAGES_BASE}/x86_64/packages.adb'
+feed='${PAGES_BASE}/x86_64/packages.adb'
 grep -qxF "\$feed" /etc/apk/repositories.d/customfeeds.list 2>/dev/null || printf '%s\n' "\$feed" >> /etc/apk/repositories.d/customfeeds.list
 apk update</pre>
-<p>提示：装与官方源同名的增强包时使用 <code>@custom</code> 标签（例如 <code>apk add luci-app-adguardhome@custom luci-i18n-adguardhome-zh-cn@custom</code>）；非同名包可直接 <code>apk add bandix luci-app-bandix</code> 或在 LuCI「系统 → 软件包」页面直接搜索安装。</p>
+<p>本源已对与 OpenWrt 25.12 官方源重名的软件包统一采用 <code>2</code> 后缀避让（如 <code>luci-app-adguardhome2</code>、<code>luci-app-cloudflared2</code>、<code>luci-app-openlist2</code>），零重名冲突，无需 <code>@tag</code> 即可直接在 LuCI「系统 → 软件包」或 <code>apk add</code> 搜索、安装与升级。</p>
 
 <h2>当前索引软件包列表</h2>
 <table>

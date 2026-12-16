@@ -1,0 +1,164 @@
+#!/bin/sh /etc/rc.common
+
+USE_PROCD=1
+START=95
+STOP=10
+
+CONF="adguardhome2"
+CTL="/usr/libexec/adguardhome2-ctl"
+RAM_WORK="/tmp/adguardhome2-ram/work"
+
+append_extra_arg() {
+	[ -n "$1" ] && procd_append_param command "$1"
+}
+
+add_jail_ro() {
+	[ -n "$1" ] && procd_add_jail_mount "$1"
+}
+
+add_jail_rw() {
+	[ -n "$1" ] && procd_add_jail_mount_rw "$1"
+}
+
+start_service() {
+	config_load "$CONF"
+
+	local enabled bin_path work_dir config_file web_addr logfile pidfile
+	local no_check_update local_frontend verbose glinet no_permcheck
+	local run_from_memory space_guard wait_on_boot
+	local user group nice gogc gomaxprocs gomemlimit jail_enabled
+
+	config_get_bool enabled config enabled 0
+	if [ "$enabled" -ne 1 ]; then
+		"$CTL" revert-dns >/dev/null 2>&1 || true
+		"$CTL" sync-cron >/dev/null 2>&1 || true
+		return 0
+	fi
+
+	# 协调停用原厂 /etc/init.d/adguardhome，确保零冲突
+	if [ -x /etc/init.d/adguardhome ]; then
+		/etc/init.d/adguardhome stop >/dev/null 2>&1 || true
+		/etc/init.d/adguardhome disable >/dev/null 2>&1 || true
+	fi
+
+	config_get bin_path config bin_path '/usr/bin/AdGuardHome'
+	config_get work_dir config work_dir '/etc/AdGuardHome'
+	config_get config_file config config_file "${work_dir}/AdGuardHome.yaml"
+	config_get web_addr config web_addr ''
+	config_get logfile config logfile '/var/log/adguardhome2.log'
+	config_get pidfile config pidfile ''
+	config_get_bool no_check_update config no_check_update 1
+	config_get_bool local_frontend config local_frontend 0
+	config_get_bool verbose config verbose 0
+	config_get_bool glinet config glinet 0
+	config_get_bool no_permcheck config no_permcheck 0
+	config_get_bool run_from_memory config run_from_memory 0
+	config_get_bool space_guard config space_guard 1
+	config_get_bool wait_on_boot config wait_on_boot 0
+	config_get user config user 'root'
+	config_get group config group 'root'
+	config_get nice config nice '0'
+	config_get gogc config gogc '0'
+	config_get gomaxprocs config gomaxprocs '0'
+	config_get gomemlimit config gomemlimit '0'
+	config_get_bool jail_enabled config jail_enabled 0
+
+	[ -x "$bin_path" ] || return 1
+	[ -z "$group" ] && group="$(id -gn "$user" 2>/dev/null || echo root)"
+
+	mkdir -p "$work_dir" "${work_dir}/data" "$(dirname "$config_file")"
+	[ -f "$config_file" ] || "$CTL" init-template "$config_file"
+	chown -R "$user:$group" "$work_dir" 2>/dev/null || true
+
+	if [ -n "$logfile" ] && [ "$logfile" != "syslog" ]; then
+		mkdir -p "$(dirname "$logfile")" 2>/dev/null || true
+		touch "$logfile" 2>/dev/null || true
+		chown "$user:$group" "$logfile" 2>/dev/null || true
+	fi
+
+	local active_work="$work_dir"
+	if [ "$run_from_memory" -eq 1 ]; then
+		"$CTL" ram-load
+		active_work="$RAM_WORK"
+	fi
+
+	"$CTL" sync-keep
+	"$CTL" sync-cron
+	"$CTL" space-check
+
+	procd_open_instance core
+	procd_set_param command "$bin_path"
+	procd_append_param command -c "$config_file"
+	procd_append_param command -w "$active_work"
+	[ -n "$web_addr" ] && procd_append_param command --web-addr "$web_addr"
+	[ -n "$logfile" ] && procd_append_param command -l "$logfile"
+	[ -n "$pidfile" ] && procd_append_param command --pidfile "$pidfile"
+	[ "$no_check_update" -eq 1 ] && procd_append_param command --no-check-update
+	[ "$local_frontend" -eq 1 ] && procd_append_param command --local-frontend
+	[ "$verbose" -eq 1 ] && procd_append_param command -v
+	[ "$glinet" -eq 1 ] && procd_append_param command --glinet
+	[ "$no_permcheck" -eq 1 ] && procd_append_param command --no-permcheck
+
+	config_list_foreach config extra_args append_extra_arg
+
+	[ -n "$gogc" ] && [ "$gogc" != "0" ] && procd_append_param env GOGC="$gogc"
+	[ -n "$gomaxprocs" ] && [ "$gomaxprocs" != "0" ] && procd_append_param env GOMAXPROCS="$gomaxprocs"
+	[ -n "$gomemlimit" ] && [ "$gomemlimit" != "0" ] && procd_append_param env GOMEMLIMIT="$gomemlimit"
+
+	if [ "$jail_enabled" -eq 1 ]; then
+		procd_add_jail adguardhome2 log
+		procd_add_jail_mount /etc/ssl/certs /etc/hosts /etc/resolv.conf
+		procd_add_jail_mount_rw "$(dirname "$config_file")" "$active_work"
+		[ -n "$logfile" ] && [ "$logfile" != "syslog" ] && procd_add_jail_mount_rw "$(dirname "$logfile")"
+		config_list_foreach config jail_mount_ro add_jail_ro
+		config_list_foreach config jail_mount_rw add_jail_rw
+	fi
+
+	procd_set_param nice "$nice"
+	procd_set_param user "$user"
+	procd_set_param group "$group"
+	procd_set_param respawn
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_close_instance
+
+	# 后台轻量守护实例（空间保护 + 内存定时无重启回写）
+	if [ "$space_guard" -eq 1 ] || [ "$run_from_memory" -eq 1 ]; then
+		procd_open_instance monitor
+		procd_set_param command "$CTL" monitor-loop
+		procd_set_param respawn
+		procd_close_instance
+	fi
+
+	# DNS 集成接管（fw4/dnsmasq/PassWall 联动）
+	"$CTL" apply-dns || true
+
+	# 可选：开机等待网络就绪后再重载一次，防过滤器拉取失败
+	if [ "$wait_on_boot" -eq 1 ] && [ ! -f /tmp/.adguardhome2_boot_checked ]; then
+		touch /tmp/.adguardhome2_boot_checked
+		(
+			for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
+				ping -c 1 -W 2 223.5.5.5 >/dev/null 2>&1 && break
+				sleep 5
+			done
+			sleep 3
+			killall -HUP AdGuardHome 2>/dev/null || true
+		) &
+	fi
+}
+
+stop_service() {
+	"$CTL" revert-dns >/dev/null 2>&1 || true
+	# 等待核心退出后再执行最终安全回写
+	sleep 1
+	config_load "$CONF"
+	local run_from_memory
+	config_get_bool run_from_memory config run_from_memory 0
+	if [ "$run_from_memory" -eq 1 ]; then
+		"$CTL" writeback >/dev/null 2>&1 || true
+	fi
+}
+
+service_triggers() {
+	procd_add_reload_trigger "$CONF"
+}

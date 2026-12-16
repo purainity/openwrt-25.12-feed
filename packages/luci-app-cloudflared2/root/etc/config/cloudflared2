@@ -1,0 +1,13 @@
+
+config cloudflared2 'config'
+	option enabled '0'
+	option protocol 'auto'
+	option edge_ip_version 'auto'
+	list interfaces 'wan'
+	option loglevel 'info'
+	option logfile '/var/log/cloudflared.log'
+	option output 'default'
+	option no_autoupdate '1'
+	option management_diagnostics '1'
+	option config '/etc/cloudflared/config.yml'
+	option origincert '/etc/cloudflared/cert.pem'

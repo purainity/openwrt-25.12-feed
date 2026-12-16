@@ -1,0 +1,37 @@
+{
+	"admin/services/cloudflared2": {
+		"title": "Cloudflared",
+		"order": 58,
+		"action": {
+			"type": "firstchild"
+		},
+		"depends": {
+			"acl": [ "luci-app-cloudflared2" ],
+			"uci": { "cloudflared2": true }
+		}
+	},
+	"admin/services/cloudflared2/config": {
+		"title": "Settings",
+		"order": 1,
+		"action": {
+			"type": "view",
+			"path": "cloudflared2/config"
+		}
+	},
+	"admin/services/cloudflared2/yaml": {
+		"title": "Config File (YAML)",
+		"order": 2,
+		"action": {
+			"type": "view",
+			"path": "cloudflared2/yaml"
+		}
+	},
+	"admin/services/cloudflared2/log": {
+		"title": "Logs",
+		"order": 3,
+		"action": {
+			"type": "view",
+			"path": "cloudflared2/log"
+		}
+	}
+}

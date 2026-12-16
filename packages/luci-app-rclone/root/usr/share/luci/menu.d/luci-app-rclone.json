@@ -3,12 +3,35 @@
 		"title": "Rclone",
 		"order": 61,
 		"action": {
-			"type": "view",
-			"path": "rclone/config"
+			"type": "firstchild"
 		},
 		"depends": {
 			"acl": [ "luci-app-rclone" ],
-			"uci": { "rclone": true }
+			"uci": { "rclone-luci": true }
+		}
+	},
+	"admin/services/rclone/config": {
+		"title": "Settings",
+		"order": 1,
+		"action": {
+			"type": "view",
+			"path": "rclone"
+		}
+	},
+	"admin/services/rclone/conf": {
+		"title": "rclone.conf",
+		"order": 2,
+		"action": {
+			"type": "view",
+			"path": "rclone-conf"
+		}
+	},
+	"admin/services/rclone/log": {
+		"title": "Logs",
+		"order": 3,
+		"action": {
+			"type": "view",
+			"path": "rclone-log"
 		}
 	}
 }

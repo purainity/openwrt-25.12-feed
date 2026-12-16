@@ -3,12 +3,27 @@
 		"title": "Syncthing",
 		"order": 60,
 		"action": {
-			"type": "view",
-			"path": "syncthing/config"
+			"type": "firstchild"
 		},
 		"depends": {
 			"acl": [ "luci-app-syncthing" ],
-			"uci": { "syncthing": true }
+			"uci": { "syncthing-luci": true }
+		}
+	},
+	"admin/services/syncthing/config": {
+		"title": "Settings",
+		"order": 1,
+		"action": {
+			"type": "view",
+			"path": "syncthing"
+		}
+	},
+	"admin/services/syncthing/log": {
+		"title": "Logs",
+		"order": 2,
+		"action": {
+			"type": "view",
+			"path": "syncthing-log"
 		}
 	}
 }

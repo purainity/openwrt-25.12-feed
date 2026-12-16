@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=ddns-go
 PKG_VERSION:=$(if $(DDNS_GO_VERSION),$(DDNS_GO_VERSION),6.18.2)
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 PKG_LICENSE:=MIT
 
 PKG_SOURCE:=ddns-go_$(PKG_VERSION)_linux_x86_64.tar.gz
@@ -23,7 +23,12 @@ define Package/ddns-go
 endef
 
 define Package/ddns-go/description
-  Simple and easy to use DDNS tool supporting IPv4/IPv6 (official upstream release binary).
+  Simple and easy to use DDNS tool supporting IPv4/IPv6 (official upstream release binary with OpenWrt procd service).
+endef
+
+define Package/ddns-go/conffiles
+/etc/config/ddns-go
+/etc/ddns-go/ddns-go-config.yaml
 endef
 
 define Build/Prepare
@@ -35,8 +40,10 @@ define Build/Compile
 endef
 
 define Package/ddns-go/install
-	$(INSTALL_DIR) $(1)/usr/bin
+	$(INSTALL_DIR) $(1)/usr/bin $(1)/etc/config $(1)/etc/init.d
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/ddns-go $(1)/usr/bin/ddns-go
+	$(INSTALL_CONF) ./files/ddns-go.config $(1)/etc/config/ddns-go
+	$(INSTALL_BIN) ./files/ddns-go.init $(1)/etc/init.d/ddns-go
 endef
 
 $(eval $(call BuildPackage,ddns-go))

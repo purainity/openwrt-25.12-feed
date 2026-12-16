@@ -15,15 +15,16 @@ if [[ ! -f "$SDK_DIR/Makefile" ]]; then
   exit 1
 fi
 
-echo "==> 1. 准备第三方纯 JS LuCI 与应用源码到 SDK package/ 目录"
+echo "==> 1. 准备自研与社区纯 JS LuCI 源码到 SDK package/ 目录"
 CUSTOM_DIR="$SDK_DIR/package/custom-feed"
 rm -rf "$CUSTOM_DIR"
 mkdir -p "$CUSTOM_DIR"
 
-# 1) 本仓库自维护包：luci-app-syncthing, luci-app-rclone, luci-app-cloudflared, ddns-go (官方二进制封装)
+# 1) 本仓库自维护包：luci-app-adguardhome2, luci-app-cloudflared2, luci-app-syncthing, luci-app-rclone, ddns-go
+cp -a "$REPO_ROOT/packages/luci-app-adguardhome2" "$CUSTOM_DIR/"
+cp -a "$REPO_ROOT/packages/luci-app-cloudflared2" "$CUSTOM_DIR/"
 cp -a "$REPO_ROOT/packages/luci-app-syncthing" "$CUSTOM_DIR/"
 cp -a "$REPO_ROOT/packages/luci-app-rclone" "$CUSTOM_DIR/"
-cp -a "$REPO_ROOT/packages/luci-app-cloudflared" "$CUSTOM_DIR/"
 cp -a "$REPO_ROOT/packages/ddns-go" "$CUSTOM_DIR/"
 
 # 自动探测 ddns-go 最新版本号
@@ -39,24 +40,36 @@ rm -rf "$CUSTOM_DIR/_poweroff"
 # 3) rabbitrogi/luci-app-zerotier (24.10/25.12 纯 JS ZeroTier)
 git clone --depth=1 https://github.com/rabbitrogi/luci-app-zerotier.git "$CUSTOM_DIR/luci-app-zerotier"
 
-# 4) sbwml/openwrt_pkgs -> luci-app-socat (25.12 纯 JS + procd)
+# 4) sbwml/openwrt_pkgs (纯 JS 套件集：socat, autoreboot, ramfree, vlmcsd, netspeedtest + speedtest-cli)
 git clone --depth=1 --filter=blob:none --sparse https://github.com/sbwml/openwrt_pkgs.git "$CUSTOM_DIR/_sbwml"
-git -C "$CUSTOM_DIR/_sbwml" sparse-checkout set luci-app-socat
-mv "$CUSTOM_DIR/_sbwml/luci-app-socat" "$CUSTOM_DIR/luci-app-socat"
+git -C "$CUSTOM_DIR/_sbwml" sparse-checkout set \
+  luci-app-socat \
+  luci-app-autoreboot \
+  luci-app-ramfree \
+  vlmcsd \
+  luci-app-vlmcsd \
+  speedtest-cli \
+  luci-app-netspeedtest
+for d in luci-app-socat luci-app-autoreboot luci-app-ramfree vlmcsd luci-app-vlmcsd speedtest-cli luci-app-netspeedtest; do
+  mv "$CUSTOM_DIR/_sbwml/$d" "$CUSTOM_DIR/$d"
+done
 rm -rf "$CUSTOM_DIR/_sbwml"
 
-# 5) gdy666/luci-app-lucky (lucky v3 官方最新预编译二进制 + 纯 JS LuCI)
+# 5) sbwml/luci-app-webdav (纯 JS 原生 nginx WebDAV 服务端)
+git clone --depth=1 https://github.com/sbwml/luci-app-webdav.git "$CUSTOM_DIR/luci-app-webdav"
+
+# 6) gdy666/luci-app-lucky (lucky v3 官方最新预编译二进制 + 纯 JS LuCI)
 git clone --depth=1 https://github.com/gdy666/luci-app-lucky.git "$CUSTOM_DIR/_lucky"
 mv "$CUSTOM_DIR/_lucky/lucky" "$CUSTOM_DIR/lucky"
 mv "$CUSTOM_DIR/_lucky/luci-app-lucky" "$CUSTOM_DIR/luci-app-lucky"
 rm -rf "$CUSTOM_DIR/_lucky"
 
-# 6) sirpdboy/luci-app-ddns-go (纯 JS DDNS-GO 界面，配合官方二进制 ddns-go 包)
+# 7) sirpdboy/luci-app-ddns-go (纯 JS DDNS-GO 界面，配合官方二进制 ddns-go 包)
 git clone --depth=1 https://github.com/sirpdboy/luci-app-ddns-go.git "$CUSTOM_DIR/_ddnsgo"
 mv "$CUSTOM_DIR/_ddnsgo/luci-app-ddns-go" "$CUSTOM_DIR/luci-app-ddns-go"
 rm -rf "$CUSTOM_DIR/_ddnsgo"
 
-echo "==> 2. 仅初始化 base 与必要的 luci 基础包（避免把 packages feed 的 syncthing/rclone 等官方核心拉入重编）"
+echo "==> 2. 仅初始化 base 与必要的 luci 基础包（避免拉入官方 packages 核心重编）"
 cd "$SDK_DIR"
 ./scripts/feeds update base luci
 ./scripts/feeds install -a -p base
@@ -71,6 +84,10 @@ CONFIG_LUCI_LANG_zh_Hans=y
 # CONFIG_ALL is not set
 # CONFIG_ALL_NONSHARED is not set
 # CONFIG_ALL_KMODS is not set
+CONFIG_PACKAGE_luci-app-adguardhome2=m
+CONFIG_PACKAGE_luci-i18n-adguardhome2-zh-cn=m
+CONFIG_PACKAGE_luci-app-cloudflared2=m
+CONFIG_PACKAGE_luci-i18n-cloudflared2-zh-cn=m
 CONFIG_PACKAGE_luci-app-syncthing=m
 CONFIG_PACKAGE_luci-i18n-syncthing-zh-cn=m
 CONFIG_PACKAGE_luci-app-rclone=m
@@ -81,8 +98,18 @@ CONFIG_PACKAGE_luci-app-zerotier=m
 CONFIG_PACKAGE_luci-i18n-zerotier-zh-cn=m
 CONFIG_PACKAGE_luci-app-socat=m
 CONFIG_PACKAGE_luci-i18n-socat-zh-cn=m
-CONFIG_PACKAGE_luci-app-cloudflared=m
-CONFIG_PACKAGE_luci-i18n-cloudflared-zh-cn=m
+CONFIG_PACKAGE_luci-app-webdav=m
+CONFIG_PACKAGE_luci-i18n-webdav-zh-cn=m
+CONFIG_PACKAGE_luci-app-autoreboot=m
+CONFIG_PACKAGE_luci-i18n-autoreboot-zh-cn=m
+CONFIG_PACKAGE_luci-app-ramfree=m
+CONFIG_PACKAGE_luci-i18n-ramfree-zh-cn=m
+CONFIG_PACKAGE_vlmcsd=m
+CONFIG_PACKAGE_luci-app-vlmcsd=m
+CONFIG_PACKAGE_luci-i18n-vlmcsd-zh-cn=m
+CONFIG_PACKAGE_speedtest-cli=m
+CONFIG_PACKAGE_luci-app-netspeedtest=m
+CONFIG_PACKAGE_luci-i18n-netspeedtest-zh-cn=m
 CONFIG_PACKAGE_lucky=m
 CONFIG_PACKAGE_luci-app-lucky=m
 CONFIG_PACKAGE_luci-i18n-lucky-zh-cn=m
@@ -93,15 +120,23 @@ EOF
 make defconfig
 
 echo "==> 校验自定义包已在 .config 中处于 =m 状态"
-grep -E '^CONFIG_PACKAGE_(luci-app-syncthing|luci-app-rclone|luci-app-poweroffdevice|luci-app-zerotier|luci-app-socat|luci-app-cloudflared|lucky|luci-app-lucky|ddns-go|luci-app-ddns-go|luci-i18n-(syncthing|rclone|poweroffdevice|zerotier|socat|cloudflared|lucky|ddns-go)-zh-cn)=' .config || true
+grep -E '^CONFIG_PACKAGE_(luci-app-|luci-i18n-|lucky|ddns-go|vlmcsd|speedtest-cli)' .config | grep '=m$' || true
 
 BUILD_TARGETS=(
+  "package/custom-feed/luci-app-adguardhome2"
+  "package/custom-feed/luci-app-cloudflared2"
   "package/custom-feed/luci-app-syncthing"
   "package/custom-feed/luci-app-rclone"
   "package/custom-feed/luci-app-poweroffdevice"
   "package/custom-feed/luci-app-zerotier"
   "package/custom-feed/luci-app-socat"
-  "package/custom-feed/luci-app-cloudflared"
+  "package/custom-feed/luci-app-webdav"
+  "package/custom-feed/luci-app-autoreboot"
+  "package/custom-feed/luci-app-ramfree"
+  "package/custom-feed/vlmcsd"
+  "package/custom-feed/luci-app-vlmcsd"
+  "package/custom-feed/speedtest-cli"
+  "package/custom-feed/luci-app-netspeedtest"
   "package/custom-feed/lucky"
   "package/custom-feed/luci-app-lucky"
   "package/custom-feed/ddns-go"
@@ -115,8 +150,11 @@ for tgt in "${BUILD_TARGETS[@]}"; do
 done
 
 echo "==> 4. 收集 SDK 产出的所有自定义 APK（排除官方基础依赖包）"
-# SDK 会把我们编的包放在 bin/packages/x86_64/base/ 下
 COLLECT_PATTERNS=(
+  "luci-app-adguardhome2"
+  "luci-i18n-adguardhome2-"
+  "luci-app-cloudflared2"
+  "luci-i18n-cloudflared2-"
   "luci-app-syncthing"
   "luci-i18n-syncthing-"
   "luci-app-rclone"
@@ -127,8 +165,18 @@ COLLECT_PATTERNS=(
   "luci-i18n-zerotier-"
   "luci-app-socat"
   "luci-i18n-socat-"
-  "luci-app-cloudflared"
-  "luci-i18n-cloudflared-"
+  "luci-app-webdav"
+  "luci-i18n-webdav-"
+  "luci-app-autoreboot"
+  "luci-i18n-autoreboot-"
+  "luci-app-ramfree"
+  "luci-i18n-ramfree-"
+  "vlmcsd-"
+  "luci-app-vlmcsd"
+  "luci-i18n-vlmcsd-"
+  "speedtest-cli-"
+  "luci-app-netspeedtest"
+  "luci-i18n-netspeedtest-"
   "lucky-"
   "luci-app-lucky"
   "luci-i18n-lucky-"
@@ -142,7 +190,6 @@ while IFS= read -r -d '' f; do
   bn="$(basename "$f")"
   for pat in "${COLLECT_PATTERNS[@]}"; do
     if [[ "$bn" == ${pat}* ]]; then
-      # 仅保留简体中文或主包，不打包多余小语种（如需其他语言可放开）
       if [[ "$bn" == luci-i18n-* && "$bn" != *-zh-cn-* ]]; then
         continue 2
       fi

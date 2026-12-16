@@ -1,0 +1,132 @@
+#!/bin/sh /etc/rc.common
+
+START=90
+STOP=10
+
+PROG=/usr/bin/syncthing
+CONF=syncthing-luci
+USE_PROCD=1
+
+append_extra_arg() {
+	[ -n "$1" ] && procd_append_param command "$1"
+}
+
+service_triggers() {
+	procd_add_reload_trigger "$CONF"
+}
+
+start_service() {
+	config_load "$CONF"
+
+	local enabled home cfg_dir data_dir gui_address gui_apikey
+	local db_maintenance_interval db_delete_retention_interval
+	local log_file log_level log_max_old_files log_max_size log_format_timestamp
+	local log_format_level_string log_format_level_syslog
+	local audit auditfile allow_newer_config paused unpaused
+	local no_browser no_port_probing no_restart no_upgrade debug_gui_assets_dir
+	local user group nice gc maxprocs memlimit
+
+	config_get_bool enabled syncthing enabled 0
+	[ "$enabled" -eq 1 ] || return 0
+
+	# 协调停用原厂 /etc/init.d/syncthing，避免端口与目录冲突
+	if [ -x /etc/init.d/syncthing ]; then
+		/etc/init.d/syncthing stop >/dev/null 2>&1 || true
+		/etc/init.d/syncthing disable >/dev/null 2>&1 || true
+	fi
+
+	config_get home syncthing home '/etc/syncthing'
+	config_get cfg_dir syncthing config ''
+	config_get data_dir syncthing data ''
+	config_get gui_address syncthing gui_address 'http://0.0.0.0:8384'
+	config_get gui_apikey syncthing gui_apikey ''
+	config_get db_maintenance_interval syncthing db_maintenance_interval ''
+	config_get db_delete_retention_interval syncthing db_delete_retention_interval ''
+	config_get log_file syncthing log_file '/var/log/syncthing.log'
+	config_get log_level syncthing log_level 'INFO'
+	config_get log_max_old_files syncthing log_max_old_files '7'
+	config_get log_max_size syncthing log_max_size '1048576'
+	config_get log_format_timestamp syncthing log_format_timestamp ''
+	config_get log_format_level_string syncthing log_format_level_string ''
+	config_get log_format_level_syslog syncthing log_format_level_syslog ''
+	config_get_bool audit syncthing audit 0
+	config_get auditfile syncthing auditfile ''
+	config_get_bool allow_newer_config syncthing allow_newer_config 0
+	config_get_bool paused syncthing paused 0
+	config_get_bool unpaused syncthing unpaused 0
+	config_get_bool no_browser syncthing no_browser 1
+	config_get_bool no_port_probing syncthing no_port_probing 1
+	config_get_bool no_restart syncthing no_restart 1
+	config_get_bool no_upgrade syncthing no_upgrade 1
+	config_get debug_gui_assets_dir syncthing debug_gui_assets_dir ''
+	config_get user syncthing user 'syncthing'
+	config_get group syncthing group 'syncthing'
+	config_get nice syncthing nice '0'
+	config_get gc syncthing gc '0'
+	config_get maxprocs syncthing maxprocs '0'
+	config_get memlimit syncthing memlimit ''
+
+	[ -z "$group" ] && group="$(id -gn "$user" 2>/dev/null || echo root)"
+
+	for d in "$home" "$cfg_dir" "$data_dir"; do
+		if [ -n "$d" ]; then
+			mkdir -p "$d"
+			chown -R "$user:$group" "$d" 2>/dev/null || true
+		fi
+	done
+
+	if [ -n "$log_file" ] && [ "$log_file" != "-" ]; then
+		mkdir -p "$(dirname "$log_file")" 2>/dev/null || true
+		touch "$log_file" 2>/dev/null || true
+		chown "$user:$group" "$log_file" 2>/dev/null || true
+	fi
+
+	procd_open_instance syncthing-luci
+	procd_set_param command "$PROG" serve
+
+	[ -n "$gc" ] && [ "$gc" != "0" ] && procd_append_param env GOGC="$gc"
+	[ -n "$maxprocs" ] && [ "$maxprocs" != "0" ] && procd_append_param env GOMAXPROCS="$maxprocs"
+	[ -n "$memlimit" ] && [ "$memlimit" != "0" ] && procd_append_param env GOMEMLIMIT="$memlimit"
+
+	if [ -n "$cfg_dir" ] || [ -n "$data_dir" ]; then
+		[ -n "$cfg_dir" ] && procd_append_param command --config="$cfg_dir"
+		[ -n "$data_dir" ] && procd_append_param command --data="$data_dir"
+	else
+		procd_append_param command --home="$home"
+	fi
+
+	[ -n "$gui_address" ] && procd_append_param command --gui-address="$gui_address"
+	[ -n "$gui_apikey" ] && procd_append_param command --gui-apikey="$gui_apikey"
+	[ -n "$db_maintenance_interval" ] && procd_append_param command --db-maintenance-interval="$db_maintenance_interval"
+	[ -n "$db_delete_retention_interval" ] && procd_append_param command --db-delete-retention-interval="$db_delete_retention_interval"
+	[ -n "$log_file" ] && procd_append_param command --log-file="$log_file"
+	[ -n "$log_level" ] && procd_append_param command --log-level="$log_level"
+	[ -n "$log_max_old_files" ] && procd_append_param command --log-max-old-files="$log_max_old_files"
+	[ -n "$log_max_size" ] && procd_append_param command --log-max-size="$log_max_size"
+	[ -n "$log_format_timestamp" ] && procd_append_param command --log-format-timestamp="$log_format_timestamp"
+	[ "$log_format_level_string" = "1" ] && procd_append_param command --log-format-level-string
+	[ "$log_format_level_string" = "0" ] && procd_append_param command --no-log-format-level-string
+	[ "$log_format_level_syslog" = "1" ] && procd_append_param command --log-format-level-syslog
+	[ "$log_format_level_syslog" = "0" ] && procd_append_param command --no-log-format-level-syslog
+	[ "$audit" -eq 1 ] && procd_append_param command --audit
+	[ -n "$auditfile" ] && procd_append_param command --auditfile="$auditfile"
+	[ "$allow_newer_config" -eq 1 ] && procd_append_param command --allow-newer-config
+	[ "$paused" -eq 1 ] && procd_append_param command --paused
+	[ "$unpaused" -eq 1 ] && procd_append_param command --unpaused
+	[ "$no_browser" -eq 1 ] && procd_append_param command --no-browser
+	[ "$no_port_probing" -eq 1 ] && procd_append_param command --no-port-probing
+	[ "$no_restart" -eq 1 ] && procd_append_param command --no-restart
+	[ "$no_upgrade" -eq 1 ] && procd_append_param command --no-upgrade
+	[ -n "$debug_gui_assets_dir" ] && procd_append_param command --debug-gui-assets-dir="$debug_gui_assets_dir"
+
+	config_list_foreach syncthing extra_args append_extra_arg
+
+	procd_set_param nice "$nice"
+	procd_set_param term_timeout 15
+	procd_set_param user "$user"
+	procd_set_param group "$group"
+	procd_set_param respawn
+	procd_set_param stdout 0
+	procd_set_param stderr 1
+	procd_close_instance
+}

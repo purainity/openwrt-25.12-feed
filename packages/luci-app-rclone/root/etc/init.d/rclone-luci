@@ -1,0 +1,158 @@
+#!/bin/sh /etc/rc.common
+
+USE_PROCD=1
+START=95
+STOP=10
+
+PROG="/usr/bin/rclone"
+CONF="rclone-luci"
+
+append_str() {
+	local opt="$1"
+	local flag="$2"
+	local def="$3"
+	local val
+	config_get val "global" "$opt" "$def"
+	[ -n "$val" ] && procd_append_param command "${flag}=${val}"
+}
+
+append_bool_true() {
+	local opt="$1"
+	local flag="$2"
+	local def="${3:-0}"
+	local val
+	config_get_bool val "global" "$opt" "$def"
+	[ "$val" -eq 1 ] && procd_append_param command "$flag"
+}
+
+append_list_flag() {
+	local val="$1"
+	local flag="$2"
+	[ -n "$val" ] && procd_append_param command "${flag}=${val}"
+}
+
+append_extra_arg() {
+	[ -n "$1" ] && procd_append_param command "$1"
+}
+
+start_service() {
+	config_load "$CONF"
+
+	local enabled config_path log_file rc_files user group nice
+	local proxy_enabled proxy_addr no_proxy
+
+	config_get_bool enabled global enabled 0
+	[ "$enabled" -eq 1 ] || return 0
+
+	# 协调停用原厂 rclone-config 的 /etc/init.d/rclone，防止重复占用端口
+	if [ -x /etc/init.d/rclone ]; then
+		/etc/init.d/rclone stop >/dev/null 2>&1 || true
+		/etc/init.d/rclone disable >/dev/null 2>&1 || true
+	fi
+
+	config_get config_path global config_path '/etc/rclone/rclone.conf'
+	config_get log_file global log_file '/var/log/rclone.log'
+	config_get rc_files global rc_files ''
+	config_get user global user 'root'
+	config_get group global group 'root'
+	config_get nice global nice '0'
+	config_get_bool proxy_enabled global proxy_enabled 0
+	config_get proxy_addr global proxy_addr ''
+	config_get no_proxy global no_proxy ''
+
+	[ -z "$group" ] && group="$(id -gn "$user" 2>/dev/null || echo root)"
+
+	mkdir -p "$(dirname "$config_path")" 2>/dev/null || true
+	touch "$config_path" 2>/dev/null || true
+	chown "$user:$group" "$(dirname "$config_path")" "$config_path" 2>/dev/null || true
+
+	mkdir -p /lib/upgrade/keep.d 2>/dev/null || true
+	echo "$config_path" > /lib/upgrade/keep.d/luci-app-rclone
+
+	if [ -n "$log_file" ]; then
+		mkdir -p "$(dirname "$log_file")" 2>/dev/null || true
+		touch "$log_file" 2>/dev/null || true
+		chown "$user:$group" "$log_file" 2>/dev/null || true
+	fi
+
+	procd_open_instance "$CONF"
+	procd_set_param command "$PROG" rcd
+
+	procd_append_param command "--config=${config_path}"
+	append_str "rc_addr" "--rc-addr" "0.0.0.0:5572"
+
+	# WebUI
+	append_bool_true "rc_web_gui" "--rc-web-gui" 1
+	append_bool_true "rc_web_gui_no_open_browser" "--rc-web-gui-no-open-browser" 1
+	append_bool_true "rc_web_gui_update" "--rc-web-gui-update" 0
+	append_bool_true "rc_web_gui_force_update" "--rc-web-gui-force-update" 0
+	append_str "rc_web_fetch_url" "--rc-web-fetch-url"
+	if [ -n "$rc_files" ] && [ -d "$rc_files" ]; then
+		procd_append_param command "--rc-files=${rc_files}"
+	fi
+	append_str "rc_baseurl" "--rc-baseurl"
+	append_str "rc_template" "--rc-template"
+
+	# 认证与 CORS
+	local rc_no_auth
+	config_get_bool rc_no_auth global rc_no_auth 0
+	if [ "$rc_no_auth" -eq 1 ]; then
+		procd_append_param command "--rc-no-auth"
+	else
+		append_str "rc_user" "--rc-user"
+		append_str "rc_pass" "--rc-pass"
+		append_str "rc_htpasswd" "--rc-htpasswd"
+		append_str "rc_realm" "--rc-realm"
+		append_str "rc_salt" "--rc-salt"
+		append_str "rc_user_from_header" "--rc-user-from-header"
+	fi
+	append_str "rc_allow_origin" "--rc-allow-origin"
+
+	# TLS
+	append_str "rc_cert" "--rc-cert"
+	append_str "rc_key" "--rc-key"
+	append_str "rc_client_ca" "--rc-client-ca"
+	append_str "rc_min_tls_version" "--rc-min-tls-version"
+
+	# 远程对象服务、指标与超时
+	append_bool_true "rc_serve" "--rc-serve" 0
+	append_bool_true "rc_serve_no_modtime" "--rc-serve-no-modtime" 0
+	append_bool_true "rc_enable_metrics" "--rc-enable-metrics" 0
+	append_str "rc_server_read_timeout" "--rc-server-read-timeout"
+	append_str "rc_server_write_timeout" "--rc-server-write-timeout"
+	append_str "rc_job_expire_duration" "--rc-job-expire-duration"
+	append_str "rc_job_expire_interval" "--rc-job-expire-interval"
+	append_str "rc_max_header_bytes" "--rc-max-header-bytes"
+	config_list_foreach global rc_response_header append_list_flag "--rc-response-header"
+
+	# 日志与全局传输/缓存
+	append_str "log_file" "--log-file"
+	append_str "log_level" "--log-level" "INFO"
+	append_str "bwlimit" "--bwlimit"
+	append_str "transfers" "--transfers"
+	append_str "checkers" "--checkers"
+	append_str "buffer_size" "--buffer-size"
+	append_str "cache_dir" "--cache-dir"
+	append_str "temp_dir" "--temp-dir"
+
+	# 附加自定义 CLI 参数
+	config_list_foreach global extra_args append_extra_arg
+
+	if [ "$proxy_enabled" -eq 1 ] && [ -n "$proxy_addr" ]; then
+		procd_set_param env all_proxy="$proxy_addr" https_proxy="$proxy_addr" http_proxy="$proxy_addr"
+		procd_append_param env ALL_PROXY="$proxy_addr" HTTPS_PROXY="$proxy_addr" HTTP_PROXY="$proxy_addr"
+		[ -n "$no_proxy" ] && procd_append_param env no_proxy="$no_proxy" NO_PROXY="$no_proxy"
+	fi
+
+	procd_set_param nice "$nice"
+	procd_set_param user "$user"
+	procd_set_param group "$group"
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_set_param respawn
+	procd_close_instance
+}
+
+service_triggers() {
+	procd_add_reload_trigger "$CONF"
+}
