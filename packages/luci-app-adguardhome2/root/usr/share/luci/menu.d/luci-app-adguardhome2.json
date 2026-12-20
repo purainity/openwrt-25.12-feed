@@ -19,7 +19,7 @@
 		}
 	},
 	"admin/services/adguardhome2/yaml": {
-		"title": "YAML Config",
+		"title": "Configuration",
 		"order": 2,
 		"action": {
 			"type": "view",

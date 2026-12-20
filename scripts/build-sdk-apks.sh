@@ -69,6 +69,11 @@ git clone --depth=1 https://github.com/sirpdboy/luci-app-ddns-go.git "$CUSTOM_DI
 mv "$CUSTOM_DIR/_ddnsgo/luci-app-ddns-go" "$CUSTOM_DIR/luci-app-ddns-go"
 rm -rf "$CUSTOM_DIR/_ddnsgo"
 
+# 8) sirpdboy/luci-app-timecontrol (纯 JS + nftables fw4 定时上网管控)
+git clone --depth=1 https://github.com/sirpdboy/luci-app-timecontrol.git "$CUSTOM_DIR/_timecontrol"
+mv "$CUSTOM_DIR/_timecontrol/luci-app-timecontrol" "$CUSTOM_DIR/luci-app-timecontrol"
+rm -rf "$CUSTOM_DIR/_timecontrol"
+
 echo "==> 2. 仅初始化 base 与必要的 luci 基础包（避免拉入官方 packages 核心重编）"
 cd "$SDK_DIR"
 ./scripts/feeds update base luci
@@ -116,6 +121,8 @@ CONFIG_PACKAGE_luci-i18n-lucky-zh-cn=m
 CONFIG_PACKAGE_ddns-go=m
 CONFIG_PACKAGE_luci-app-ddns-go=m
 CONFIG_PACKAGE_luci-i18n-ddns-go-zh-cn=m
+CONFIG_PACKAGE_luci-app-timecontrol=m
+CONFIG_PACKAGE_luci-i18n-timecontrol-zh-cn=m
 EOF
 make defconfig
 
@@ -141,6 +148,7 @@ BUILD_TARGETS=(
   "package/custom-feed/luci-app-lucky"
   "package/custom-feed/ddns-go"
   "package/custom-feed/luci-app-ddns-go"
+  "package/custom-feed/luci-app-timecontrol"
 )
 
 echo "==> 3. 逐个编译自定义 APK 包"
@@ -183,6 +191,8 @@ COLLECT_PATTERNS=(
   "ddns-go-"
   "luci-app-ddns-go"
   "luci-i18n-ddns-go-"
+  "luci-app-timecontrol"
+  "luci-i18n-timecontrol-"
 )
 
 FOUND=0

@@ -15,15 +15,15 @@
 		"order": 1,
 		"action": {
 			"type": "view",
-			"path": "rclone"
+			"path": "rclone/config"
 		}
 	},
 	"admin/services/rclone/conf": {
-		"title": "rclone.conf",
+		"title": "Configuration",
 		"order": 2,
 		"action": {
 			"type": "view",
-			"path": "rclone-conf"
+			"path": "rclone/conf"
 		}
 	},
 	"admin/services/rclone/log": {
@@ -31,7 +31,7 @@
 		"order": 3,
 		"action": {
 			"type": "view",
-			"path": "rclone-log"
+			"path": "rclone/log"
 		}
 	}
 }

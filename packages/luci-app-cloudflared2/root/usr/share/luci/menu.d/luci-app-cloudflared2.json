@@ -19,7 +19,7 @@
 		}
 	},
 	"admin/services/cloudflared2/yaml": {
-		"title": "Config File (YAML)",
+		"title": "Configuration",
 		"order": 2,
 		"action": {
 			"type": "view",

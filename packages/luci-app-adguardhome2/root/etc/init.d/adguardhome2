@@ -85,6 +85,7 @@ start_service() {
 	"$CTL" sync-keep
 	"$CTL" sync-cron
 	"$CTL" space-check
+	"$CTL" prepare-dns || true
 
 	procd_open_instance core
 	procd_set_param command "$bin_path"
@@ -130,7 +131,7 @@ start_service() {
 		procd_close_instance
 	fi
 
-	# DNS 集成接管（fw4/dnsmasq/PassWall 联动）
+	# DNS 集成接管（fw4/dnsmasq）
 	"$CTL" apply-dns || true
 
 	# 可选：开机等待网络就绪后再重载一次，防过滤器拉取失败

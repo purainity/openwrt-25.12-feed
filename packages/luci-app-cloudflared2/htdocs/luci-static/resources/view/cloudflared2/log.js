@@ -23,7 +23,7 @@ return view.extend({
 
 	render: function (data) {
 		var pre = E('pre', {
-			'style': 'width:100%;min-height:360px;max-height:600px;overflow:auto;background:#1e1e1e;color:#d4d4d4;padding:12px;border-radius:6px;font-size:12px;line-height:1.45;white-space:pre-wrap;word-break:break-all;'
+			'style': 'width:100%;min-height:380px;max-height:600px;overflow:auto;padding:12px;border:1px solid var(--border-color-medium, rgba(128,128,128,0.3));border-radius:4px;background:var(--background-color-low, rgba(128,128,128,0.08));font-family:monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-all;box-sizing:border-box;'
 		}, formatLog(data.content));
 
 		var refreshLog = function () {
@@ -34,33 +34,31 @@ return view.extend({
 
 		poll.add(refreshLog, 5);
 
-		var refreshBtn = E('button', {
-			'class': 'btn cbi-button cbi-button-action',
-			'type': 'button',
-			'click': refreshLog
-		}, _('Refresh'));
-
-		var clearBtn = E('button', {
-			'class': 'btn cbi-button cbi-button-reset',
-			'type': 'button',
-			'click': function () {
-				fs.write(data.path, '').then(function () {
-					pre.textContent = _('Log file is empty.');
-					ui.addNotification(null, E('p', _('Log cleared.')), 'info');
-				}).catch(function (err) {
-					ui.addNotification(null, E('p', _('Clear failed: ') + err.message), 'error');
-				});
-			}
-		}, _('Clear Log'));
+		var toolbar = E('div', { 'style': 'margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;' }, [
+			E('button', {
+				'class': 'btn cbi-button cbi-button-action',
+				'type': 'button',
+				'click': refreshLog
+			}, _('Refresh')),
+			E('button', {
+				'class': 'btn cbi-button cbi-button-reset',
+				'type': 'button',
+				'click': function () {
+					fs.write(data.path, '').then(function () {
+						pre.textContent = _('Log file is empty.');
+						ui.addNotification(null, E('p', _('Log cleared.')), 'info');
+					}).catch(function (err) {
+						ui.addNotification(null, E('p', _('Clear failed: ') + err.message), 'error');
+					});
+				}
+			}, _('Clear Log'))
+		]);
 
 		return E('div', { 'class': 'cbi-map' }, [
 			E('h2', {}, _('Cloudflared Logs')),
 			E('div', { 'class': 'cbi-map-descr' },
-				_('Showing latest 200 lines (newest first) from: ') + data.path),
-			E('div', { 'class': 'cbi-section' }, [
-				E('div', { 'style': 'margin-bottom:10px;display:flex;gap:8px;' }, [refreshBtn, clearBtn]),
-				pre
-			])
+				_('Showing latest 200 lines (newest first):') + ' ' + data.path),
+			E('div', { 'class': 'cbi-section' }, [toolbar, pre])
 		]);
 	},
 

@@ -4,43 +4,37 @@ msgstr ""
 "Language: zh_Hans\n"
 
 msgid "Cloudflared"
-msgstr "Cloudflared 隧道"
+msgstr "Cloudflared"
 
 msgid "Settings"
 msgstr "基本设置"
 
-msgid "Config File (YAML)"
-msgstr "配置文件 (YAML)"
+msgid "Configuration"
+msgstr "配置文件"
 
 msgid "Logs"
 msgstr "运行日志"
 
-msgid "Cloudflared Tunnel"
-msgstr "Cloudflared 隧道"
-
-msgid "Cloudflare Zero Trust Tunnel daemon with full CLI parameter support. Fill in Tunnel Token for remotely-managed mode, or leave Token empty for local YAML / CLI origin mode."
-msgstr "Cloudflare Zero Trust 内网穿透隧道（完整 CLI 参数支持）。填写隧道 Token 启用云端托管模式；留空则使用本地 YAML 或 CLI 源站模式。"
+msgid "Cloudflare Zero Trust Tunnel daemon with full CLI parameter support."
+msgstr "Cloudflare Zero Trust 内网穿透隧道服务（完整 CLI 参数支持）。"
 
 msgid "General Settings"
-msgstr "常规设置"
-
-msgid "Edge & Performance"
-msgstr "边缘与性能"
+msgstr "基本设置"
 
 msgid "Local Origin & Proxy"
 msgstr "本地源站与代理"
 
+msgid "Advanced Settings"
+msgstr "高级设置"
+
 msgid "DoH Proxy & Extra CLI"
 msgstr "DoH 代理与附加参数"
 
-msgid "Service Status"
-msgstr "运行状态"
+msgid "Running"
+msgstr "运行中"
 
-msgid "Cloudflared RUNNING"
-msgstr "Cloudflared 运行中"
-
-msgid "Cloudflared NOT RUNNING"
-msgstr "Cloudflared 未运行"
+msgid "Not Running"
+msgstr "未运行"
 
 msgid "Core Version"
 msgstr "核心版本"
@@ -48,8 +42,8 @@ msgstr "核心版本"
 msgid "Restart Service"
 msgstr "重启服务"
 
-msgid "Cloudflared service restarted."
-msgstr "Cloudflared 服务已重启。"
+msgid "Service restarted."
+msgstr "服务已重启。"
 
 msgid "Restart failed: "
 msgstr "重启失败："
@@ -57,68 +51,263 @@ msgstr "重启失败："
 msgid "Enable"
 msgstr "启用"
 
-msgid "Tunnel Token"
-msgstr "隧道 Token"
-
-msgid "Token from Cloudflare Zero Trust dashboard. Leave empty to use local config.yml / CLI origin mode."
-msgstr "从 Cloudflare Zero Trust 控制台获取的隧道 Token；留空则使用本地 config.yml 或 CLI 源站模式。"
-
-msgid "Transport Protocol"
-msgstr "传输协议"
-
 msgid "Auto"
 msgstr "自动"
-
-msgid "Edge IP Version"
-msgstr "边缘节点 IP 版本"
-
-msgid "Trigger Interfaces"
-msgstr "联动网络接口"
-
-msgid "Restart cloudflared automatically when selected interfaces come up."
-msgstr "当所选网络接口上线时自动重启 Cloudflared。"
-
-msgid "Log Level"
-msgstr "日志级别"
-
-msgid "Log File Path"
-msgstr "日志文件路径"
-
-msgid "Log Directory (--log-directory)"
-msgstr "日志目录 (--log-directory)"
-
-msgid "Log Output Format (--output)"
-msgstr "日志输出格式 (--output)"
 
 msgid "Default"
 msgstr "默认"
 
-msgid "Edge Bind Address (--edge-bind-address)"
-msgstr "出口绑定 IP (--edge-bind-address)"
-
-msgid "Edge Region (--region)"
-msgstr "边缘连接区域 (--region)"
-
 msgid "Default (Global)"
 msgstr "默认（全球）"
 
-msgid "Connection Retries (--retries)"
-msgstr "连接重试次数 (--retries)"
-
-msgid "Grace Period (--grace-period)"
-msgstr "停机优雅等待 (--grace-period)"
-
-msgid "Post-Quantum Cryptography (--post-quantum)"
-msgstr "后量子加密 (--post-quantum)"
-
-msgid "Enable experimental post-quantum secure tunnel (requires QUIC)."
-msgstr "启用实验性后量子安全隧道（需配合 QUIC 协议）。"
-
-msgid "Cross-Stream Compression (--compression-quality)"
-msgstr "跨流压缩级别 (--compression-quality)"
-
 msgid "Default (Off)"
 msgstr "默认（关闭）"
+
+msgid "Tunnel Token"
+msgstr "隧道 Token"
+
+msgid "Token from Cloudflare Zero Trust dashboard; leave empty to use local YAML / CLI mode."
+msgstr "从 Cloudflare Zero Trust 控制台获取的 Token；留空则使用本地 YAML 或 CLI 模式。"
+
+msgid "Transport Protocol"
+msgstr "传输协议"
+
+msgid "CLI: --protocol"
+msgstr "对应 CLI：--protocol"
+
+msgid "Edge IP Version"
+msgstr "边缘节点 IP 版本"
+
+msgid "CLI: --edge-ip-version"
+msgstr "对应 CLI：--edge-ip-version"
+
+msgid "Trigger Interfaces"
+msgstr "联动网络接口"
+
+msgid "Restart service automatically when selected interfaces come up."
+msgstr "当所选网络接口上线时自动重启服务。"
+
+msgid "Config File Path"
+msgstr "配置文件路径"
+
+msgid "CLI: --config. Effective when Tunnel Token is empty."
+msgstr "对应 CLI：--config。在隧道 Token 留空时生效。"
+
+msgid "Log File Path"
+msgstr "日志文件路径"
+
+msgid "CLI: --logfile"
+msgstr "对应 CLI：--logfile"
+
+msgid "Log Level"
+msgstr "日志级别"
+
+msgid "CLI: --loglevel"
+msgstr "对应 CLI：--loglevel"
+
+msgid "Log Directory"
+msgstr "日志目录"
+
+msgid "CLI: --log-directory"
+msgstr "对应 CLI：--log-directory"
+
+msgid "Log Output Format"
+msgstr "日志输出格式"
+
+msgid "CLI: --output"
+msgstr "对应 CLI：--output"
+
+msgid "Origin Certificate Path"
+msgstr "源证书路径"
+
+msgid "CLI: --origincert"
+msgstr "对应 CLI：--origincert"
+
+msgid "Credentials File Path"
+msgstr "凭证文件路径"
+
+msgid "CLI: --credentials-file"
+msgstr "对应 CLI：--credentials-file"
+
+msgid "Origin URL"
+msgstr "本地源站 URL"
+
+msgid "CLI: --url"
+msgstr "对应 CLI：--url"
+
+msgid "Origin Unix Socket"
+msgstr "本地 Unix Socket"
+
+msgid "CLI: --unix-socket"
+msgstr "对应 CLI：--unix-socket"
+
+msgid "Hostname"
+msgstr "绑定域名"
+
+msgid "CLI: --hostname"
+msgstr "对应 CLI：--hostname"
+
+msgid "Load Balancer Pool"
+msgstr "负载均衡池"
+
+msgid "CLI: --lb-pool"
+msgstr "对应 CLI：--lb-pool"
+
+msgid "Tunnel Name"
+msgstr "隧道名称"
+
+msgid "CLI: --name"
+msgstr "对应 CLI：--name"
+
+msgid "HTTP Host Header"
+msgstr "HTTP Host 请求头"
+
+msgid "CLI: --http-host-header"
+msgstr "对应 CLI：--http-host-header"
+
+msgid "Origin TLS SNI"
+msgstr "源站 TLS SNI"
+
+msgid "CLI: --origin-server-name"
+msgstr "对应 CLI：--origin-server-name"
+
+msgid "Origin CA Pool"
+msgstr "源站 CA 证书池"
+
+msgid "CLI: --origin-ca-pool"
+msgstr "对应 CLI：--origin-ca-pool"
+
+msgid "Disable Origin TLS Verify"
+msgstr "跳过源站 TLS 校验"
+
+msgid "CLI: --no-tls-verify"
+msgstr "对应 CLI：--no-tls-verify"
+
+msgid "Disable Chunked Encoding"
+msgstr "禁用分块传输编码"
+
+msgid "CLI: --no-chunked-encoding"
+msgstr "对应 CLI：--no-chunked-encoding"
+
+msgid "Enable HTTP/2 Origin"
+msgstr "启用 HTTP/2 源站"
+
+msgid "CLI: --http2-origin"
+msgstr "对应 CLI：--http2-origin"
+
+msgid "Disable Path Normalization"
+msgstr "禁用路径规范化"
+
+msgid "CLI: --disable-path-normalization"
+msgstr "对应 CLI：--disable-path-normalization"
+
+msgid "Bastion Mode"
+msgstr "跳板机模式"
+
+msgid "CLI: --bastion"
+msgstr "对应 CLI：--bastion"
+
+msgid "SOCKS5 Mode"
+msgstr "SOCKS5 模式"
+
+msgid "CLI: --socks5"
+msgstr "对应 CLI：--socks5"
+
+msgid "Hello World Test Server"
+msgstr "Hello World 测试服务"
+
+msgid "CLI: --hello-world"
+msgstr "对应 CLI：--hello-world"
+
+msgid "Overwrite DNS Records"
+msgstr "覆盖已有 DNS 记录"
+
+msgid "CLI: --overwrite-dns"
+msgstr "对应 CLI：--overwrite-dns"
+
+msgid "Proxy Listen Address"
+msgstr "代理监听地址"
+
+msgid "CLI: --proxy-address"
+msgstr "对应 CLI：--proxy-address"
+
+msgid "Proxy Listen Port"
+msgstr "代理监听端口"
+
+msgid "CLI: --proxy-port"
+msgstr "对应 CLI：--proxy-port"
+
+msgid "Proxy Connect Timeout"
+msgstr "代理连接超时"
+
+msgid "CLI: --proxy-connect-timeout"
+msgstr "对应 CLI：--proxy-connect-timeout"
+
+msgid "Proxy TLS Timeout"
+msgstr "代理 TLS 握手超时"
+
+msgid "CLI: --proxy-tls-timeout"
+msgstr "对应 CLI：--proxy-tls-timeout"
+
+msgid "Proxy TCP Keepalive"
+msgstr "代理 TCP 保活"
+
+msgid "CLI: --proxy-tcp-keepalive"
+msgstr "对应 CLI：--proxy-tcp-keepalive"
+
+msgid "Proxy Keepalive Connections"
+msgstr "代理最大保活连接数"
+
+msgid "CLI: --proxy-keepalive-connections"
+msgstr "对应 CLI：--proxy-keepalive-connections"
+
+msgid "Proxy Keepalive Timeout"
+msgstr "代理空闲保活超时"
+
+msgid "CLI: --proxy-keepalive-timeout"
+msgstr "对应 CLI：--proxy-keepalive-timeout"
+
+msgid "Disable Happy Eyeballs"
+msgstr "禁用 Happy Eyeballs"
+
+msgid "CLI: --proxy-no-happy-eyeballs"
+msgstr "对应 CLI：--proxy-no-happy-eyeballs"
+
+msgid "Edge Bind Address"
+msgstr "出口绑定 IP"
+
+msgid "CLI: --edge-bind-address"
+msgstr "对应 CLI：--edge-bind-address"
+
+msgid "Edge Region"
+msgstr "边缘连接区域"
+
+msgid "CLI: --region"
+msgstr "对应 CLI：--region"
+
+msgid "Connection Retries"
+msgstr "连接重试次数"
+
+msgid "CLI: --retries"
+msgstr "对应 CLI：--retries"
+
+msgid "Grace Period"
+msgstr "停机优雅等待"
+
+msgid "CLI: --grace-period"
+msgstr "对应 CLI：--grace-period"
+
+msgid "Post-Quantum Cryptography"
+msgstr "后量子加密"
+
+msgid "CLI: --post-quantum. Requires QUIC."
+msgstr "对应 CLI：--post-quantum。需配合 QUIC 协议。"
+
+msgid "Cross-Stream Compression"
+msgstr "跨流压缩级别"
+
+msgid "CLI: --compression-quality"
+msgstr "对应 CLI：--compression-quality"
 
 msgid "0 - Off"
 msgstr "0 - 关闭"
@@ -132,155 +321,116 @@ msgstr "2 - 中"
 msgid "3 - High"
 msgstr "3 - 高"
 
-msgid "Skip Startup Pre-checks (--no-prechecks)"
-msgstr "跳过启动连通性预检 (--no-prechecks)"
+msgid "Skip Startup Pre-checks"
+msgstr "跳过启动预检"
 
-msgid "Disable Built-in Auto-Update (--no-autoupdate)"
-msgstr "禁用内置自动更新 (--no-autoupdate)"
+msgid "CLI: --no-prechecks"
+msgstr "对应 CLI：--no-prechecks"
 
-msgid "Auto-Update Frequency (--autoupdate-freq)"
-msgstr "自动更新检测间隔 (--autoupdate-freq)"
+msgid "Disable Built-in Auto-Update"
+msgstr "禁用内置自动更新"
 
-msgid "Metrics Listen Address (--metrics)"
-msgstr "Metrics 监听地址 (--metrics)"
+msgid "CLI: --no-autoupdate"
+msgstr "对应 CLI：--no-autoupdate"
 
-msgid "Metrics Update Frequency (--metrics-update-freq)"
-msgstr "Metrics 刷新频率 (--metrics-update-freq)"
+msgid "Auto-Update Frequency"
+msgstr "自动更新检测间隔"
 
-msgid "Management Diagnostics (--management-diagnostics)"
-msgstr "启用管理诊断路由 (--management-diagnostics)"
+msgid "CLI: --autoupdate-freq"
+msgstr "对应 CLI：--autoupdate-freq"
 
-msgid "Connector Label (--label)"
-msgstr "连接器标签 (--label)"
+msgid "Metrics Listen Address"
+msgstr "Metrics 监听地址"
 
-msgid "Custom Tags (--tag)"
-msgstr "自定义标签 (--tag)"
+msgid "CLI: --metrics"
+msgstr "对应 CLI：--metrics"
 
-msgid "KEY=VALUE format, can specify multiple tags."
-msgstr "KEY=VALUE 格式，可添加多条。"
+msgid "Metrics Update Frequency"
+msgstr "Metrics 刷新频率"
 
-msgid "PID File (--pidfile)"
-msgstr "PID 文件路径 (--pidfile)"
+msgid "CLI: --metrics-update-freq"
+msgstr "对应 CLI：--metrics-update-freq"
 
-msgid "Trace Output File (--trace-output)"
-msgstr "Trace 输出文件 (--trace-output)"
+msgid "Management Diagnostics"
+msgstr "管理诊断路由"
 
-msgid "Local Config File (--config)"
-msgstr "本地配置文件 (--config)"
+msgid "CLI: --management-diagnostics"
+msgstr "对应 CLI：--management-diagnostics"
 
-msgid "Used when Tunnel Token is empty."
-msgstr "在隧道 Token 留空时生效。"
+msgid "Connector Label"
+msgstr "连接器标签"
 
-msgid "Origin Certificate (--origincert)"
-msgstr "源证书路径 (--origincert)"
+msgid "CLI: --label"
+msgstr "对应 CLI：--label"
 
-msgid "Credentials File (--credentials-file)"
-msgstr "隧道凭证文件 (--credentials-file)"
+msgid "Custom Tags"
+msgstr "自定义标签"
 
-msgid "Origin URL (--url)"
-msgstr "本地源站 URL (--url)"
+msgid "CLI: --tag. KEY=VALUE format."
+msgstr "对应 CLI：--tag。格式为 KEY=VALUE。"
 
-msgid "Origin Unix Socket (--unix-socket)"
-msgstr "本地 Unix Socket (--unix-socket)"
+msgid "PID File Path"
+msgstr "PID 文件路径"
 
-msgid "Hostname (--hostname)"
-msgstr "绑定域名 (--hostname)"
+msgid "CLI: --pidfile"
+msgstr "对应 CLI：--pidfile"
 
-msgid "Load Balancer Pool (--lb-pool)"
-msgstr "负载均衡池 (--lb-pool)"
+msgid "Trace Output File"
+msgstr "Trace 输出文件"
 
-msgid "Tunnel Name (--name)"
-msgstr "隧道名称 (--name)"
+msgid "CLI: --trace-output"
+msgstr "对应 CLI：--trace-output"
 
-msgid "HTTP Host Header (--http-host-header)"
-msgstr "HTTP Host 请求头 (--http-host-header)"
+msgid "Enable DNS-over-HTTPS Proxy"
+msgstr "启用 DoH DNS 代理"
 
-msgid "Origin TLS SNI (--origin-server-name)"
-msgstr "源站 TLS SNI (--origin-server-name)"
+msgid "CLI: --proxy-dns"
+msgstr "对应 CLI：--proxy-dns"
 
-msgid "Origin CA Pool (--origin-ca-pool)"
-msgstr "源站 CA 证书池 (--origin-ca-pool)"
+msgid "DoH Listen Address"
+msgstr "DoH 监听地址"
 
-msgid "Disable Origin TLS Verify (--no-tls-verify)"
-msgstr "跳过源站 TLS 证书验证 (--no-tls-verify)"
+msgid "CLI: --proxy-dns-address"
+msgstr "对应 CLI：--proxy-dns-address"
 
-msgid "Disable Chunked Encoding (--no-chunked-encoding)"
-msgstr "禁用分块传输编码 (--no-chunked-encoding)"
+msgid "DoH Listen Port"
+msgstr "DoH 监听端口"
 
-msgid "Enable HTTP/2 Origin (--http2-origin)"
-msgstr "启用 HTTP/2 源站 (--http2-origin)"
+msgid "CLI: --proxy-dns-port"
+msgstr "对应 CLI：--proxy-dns-port"
 
-msgid "Disable Path Normalization (--disable-path-normalization)"
-msgstr "禁用 URL 路径规范化 (--disable-path-normalization)"
+msgid "DoH Upstream URLs"
+msgstr "DoH 上游服务器"
 
-msgid "Bastion / Jump Host Mode (--bastion)"
-msgstr "跳板机模式 (--bastion)"
+msgid "CLI: --proxy-dns-upstream"
+msgstr "对应 CLI：--proxy-dns-upstream"
 
-msgid "SOCKS5 Mode (--socks5)"
-msgstr "SOCKS5 代理模式 (--socks5)"
+msgid "DoH Bootstrap Servers"
+msgstr "DoH 引导解析服务器"
 
-msgid "Hello World Test Server (--hello-world)"
-msgstr "Hello World 测试服务 (--hello-world)"
+msgid "CLI: --proxy-dns-bootstrap"
+msgstr "对应 CLI：--proxy-dns-bootstrap"
 
-msgid "Overwrite DNS Records (--overwrite-dns)"
-msgstr "强制覆盖已有 DNS 记录 (--overwrite-dns)"
+msgid "DoH Max Upstream Connections"
+msgstr "DoH 最大上游连接数"
 
-msgid "Proxy Listen Address (--proxy-address)"
-msgstr "代理监听地址 (--proxy-address)"
-
-msgid "Proxy Listen Port (--proxy-port)"
-msgstr "代理监听端口 (--proxy-port)"
-
-msgid "Proxy Connect Timeout (--proxy-connect-timeout)"
-msgstr "代理连接超时 (--proxy-connect-timeout)"
-
-msgid "Proxy TLS Timeout (--proxy-tls-timeout)"
-msgstr "代理 TLS 握手超时 (--proxy-tls-timeout)"
-
-msgid "Proxy TCP Keepalive (--proxy-tcp-keepalive)"
-msgstr "代理 TCP 保活 (--proxy-tcp-keepalive)"
-
-msgid "Proxy Keepalive Connections (--proxy-keepalive-connections)"
-msgstr "代理最大保活连接数 (--proxy-keepalive-connections)"
-
-msgid "Proxy Keepalive Timeout (--proxy-keepalive-timeout)"
-msgstr "代理空闲保活超时 (--proxy-keepalive-timeout)"
-
-msgid "Disable Happy Eyeballs (--proxy-no-happy-eyeballs)"
-msgstr "禁用 Happy Eyeballs (--proxy-no-happy-eyeballs)"
-
-msgid "Enable DNS-over-HTTPS Proxy (--proxy-dns)"
-msgstr "启用 DoH DNS 代理 (--proxy-dns)"
-
-msgid "DoH Listen Address (--proxy-dns-address)"
-msgstr "DoH 监听地址 (--proxy-dns-address)"
-
-msgid "DoH Listen Port (--proxy-dns-port)"
-msgstr "DoH 监听端口 (--proxy-dns-port)"
-
-msgid "DoH Upstream URLs (--proxy-dns-upstream)"
-msgstr "DoH 上游服务器 (--proxy-dns-upstream)"
-
-msgid "DoH Bootstrap Servers (--proxy-dns-bootstrap)"
-msgstr "DoH 引导解析服务器 (--proxy-dns-bootstrap)"
-
-msgid "DoH Max Upstream Conns (--proxy-dns-max-upstream-conns)"
-msgstr "DoH 最大上游连接数 (--proxy-dns-max-upstream-conns)"
+msgid "CLI: --proxy-dns-max-upstream-conns"
+msgstr "对应 CLI：--proxy-dns-max-upstream-conns"
 
 msgid "Extra CLI Arguments"
-msgstr "附加自定义 CLI 参数"
+msgstr "附加 CLI 参数"
 
-msgid "One argument per entry, passed directly to \"cloudflared tunnel\" before \"run\"."
-msgstr "每行一个参数，将直接追加到 cloudflared tunnel 命令行中。"
+msgid "One argument per entry, appended directly to the command line."
+msgstr "每行一个参数，直接追加至命令行启动参数中。"
 
-msgid "Cloudflared Local Config (YAML)"
-msgstr "Cloudflared 本地配置 (YAML)"
+msgid "Cloudflared Configuration"
+msgstr "Cloudflared 配置文件"
 
-msgid "Editing file: "
-msgstr "正在编辑文件："
+msgid "Current file: "
+msgstr "当前文件："
 
-msgid "Effective when Tunnel Token is empty"
-msgstr "当隧道 Token 留空时生效"
+msgid "Effective when Tunnel Token is empty."
+msgstr "在隧道 Token 留空时生效。"
 
 msgid "Save Config"
 msgstr "保存配置"
@@ -291,11 +441,8 @@ msgstr "保存并重启"
 msgid "Saved: "
 msgstr "已保存："
 
-msgid "Save failed: "
-msgstr "保存失败："
-
-msgid "Saved and restarted Cloudflared."
-msgstr "配置已保存并重启 Cloudflared。"
+msgid "Saved and restarted service."
+msgstr "配置已保存并重启服务。"
 
 msgid "Operation failed: "
 msgstr "操作失败："
@@ -303,11 +450,8 @@ msgstr "操作失败："
 msgid "Cloudflared Logs"
 msgstr "Cloudflared 运行日志"
 
-msgid "Showing latest 200 lines (newest first) from: "
-msgstr "显示最近 200 行（最新在前），来源："
-
-msgid "Log file is empty."
-msgstr "日志文件为空。"
+msgid "Showing latest 200 lines (newest first):"
+msgstr "显示最近 200 行（最新在前）："
 
 msgid "Refresh"
 msgstr "刷新"
@@ -320,6 +464,9 @@ msgstr "日志已清空。"
 
 msgid "Clear failed: "
 msgstr "清空失败："
+
+msgid "Log file is empty."
+msgstr "日志文件为空。"
 
 msgid "Unknown"
 msgstr "未知"

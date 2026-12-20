@@ -34,10 +34,10 @@ return view.extend({
 		var currentTab = 'core';
 
 		var pre = E('pre', {
-			'style': 'width:100%;min-height:360px;max-height:600px;overflow:auto;background:#1e1e1e;color:#d4d4d4;padding:12px;border-radius:6px;font-size:12px;line-height:1.45;white-space:pre-wrap;word-break:break-all;'
+			'style': 'width:100%;min-height:380px;max-height:600px;overflow:auto;padding:12px;border:1px solid var(--border-color-medium, rgba(128,128,128,0.3));border-radius:4px;background:var(--background-color-low, rgba(128,128,128,0.08));font-family:monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-all;box-sizing:border-box;'
 		}, formatLog(data.coreContent));
 
-		var pathHint = E('span', { 'style': 'color:#666;margin-left:8px;' }, data.corePath);
+		var pathHint = E('span', { 'style': 'opacity:0.85;margin-left:6px;' }, data.corePath);
 
 		var activePath = function () {
 			return currentTab === 'core' ? data.corePath : data.pluginPath;
@@ -75,45 +75,44 @@ return view.extend({
 			}
 		}, _('Plugin Events Log'));
 
-		var refreshBtn = E('button', {
-			'class': 'btn cbi-button cbi-button-action',
-			'type': 'button',
-			'click': refreshLog
-		}, _('Refresh'));
-
-		var clearBtn = E('button', {
-			'class': 'btn cbi-button cbi-button-reset',
-			'type': 'button',
-			'click': function () {
-				fs.write(activePath(), '').then(function () {
-					pre.textContent = _('Log file is empty.');
-					ui.addNotification(null, E('p', _('Log cleared.')), 'info');
-				}).catch(function (err) {
-					ui.addNotification(null, E('p', _('Clear failed: ') + err.message), 'error');
-				});
-			}
-		}, _('Clear Log'));
-
-		var truncBtn = E('button', {
-			'class': 'btn cbi-button cbi-button-neutral',
-			'type': 'button',
-			'click': function () {
-				fs.exec('/usr/libexec/adguardhome2-ctl', ['truncate-logs', 'all']).then(function () {
-					ui.addNotification(null, E('p', _('Logs truncated to configured line limits.')), 'info');
-					refreshLog();
-				}).catch(function (err) {
-					ui.addNotification(null, E('p', _('Truncate failed: ') + err.message), 'error');
-				});
-			}
-		}, _('Truncate Logs Now'));
+		var toolbar = E('div', { 'style': 'margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;' }, [
+			coreBtn,
+			pluginBtn,
+			E('button', {
+				'class': 'btn cbi-button cbi-button-action',
+				'type': 'button',
+				'click': refreshLog
+			}, _('Refresh')),
+			E('button', {
+				'class': 'btn cbi-button cbi-button-neutral',
+				'type': 'button',
+				'click': function () {
+					fs.exec('/usr/libexec/adguardhome2-ctl', ['truncate-logs', 'all']).then(function () {
+						ui.addNotification(null, E('p', _('Logs truncated to configured line limits.')), 'info');
+						refreshLog();
+					}).catch(function (err) {
+						ui.addNotification(null, E('p', _('Truncate failed: ') + err.message), 'error');
+					});
+				}
+			}, _('Truncate Logs Now')),
+			E('button', {
+				'class': 'btn cbi-button cbi-button-reset',
+				'type': 'button',
+				'click': function () {
+					fs.write(activePath(), '').then(function () {
+						pre.textContent = _('Log file is empty.');
+						ui.addNotification(null, E('p', _('Log cleared.')), 'info');
+					}).catch(function (err) {
+						ui.addNotification(null, E('p', _('Clear failed: ') + err.message), 'error');
+					});
+				}
+			}, _('Clear Log'))
+		]);
 
 		return E('div', { 'class': 'cbi-map' }, [
 			E('h2', {}, _('AdGuard Home Logs')),
 			E('div', { 'class': 'cbi-map-descr' }, [_('Showing latest 200 lines (newest first):'), pathHint]),
-			E('div', { 'class': 'cbi-section' }, [
-				E('div', { 'style': 'margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;' }, [coreBtn, pluginBtn, refreshBtn, truncBtn, clearBtn]),
-				pre
-			])
+			E('div', { 'class': 'cbi-section' }, [toolbar, pre])
 		]);
 	},
 

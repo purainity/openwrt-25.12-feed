@@ -4,7 +4,7 @@ msgstr ""
 "Language: zh_Hans\n"
 
 msgid "Syncthing"
-msgstr "Syncthing 同步"
+msgstr "Syncthing"
 
 msgid "Settings"
 msgstr "基本设置"
@@ -12,38 +12,35 @@ msgstr "基本设置"
 msgid "Logs"
 msgstr "运行日志"
 
-msgid "Continuous P2P file synchronization daemon with full CLI parameter and Go runtime tuning support."
-msgstr "去中心化点对点文件同步服务（完整 serve CLI 参数与 Go 运行时调优支持）。"
+msgid "Continuous P2P file synchronization service with full CLI parameter support."
+msgstr "去中心化点对点文件同步服务（完整 CLI 参数支持）。"
 
-msgid "General & WebUI"
-msgstr "常规与 WebUI"
+msgid "General Settings"
+msgstr "基本设置"
 
-msgid "Database, Logs & Audit"
-msgstr "数据库、日志与审计"
+msgid "Advanced Settings"
+msgstr "高级设置"
 
-msgid "Runtime & Go Tuning"
-msgstr "进程与 Go 调优"
+msgid "Runtime & Performance"
+msgstr "运行与性能"
 
-msgid "Service Status"
-msgstr "运行状态"
+msgid "Running"
+msgstr "运行中"
 
-msgid "Syncthing RUNNING"
-msgstr "Syncthing 运行中"
-
-msgid "Syncthing NOT RUNNING"
-msgstr "Syncthing 未运行"
+msgid "Not Running"
+msgstr "未运行"
 
 msgid "Core Version"
 msgstr "核心版本"
 
-msgid "Open Syncthing WebUI"
-msgstr "打开 Syncthing WebUI"
+msgid "Open WebUI"
+msgstr "打开管理界面"
 
 msgid "Restart Service"
 msgstr "重启服务"
 
-msgid "Syncthing service restarted."
-msgstr "Syncthing 服务已重启。"
+msgid "Service restarted."
+msgstr "服务已重启。"
 
 msgid "Restart failed: "
 msgstr "重启失败："
@@ -57,92 +54,149 @@ msgstr "禁用"
 msgid "Default"
 msgstr "默认"
 
-msgid "GUI Listen Address (--gui-address)"
-msgstr "WebUI 监听地址 (--gui-address)"
+msgid "WebUI Listen Address"
+msgstr "WebUI 监听地址"
 
-msgid "Override GUI API Key (--gui-apikey)"
-msgstr "覆盖 GUI API 密钥 (--gui-apikey)"
+msgid "CLI: --gui-address"
+msgstr "对应 CLI：--gui-address"
 
-msgid "Home Directory (--home)"
-msgstr "主目录 (--home)"
+msgid "WebUI API Key"
+msgstr "WebUI API 密钥"
 
-msgid "Combined configuration and data directory (ignored if --config or --data is specified)."
-msgstr "配置与数据库合用目录（若单独填写了 --config 或 --data 则忽略此项）。"
+msgid "CLI: --gui-apikey. Optional override."
+msgstr "对应 CLI：--gui-apikey。可选覆盖。"
 
-msgid "Config Directory (--config)"
-msgstr "配置目录 (--config)"
+msgid "Home Directory"
+msgstr "主目录"
 
-msgid "Optional separate directory for config.xml and keys."
-msgstr "可选：单独存放 config.xml 与密钥的目录。"
+msgid "CLI: --home. Combined config & data directory when --config / --data are empty."
+msgstr "对应 CLI：--home。未单独指定配置/数据目录时共用此目录。"
 
-msgid "Data Directory (--data)"
-msgstr "数据目录 (--data)"
+msgid "Config Directory"
+msgstr "配置目录"
 
-msgid "Optional separate directory for database and logs."
-msgstr "可选：单独存放索引数据库与日志的目录。"
+msgid "CLI: --config. Optional separate directory for config.xml and keys."
+msgstr "对应 CLI：--config。可选单独存放 config.xml 与密钥。"
 
-msgid "Start Paused (--paused)"
-msgstr "启动时暂停同步 (--paused)"
+msgid "Data Directory"
+msgstr "数据目录"
 
-msgid "Start with all devices and folders paused."
-msgstr "启动后所有设备与文件夹处于暂停状态。"
+msgid "CLI: --data. Optional separate directory for database and logs."
+msgstr "对应 CLI：--data。可选单独存放数据库与日志。"
 
-msgid "Start Unpaused (--unpaused)"
-msgstr "启动时恢复同步 (--unpaused)"
+msgid "Log File Path"
+msgstr "日志文件路径"
 
-msgid "Start with all devices and folders unpaused."
-msgstr "启动后强制恢复所有设备与文件夹同步。"
+msgid "CLI: --log-file"
+msgstr "对应 CLI：--log-file"
 
-msgid "Allow Newer Config (--allow-newer-config)"
-msgstr "允许加载新版配置 (--allow-newer-config)"
+msgid "Log Level"
+msgstr "日志级别"
 
-msgid "Disable Auto Browser (--no-browser)"
-msgstr "禁用自动打开浏览器 (--no-browser)"
+msgid "CLI: --log-level"
+msgstr "对应 CLI：--log-level"
 
-msgid "Disable Port Probing (--no-port-probing)"
-msgstr "禁用首次自动探测端口 (--no-port-probing)"
+msgid "Start Paused"
+msgstr "启动时暂停同步"
 
-msgid "Disable Self Restart (--no-restart)"
-msgstr "禁用内置自重启 (--no-restart)"
+msgid "CLI: --paused"
+msgstr "对应 CLI：--paused"
 
-msgid "Disable Auto Upgrade (--no-upgrade)"
-msgstr "禁用内置自动升级 (--no-upgrade)"
+msgid "Start Unpaused"
+msgstr "启动时恢复同步"
 
-msgid "Custom GUI Assets Directory (--debug-gui-assets-dir)"
-msgstr "自定义前端静态资源目录 (--debug-gui-assets-dir)"
+msgid "CLI: --unpaused"
+msgstr "对应 CLI：--unpaused"
 
-msgid "DB Maintenance Interval (--db-maintenance-interval)"
-msgstr "数据库维护周期 (--db-maintenance-interval)"
+msgid "Allow Newer Config"
+msgstr "允许加载新版配置"
 
-msgid "DB Delete Retention (--db-delete-retention-interval)"
-msgstr "数据库已删除项保留时长 (--db-delete-retention-interval)"
+msgid "CLI: --allow-newer-config"
+msgstr "对应 CLI：--allow-newer-config"
 
-msgid "Log File Path (--log-file)"
-msgstr "日志文件路径 (--log-file)"
+msgid "Disable Auto Browser"
+msgstr "禁用自动打开浏览器"
 
-msgid "Log Level (--log-level)"
-msgstr "日志级别 (--log-level)"
+msgid "CLI: --no-browser"
+msgstr "对应 CLI：--no-browser"
 
-msgid "Max Old Log Files (--log-max-old-files)"
-msgstr "保留历史日志文件数 (--log-max-old-files)"
+msgid "Disable Port Probing"
+msgstr "禁用端口自动探测"
 
-msgid "Max Log File Size Bytes (--log-max-size)"
-msgstr "单日志文件最大字节数 (--log-max-size)"
+msgid "CLI: --no-port-probing"
+msgstr "对应 CLI：--no-port-probing"
 
-msgid "Log Timestamp Format (--log-format-timestamp)"
-msgstr "日志时间戳格式 (--log-format-timestamp)"
+msgid "Disable Self Restart"
+msgstr "禁用内置自重启"
 
-msgid "Include Level String (--log-format-level-string)"
-msgstr "日志包含级别字符串 (--log-format-level-string)"
+msgid "CLI: --no-restart"
+msgstr "对应 CLI：--no-restart"
 
-msgid "Syslog Level Prefix (--log-format-level-syslog)"
-msgstr "日志使用 Syslog 级别前缀 (--log-format-level-syslog)"
+msgid "Disable Built-in Auto-Update"
+msgstr "禁用内置自动更新"
 
-msgid "Enable Event Audit Log (--audit)"
-msgstr "启用事件审计日志 (--audit)"
+msgid "CLI: --no-upgrade"
+msgstr "对应 CLI：--no-upgrade"
 
-msgid "Audit Log File (--auditfile)"
-msgstr "审计日志文件路径 (--auditfile)"
+msgid "Custom WebUI Assets Directory"
+msgstr "自定义前端静态目录"
+
+msgid "CLI: --debug-gui-assets-dir"
+msgstr "对应 CLI：--debug-gui-assets-dir"
+
+msgid "DB Maintenance Interval"
+msgstr "数据库维护周期"
+
+msgid "CLI: --db-maintenance-interval"
+msgstr "对应 CLI：--db-maintenance-interval"
+
+msgid "DB Delete Retention"
+msgstr "已删除项保留时长"
+
+msgid "CLI: --db-delete-retention-interval"
+msgstr "对应 CLI：--db-delete-retention-interval"
+
+msgid "Max Old Log Files"
+msgstr "保留历史日志文件数"
+
+msgid "CLI: --log-max-old-files"
+msgstr "对应 CLI：--log-max-old-files"
+
+msgid "Max Log File Size (Bytes)"
+msgstr "单日志最大字节数"
+
+msgid "CLI: --log-max-size"
+msgstr "对应 CLI：--log-max-size"
+
+msgid "Log Timestamp Format"
+msgstr "日志时间戳格式"
+
+msgid "CLI: --log-format-timestamp"
+msgstr "对应 CLI：--log-format-timestamp"
+
+msgid "Log Level String"
+msgstr "日志级别字符串"
+
+msgid "CLI: --log-format-level-string"
+msgstr "对应 CLI：--log-format-level-string"
+
+msgid "Syslog Level Prefix"
+msgstr "Syslog 级别前缀"
+
+msgid "CLI: --log-format-level-syslog"
+msgstr "对应 CLI：--log-format-level-syslog"
+
+msgid "Enable Event Audit Log"
+msgstr "启用事件审计日志"
+
+msgid "CLI: --audit"
+msgstr "对应 CLI：--audit"
+
+msgid "Audit Log File Path"
+msgstr "审计日志文件路径"
+
+msgid "CLI: --auditfile"
+msgstr "对应 CLI：--auditfile"
 
 msgid "Run As User"
 msgstr "运行用户"
@@ -150,19 +204,22 @@ msgstr "运行用户"
 msgid "Run As Group"
 msgstr "运行用户组"
 
-msgid "Process Nice Priority (-20 ~ 19)"
-msgstr "进程 Nice 优先级 (-20 ~ 19)"
+msgid "Process Nice Priority"
+msgstr "进程优先级"
 
-msgid "Go GC Target Percent (GOGC)"
+msgid "Range: -20 to 19."
+msgstr "范围：-20 ~ 19。"
+
+msgid "Go GC Percent (GOGC)"
 msgstr "Go GC 阈值 (GOGC)"
 
-msgid "0 uses Go default (100). Lower values reduce memory usage at the cost of CPU."
-msgstr "0 使用 Go 默认值 (100)；适当调低可减少内存占用。"
+msgid "0 uses Go default (100)."
+msgstr "0 使用 Go 默认值 (100)。"
 
 msgid "Go Max CPU Threads (GOMAXPROCS)"
 msgstr "Go 最大 CPU 线程数 (GOMAXPROCS)"
 
-msgid "0 uses all available CPU cores."
+msgid "0 uses all available cores."
 msgstr "0 表示使用全部可用核心。"
 
 msgid "Go Soft Memory Limit (GOMEMLIMIT)"
@@ -172,19 +229,16 @@ msgid "0 disables limit. Example: 256MiB or 512MiB."
 msgstr "0 表示不限制，例如 256MiB 或 512MiB。"
 
 msgid "Extra CLI Arguments"
-msgstr "附加自定义 CLI 参数"
+msgstr "附加 CLI 参数"
 
-msgid "One argument per entry, passed directly to \"syncthing serve\"."
-msgstr "每行一个参数，直接追加至 syncthing serve 命令行。"
+msgid "One argument per entry, appended directly to the command line."
+msgstr "每行一个参数，直接追加至命令行启动参数中。"
 
 msgid "Syncthing Logs"
 msgstr "Syncthing 运行日志"
 
-msgid "Showing latest 200 lines (newest first) from: "
-msgstr "显示最近 200 行（最新在前），来源："
-
-msgid "Log file is empty."
-msgstr "日志文件为空。"
+msgid "Showing latest 200 lines (newest first):"
+msgstr "显示最近 200 行（最新在前）："
 
 msgid "Refresh"
 msgstr "刷新"
@@ -197,6 +251,9 @@ msgstr "日志已清空。"
 
 msgid "Clear failed: "
 msgstr "清空失败："
+
+msgid "Log file is empty."
+msgstr "日志文件为空。"
 
 msgid "Unknown"
 msgstr "未知"

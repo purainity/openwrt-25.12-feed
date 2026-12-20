@@ -68,7 +68,7 @@ def collect_apks_from_archive(archive_path: str, dest_dir: str, exclude_patterns
 
 
 def fetch_github_assets(repo: str, patterns, exclude_in_archive=()):
-    print(f"\n==> Syncing {repo}")
+    print(f"\n==> Syncing {repo} (Releases)")
     rel = latest_release(repo)
     tag = rel.get("tag_name", "unknown")
     print(f"  Latest tag: {tag}")
@@ -99,10 +99,30 @@ def fetch_github_assets(repo: str, patterns, exclude_in_archive=()):
         raise RuntimeError(f"No APK collected from {repo}@{tag}")
 
 
+def fetch_github_dir_apks(repo: str, dir_path: str, patterns):
+    print(f"\n==> Syncing {repo}/{dir_path} (Repository contents)")
+    entries = fetch_json(f"https://api.github.com/repos/{repo}/contents/{dir_path}")
+    matched = 0
+    for pat in patterns:
+        found = False
+        for e in entries:
+            name = e.get("name", "")
+            dl = e.get("download_url")
+            if dl and re.fullmatch(pat, name):
+                found = True
+                download_file(dl, os.path.join(OUT_DIR, name))
+                matched += 1
+                break
+        if not found:
+            print(f"  [WARN] Pattern not matched in {repo}/{dir_path}: {pat}")
+    if matched == 0:
+        raise RuntimeError(f"No APK collected from {repo}/{dir_path}")
+
+
 def main():
     failures = []
 
-    jobs = [
+    release_jobs = [
         # 1. Bandix (eBPF traffic monitor & rate limit)
         ("timsaya/openwrt-bandix", [
             r"bandix-.*x86_64\.apk",
@@ -138,14 +158,39 @@ def main():
         ("sbwml/luci-app-airconnect", [
             r"airconnect-x86_64-openwrt-25\.12\.tar\.gz",
         ], ()),
+
+        # 7. VizzleTF/luci-app-footstrap-files (pure-JS modern file manager with code highlight & hex editor)
+        ("VizzleTF/luci-app-footstrap-files", [
+            r"luci-app-footstrap-files-.*\.apk",
+            r"luci-i18n-footstrap-files-zh-cn-.*\.apk",
+        ], ()),
     ]
 
-    for repo, pats, excl in jobs:
+    dir_jobs = [
+        # 8. gSpotx2f/packages-openwrt (pure-JS system status, sensors, disks, logs, internet detector)
+        ("gSpotx2f/packages-openwrt", "25.12", [
+            r"luci-app-log-viewer-.*\.apk",
+            r"luci-app-temp-status-.*\.apk",
+            r"luci-app-cpu-status-.*\.apk",
+            r"luci-app-cpu-perf-.*\.apk",
+            r"luci-app-disks-info-.*\.apk",
+            r"luci-app-internet-detector-.*\.apk",
+        ]),
+    ]
+
+    for repo, pats, excl in release_jobs:
         try:
             fetch_github_assets(repo, pats, excl)
         except Exception as e:
             print(f"  [ERROR] {repo}: {e}", file=sys.stderr)
             failures.append((repo, str(e)))
+
+    for repo, dpath, pats in dir_jobs:
+        try:
+            fetch_github_dir_apks(repo, dpath, pats)
+        except Exception as e:
+            print(f"  [ERROR] {repo}/{dpath}: {e}", file=sys.stderr)
+            failures.append((f"{repo}/{dpath}", str(e)))
 
     if failures:
         print("\n=== Upstream sync failures ===", file=sys.stderr)

@@ -8,6 +8,7 @@ RAM_ROOT="/tmp/adguardhome2-ram"
 RAM_WORK="${RAM_ROOT}/work"
 DNS_STATE="/etc/adguardhome2-dns.state"
 LOCK_FILE="/var/lock/adguardhome2.lock"
+DEFAULT_ALT_PORT="5553"
 
 log_event() {
 	mkdir -p "$(dirname "$PLUGIN_LOG")" 2>/dev/null || true
@@ -23,10 +24,9 @@ load_cfg() {
 	config_get LOGFILE config logfile '/var/log/adguardhome2.log'
 	config_get WEB_ADDR config web_addr ''
 	config_get DNS_MODE config dns_mode 'dnsmasq-upstream'
-	config_get_bool PASSWALL_SYNC config passwall_sync 1
 	config_get_bool REDIRECT_IPV4 config redirect_ipv4 1
 	config_get_bool REDIRECT_IPV6 config redirect_ipv6 1
-	config_get REPLACE_DNSMASQ_PORT config replace_dnsmasq_port '5353'
+	config_get REPLACE_DNSMASQ_PORT config replace_dnsmasq_port ''
 	config_get_bool RUN_FROM_MEMORY config run_from_memory 0
 	config_get WRITEBACK_INTERVAL config memory_writeback_interval 60
 	config_get_bool SPACE_GUARD config space_guard 1
@@ -43,7 +43,7 @@ load_cfg() {
 
 parse_yaml_dns_port() {
 	local f="$1"
-	[ -f "$f" ] || { echo "53335"; return; }
+	[ -f "$f" ] || { echo "$DEFAULT_ALT_PORT"; return; }
 	awk '
 		/^dns:/ { in_dns=1; next }
 		in_dns && /^[^[:space:]]/ { in_dns=0 }
@@ -52,7 +52,25 @@ parse_yaml_dns_port() {
 			sub(/[^0-9].*$/, "")
 			print; exit
 		}
-	' "$f" | { read -r p; echo "${p:-53335}"; }
+	' "$f" | { read -r p; echo "${p:-$DEFAULT_ALT_PORT}"; }
+}
+
+set_yaml_dns_port() {
+	local f="$1"
+	local new_port="$2"
+	[ -f "$f" ] || return 0
+	[ -n "$new_port" ] || return 0
+	local tmp="${f}.port.$$"
+	awk -v np="$new_port" '
+		/^dns:/ { in_dns=1; print; next }
+		in_dns && /^[^[:space:]]/ { in_dns=0 }
+		in_dns && !done && /^[[:space:]]+port:[[:space:]]*[0-9]+/ {
+			sub(/[0-9]+/, np)
+			done=1
+		}
+		{ print }
+	' "$f" > "$tmp" && mv "$tmp" "$f"
+	chown "$USER:$GROUP" "$f" 2>/dev/null || true
 }
 
 parse_yaml_web_info() {
@@ -120,7 +138,7 @@ theme: auto
 dns:
   bind_hosts:
     - 0.0.0.0
-  port: 53335
+  port: 5553
   anonymize_client_ip: false
   ratelimit: 0
   upstream_dns:
@@ -145,6 +163,15 @@ querylog:
 statistics:
   enabled: true
   interval: 24h
+log:
+  enabled: true
+  file: ""
+  max_backups: 0
+  max_size: 100
+  max_age: 3
+  compress: false
+  local_time: true
+  verbose: false
 filters:
   - enabled: true
     url: https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt
@@ -156,19 +183,8 @@ EOF
 	log_event "Initialized default template at $target"
 }
 
-notify_passwall() {
-	[ "$PASSWALL_SYNC" -eq 1 ] || return 0
-	for svc in passwall2 passwall; do
-		if [ -x "/etc/init.d/${svc}" ] && /etc/init.d/${svc} enabled >/dev/null 2>&1; then
-			log_event "PassWall sync: reloading ${svc} for updated direct DNS"
-			(/etc/init.d/${svc} reload >/dev/null 2>&1 || /etc/init.d/${svc} restart >/dev/null 2>&1) &
-		fi
-	done
-}
-
 revert_dns() {
 	local changed=0
-	# 1. Remove fw4 redirect rules if present
 	for rule in adguardhome2_dns4 adguardhome2_dns6; do
 		if uci -q get "firewall.${rule}" >/dev/null 2>&1; then
 			uci -q delete "firewall.${rule}"
@@ -181,9 +197,8 @@ revert_dns() {
 		log_event "Removed firewall 53 redirect rules"
 	fi
 
-	# 2. Restore saved dnsmasq state if present
 	if [ -f "$DNS_STATE" ]; then
-		local mode="" orig_port="" orig_noresolv="" orig_servers=""
+		local mode="" orig_port="" orig_agh_port="" orig_noresolv="" orig_servers=""
 		# shellcheck disable=SC1090
 		. "$DNS_STATE"
 		if [ "$mode" = "dnsmasq-upstream" ]; then
@@ -204,8 +219,11 @@ revert_dns() {
 			uci commit dhcp
 			/etc/init.d/dnsmasq restart >/dev/null 2>&1 || true
 			log_event "Restored dnsmasq upstream settings"
-			notify_passwall
 		elif [ "$mode" = "replace-dnsmasq" ]; then
+			if [ -n "$orig_agh_port" ] && [ "$orig_agh_port" != "53" ]; then
+				set_yaml_dns_port "$CONFIG_FILE" "$orig_agh_port"
+				log_event "Restored AdGuard Home YAML dns.port to ${orig_agh_port}"
+			fi
 			if [ -n "$orig_port" ]; then
 				uci set "dhcp.@dnsmasq[0].port=${orig_port}"
 			else
@@ -219,8 +237,47 @@ revert_dns() {
 	fi
 }
 
-apply_dns() {
+prepare_dns() {
 	revert_dns
+	local dns_port
+	dns_port="$(parse_yaml_dns_port "$CONFIG_FILE")"
+
+	case "$DNS_MODE" in
+		replace-dnsmasq)
+			local orig_port orig_agh_port target_dnsmasq_port
+			orig_port="$(uci -q get dhcp.@dnsmasq[0].port || true)"
+			orig_agh_port="$dns_port"
+			if [ -n "$REPLACE_DNSMASQ_PORT" ]; then
+				target_dnsmasq_port="$REPLACE_DNSMASQ_PORT"
+			elif [ "$dns_port" != "53" ]; then
+				target_dnsmasq_port="$dns_port"
+			else
+				target_dnsmasq_port="$DEFAULT_ALT_PORT"
+			fi
+			cat > "$DNS_STATE" <<EOF
+mode='replace-dnsmasq'
+orig_port='${orig_port}'
+orig_agh_port='${orig_agh_port}'
+EOF
+			uci set "dhcp.@dnsmasq[0].port=${target_dnsmasq_port}"
+			uci commit dhcp
+			/etc/init.d/dnsmasq restart >/dev/null 2>&1 || true
+			if [ "$dns_port" != "53" ]; then
+				set_yaml_dns_port "$CONFIG_FILE" "53"
+				log_event "Auto-synced AdGuard Home YAML dns.port (${dns_port} -> 53) for replace-dnsmasq"
+			fi
+			log_event "Moved dnsmasq to port ${target_dnsmasq_port} before starting AdGuard Home on port 53"
+			;;
+		dnsmasq-upstream|redirect)
+			if [ "$dns_port" = "53" ]; then
+				set_yaml_dns_port "$CONFIG_FILE" "$DEFAULT_ALT_PORT"
+				log_event "Auto-synced AdGuard Home YAML dns.port (53 -> ${DEFAULT_ALT_PORT}) for ${DNS_MODE}"
+			fi
+			;;
+	esac
+}
+
+apply_dns() {
 	local dns_port
 	dns_port="$(parse_yaml_dns_port "$CONFIG_FILE")"
 
@@ -247,7 +304,6 @@ EOF
 			uci commit dhcp
 			/etc/init.d/dnsmasq restart >/dev/null 2>&1 || true
 			log_event "Applied dnsmasq-upstream -> 127.0.0.1#${dns_port}"
-			notify_passwall
 			;;
 		redirect)
 			if [ "$dns_port" = "53" ]; then
@@ -279,16 +335,6 @@ EOF
 			log_event "Applied fw4 53 redirect (v4=${REDIRECT_IPV4}, v6=${REDIRECT_IPV6}) -> ${dns_port}"
 			;;
 		replace-dnsmasq)
-			local orig_port
-			orig_port="$(uci -q get dhcp.@dnsmasq[0].port || true)"
-			cat > "$DNS_STATE" <<EOF
-mode='replace-dnsmasq'
-orig_port='${orig_port}'
-EOF
-			uci set "dhcp.@dnsmasq[0].port=${REPLACE_DNSMASQ_PORT:-5353}"
-			uci commit dhcp
-			/etc/init.d/dnsmasq restart >/dev/null 2>&1 || true
-			log_event "Moved dnsmasq to port ${REPLACE_DNSMASQ_PORT:-5353} for AdGuard Home on port 53"
 			;;
 	esac
 }
@@ -467,6 +513,7 @@ case "$cmd" in
 	writeback)       ram_writeback ;;
 	space-check)     space_check ;;
 	truncate-logs)   truncate_logs "$@" ;;
+	prepare-dns)     prepare_dns ;;
 	apply-dns)       apply_dns ;;
 	revert-dns)      revert_dns ;;
 	sync-keep)       sync_keep ;;
@@ -475,7 +522,7 @@ case "$cmd" in
 	check-yaml)      check_yaml "$@" ;;
 	monitor-loop)    monitor_loop ;;
 	*)
-		echo "Usage: $0 {status|ram-load|writeback|space-check|truncate-logs|apply-dns|revert-dns|sync-keep|sync-cron|init-template|check-yaml|monitor-loop}" >&2
+		echo "Usage: $0 {status|ram-load|writeback|space-check|truncate-logs|prepare-dns|apply-dns|revert-dns|sync-keep|sync-cron|init-template|check-yaml|monitor-loop}" >&2
 		exit 1
 		;;
 esac

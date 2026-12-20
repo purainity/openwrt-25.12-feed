@@ -19,7 +19,7 @@ var TEMPLATE_YAML = [
 	'dns:',
 	'  bind_hosts:',
 	'    - 0.0.0.0',
-	'  port: 53335',
+	'  port: 5553',
 	'  ratelimit: 0',
 	'  upstream_dns:',
 	'    - https://dns.alidns.com/dns-query',
@@ -39,6 +39,15 @@ var TEMPLATE_YAML = [
 	'statistics:',
 	'  enabled: true',
 	'  interval: 24h',
+	'log:',
+	'  enabled: true',
+	'  file: ""',
+	'  max_backups: 0',
+	'  max_size: 100',
+	'  max_age: 3',
+	'  compress: false',
+	'  local_time: true',
+	'  verbose: false',
 	'schema_version: 29',
 	''
 ].join('\n');
@@ -55,7 +64,8 @@ return view.extend({
 
 	render: function (data) {
 		var textarea = E('textarea', {
-			'style': 'width:100%;min-height:420px;font-family:monospace;font-size:13px;line-height:1.45;padding:8px;',
+			'class': 'cbi-input-textarea',
+			'style': 'width:100%;min-height:420px;font-family:monospace;font-size:13px;line-height:1.45;padding:8px;box-sizing:border-box;',
 			'spellcheck': 'false'
 		}, [data.content]);
 
@@ -66,7 +76,7 @@ return view.extend({
 			}).then(function (res) {
 				if (res.code !== 0) {
 					var msg = (res.stdout || res.stderr || _('Unknown validation error')).trim();
-					ui.addNotification(null, E('pre', { 'style': 'white-space:pre-wrap;' }, _('YAML validation failed (not saved):\n') + msg), 'error');
+					ui.addNotification(null, E('pre', { 'style': 'white-space:pre-wrap;' }, _('Validation failed (not saved):\n') + msg), 'error');
 					return;
 				}
 				var dir = data.path.replace(/\/[^\/]+$/, '');
@@ -75,45 +85,42 @@ return view.extend({
 				}).then(function () {
 					if (doRestart) {
 						return fs.exec('/etc/init.d/adguardhome2', ['restart']).then(function () {
-							ui.addNotification(null, E('p', _('Validated, saved, and restarted AdGuard Home.')), 'info');
+							ui.addNotification(null, E('p', _('Saved and restarted service.')), 'info');
 						});
 					}
-					ui.addNotification(null, E('p', _('Validated and saved: ') + data.path), 'info');
+					ui.addNotification(null, E('p', _('Saved: ') + data.path), 'info');
 				});
 			}).catch(function (err) {
 				ui.addNotification(null, E('p', _('Operation failed: ') + err.message), 'error');
 			});
 		};
 
-		var loadTplBtn = E('button', {
-			'class': 'btn cbi-button cbi-button-neutral',
-			'type': 'button',
-			'click': function () {
-				textarea.value = TEMPLATE_YAML;
-				ui.addNotification(null, E('p', _('Loaded recommended template into editor (not yet saved).')), 'info');
-			}
-		}, _('Load Recommended Template'));
-
-		var saveBtn = E('button', {
-			'class': 'btn cbi-button cbi-button-save',
-			'type': 'button',
-			'click': function () { validateAndSave(false); }
-		}, _('Validate & Save'));
-
-		var saveRestartBtn = E('button', {
-			'class': 'btn cbi-button cbi-button-apply',
-			'type': 'button',
-			'click': function () { validateAndSave(true); }
-		}, _('Validate, Save & Restart'));
+		var toolbar = E('div', { 'style': 'margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;' }, [
+			E('button', {
+				'class': 'btn cbi-button cbi-button-neutral',
+				'type': 'button',
+				'click': function () {
+					textarea.value = TEMPLATE_YAML;
+					ui.addNotification(null, E('p', _('Loaded recommended template (not yet saved).')), 'info');
+				}
+			}, _('Load Template')),
+			E('button', {
+				'class': 'btn cbi-button cbi-button-save',
+				'type': 'button',
+				'click': function () { validateAndSave(false); }
+			}, _('Save Config')),
+			E('button', {
+				'class': 'btn cbi-button cbi-button-apply',
+				'type': 'button',
+				'click': function () { validateAndSave(true); }
+			}, _('Save & Restart'))
+		]);
 
 		return E('div', { 'class': 'cbi-map' }, [
-			E('h2', {}, _('AdGuard Home YAML Configuration')),
+			E('h2', {}, _('AdGuard Home Configuration')),
 			E('div', { 'class': 'cbi-map-descr' },
-				_('Editing file: ') + data.path + ' · ' + _('Validated with "AdGuardHome --check-config" before saving.')),
-			E('div', { 'class': 'cbi-section' }, [
-				textarea,
-				E('div', { 'style': 'margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;' }, [loadTplBtn, saveBtn, saveRestartBtn])
-			])
+				_('Current file: ') + data.path + ' · ' + _('Validated before saving via AdGuardHome --check-config.')),
+			E('div', { 'class': 'cbi-section' }, [toolbar, textarea])
 		]);
 	},
 

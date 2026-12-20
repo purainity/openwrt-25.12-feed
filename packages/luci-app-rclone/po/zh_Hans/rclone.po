@@ -4,49 +4,49 @@ msgstr ""
 "Language: zh_Hans\n"
 
 msgid "Rclone"
-msgstr "Rclone 网盘同步"
+msgstr "Rclone"
 
 msgid "Settings"
 msgstr "基本设置"
 
-msgid "rclone.conf"
-msgstr "配置文件 (rclone.conf)"
+msgid "Configuration"
+msgstr "配置文件"
 
 msgid "Logs"
 msgstr "运行日志"
 
-msgid "Cloud storage sync and mount daemon (rclone rcd) with full CLI parameter, TLS, metrics, and WebUI support."
-msgstr "多云盘同步与挂载守护进程 (rclone rcd)，完整覆盖 CLI 参数、TLS、监控指标、WebUI 与在线配置编辑。"
+msgid "Cloud storage sync and mount service (rclone rcd) with full CLI parameter support."
+msgstr "多云盘同步与挂载服务 (rclone rcd，完整 CLI 参数支持)。"
 
-msgid "General & WebUI"
-msgstr "常规与 WebUI"
+msgid "General Settings"
+msgstr "基本设置"
 
 msgid "Auth & TLS"
-msgstr "认证与 TLS 安全"
+msgstr "认证与 TLS"
 
-msgid "Serve, Metrics & Timeouts"
-msgstr "远程服务、指标与超时"
+msgid "Advanced Settings"
+msgstr "高级设置"
 
-msgid "Transfer, Proxy & Logs"
-msgstr "传输、代理与日志"
+msgid "Runtime & Performance"
+msgstr "运行与性能"
 
-msgid "Service Status"
-msgstr "运行状态"
+msgid "Running"
+msgstr "运行中"
 
-msgid "Rclone RUNNING"
-msgstr "Rclone 运行中"
+msgid "Not Running"
+msgstr "未运行"
 
-msgid "Rclone NOT RUNNING"
-msgstr "Rclone 未运行"
+msgid "Core Version"
+msgstr "核心版本"
 
-msgid "Open Rclone WebUI"
-msgstr "打开 Rclone WebUI"
+msgid "Open WebUI"
+msgstr "打开管理界面"
 
 msgid "Restart Service"
 msgstr "重启服务"
 
-msgid "Rclone service restarted."
-msgstr "Rclone 服务已重启。"
+msgid "Service restarted."
+msgstr "服务已重启。"
 
 msgid "Restart failed: "
 msgstr "重启失败："
@@ -57,137 +57,254 @@ msgstr "启用"
 msgid "Default"
 msgstr "默认"
 
-msgid "Config File (--config)"
-msgstr "配置文件路径 (--config)"
+msgid "WebUI Listen Address"
+msgstr "WebUI 监听地址"
 
-msgid "RC Listen Address (--rc-addr)"
-msgstr "监听地址与端口 (--rc-addr)"
+msgid "CLI: --rc-addr"
+msgstr "对应 CLI：--rc-addr"
 
-msgid "Enable WebGUI (--rc-web-gui)"
-msgstr "启用 WebGUI (--rc-web-gui)"
+msgid "Enable WebUI"
+msgstr "启用 WebUI"
 
-msgid "Disable Auto Browser (--rc-web-gui-no-open-browser)"
-msgstr "禁用自动打开浏览器 (--rc-web-gui-no-open-browser)"
+msgid "CLI: --rc-web-gui"
+msgstr "对应 CLI：--rc-web-gui"
 
-msgid "Local WebUI / Static Files (--rc-files)"
-msgstr "本地前端静态文件目录 (--rc-files)"
+msgid "Disable Auto Browser"
+msgstr "禁用自动打开浏览器"
 
-msgid "Path to local static files (e.g. /www/rclone-webui-react if rclone-webui-react is installed)."
-msgstr "本地前端目录（如已装官方 rclone-webui-react 可填 /www/rclone-webui-react）。"
+msgid "CLI: --rc-web-gui-no-open-browser"
+msgstr "对应 CLI：--rc-web-gui-no-open-browser"
 
-msgid "URL Prefix (--rc-baseurl)"
-msgstr "URL 路径前缀 (--rc-baseurl)"
+msgid "Local WebUI Static Directory"
+msgstr "本地前端静态目录"
 
-msgid "Custom HTML Template (--rc-template)"
-msgstr "自定义 HTML 模板 (--rc-template)"
+msgid "CLI: --rc-files. Example: /www/rclone-webui-react."
+msgstr "对应 CLI：--rc-files。例如：/www/rclone-webui-react。"
 
-msgid "Auto Check WebGUI Update (--rc-web-gui-update)"
-msgstr "自动检查 WebGUI 更新 (--rc-web-gui-update)"
+msgid "Config File Path"
+msgstr "配置文件路径"
 
-msgid "Force Update WebGUI (--rc-web-gui-force-update)"
-msgstr "强制更新 WebGUI (--rc-web-gui-force-update)"
+msgid "CLI: --config"
+msgstr "对应 CLI：--config"
 
-msgid "WebGUI Release URL (--rc-web-fetch-url)"
-msgstr "WebGUI 发布源 URL (--rc-web-fetch-url)"
+msgid "Log File Path"
+msgstr "日志文件路径"
 
-msgid "Disable Authentication (--rc-no-auth)"
-msgstr "禁用身份认证 (--rc-no-auth)"
+msgid "CLI: --log-file"
+msgstr "对应 CLI：--log-file"
 
-msgid "Not recommended on untrusted networks."
-msgstr "仅建议在可信内网或反代鉴权场景下开启。"
+msgid "Log Level"
+msgstr "日志级别"
 
-msgid "Username (--rc-user)"
-msgstr "用户名 (--rc-user)"
+msgid "CLI: --log-level"
+msgstr "对应 CLI：--log-level"
 
-msgid "Password (--rc-pass)"
-msgstr "密码 (--rc-pass)"
+msgid "Disable Authentication"
+msgstr "禁用身份认证"
 
-msgid "htpasswd File (--rc-htpasswd)"
-msgstr "htpasswd 认证文件 (--rc-htpasswd)"
+msgid "CLI: --rc-no-auth. Only use on trusted networks."
+msgstr "对应 CLI：--rc-no-auth。仅建议在可信内网使用。"
 
-msgid "Auth Realm (--rc-realm)"
-msgstr "认证域 Realm (--rc-realm)"
+msgid "Username"
+msgstr "用户名"
 
-msgid "Password Hash Salt (--rc-salt)"
-msgstr "密码哈希盐值 (--rc-salt)"
+msgid "CLI: --rc-user"
+msgstr "对应 CLI：--rc-user"
 
-msgid "Username From HTTP Header (--rc-user-from-header)"
-msgstr "从 HTTP 请求头读取用户名 (--rc-user-from-header)"
+msgid "Password"
+msgstr "密码"
 
-msgid "CORS Allow Origin (--rc-allow-origin)"
-msgstr "CORS 允许来源 (--rc-allow-origin)"
+msgid "CLI: --rc-pass"
+msgstr "对应 CLI：--rc-pass"
 
-msgid "TLS Certificate PEM (--rc-cert)"
-msgstr "TLS 证书 PEM (--rc-cert)"
+msgid "htpasswd File Path"
+msgstr "htpasswd 认证文件"
 
-msgid "TLS Private Key PEM (--rc-key)"
-msgstr "TLS 私钥 PEM (--rc-key)"
+msgid "CLI: --rc-htpasswd"
+msgstr "对应 CLI：--rc-htpasswd"
 
-msgid "TLS Client CA (--rc-client-ca)"
-msgstr "TLS 客户端校验 CA (--rc-client-ca)"
+msgid "Auth Realm"
+msgstr "认证域 Realm"
 
-msgid "Minimum TLS Version (--rc-min-tls-version)"
-msgstr "最低 TLS 版本 (--rc-min-tls-version)"
+msgid "CLI: --rc-realm"
+msgstr "对应 CLI：--rc-realm"
 
-msgid "Serve Remote Objects (--rc-serve)"
-msgstr "启用远程对象浏览服务 (--rc-serve)"
+msgid "Password Hash Salt"
+msgstr "密码哈希盐值"
 
-msgid "Skip Reading ModTime (--rc-serve-no-modtime)"
-msgstr "跳过读取修改时间加速列表 (--rc-serve-no-modtime)"
+msgid "CLI: --rc-salt"
+msgstr "对应 CLI：--rc-salt"
 
-msgid "Enable Prometheus Metrics (--rc-enable-metrics)"
-msgstr "启用 Prometheus 监控指标 (--rc-enable-metrics)"
+msgid "Username From HTTP Header"
+msgstr "从请求头读取用户名"
 
-msgid "Server Read Timeout (--rc-server-read-timeout)"
-msgstr "服务端读超时 (--rc-server-read-timeout)"
+msgid "CLI: --rc-user-from-header"
+msgstr "对应 CLI：--rc-user-from-header"
 
-msgid "Server Write Timeout (--rc-server-write-timeout)"
-msgstr "服务端写超时 (--rc-server-write-timeout)"
+msgid "CORS Allow Origin"
+msgstr "CORS 允许来源"
 
-msgid "Async Job Expire Duration (--rc-job-expire-duration)"
-msgstr "异步任务过期时长 (--rc-job-expire-duration)"
+msgid "CLI: --rc-allow-origin"
+msgstr "对应 CLI：--rc-allow-origin"
 
-msgid "Async Job Expire Interval (--rc-job-expire-interval)"
-msgstr "异步任务清理间隔 (--rc-job-expire-interval)"
+msgid "TLS Certificate PEM"
+msgstr "TLS 证书 PEM"
 
-msgid "Max Request Header Bytes (--rc-max-header-bytes)"
-msgstr "最大请求头字节数 (--rc-max-header-bytes)"
+msgid "CLI: --rc-cert"
+msgstr "对应 CLI：--rc-cert"
 
-msgid "Custom Response Headers (--rc-response-header)"
-msgstr "自定义 HTTP 响应头 (--rc-response-header)"
+msgid "TLS Private Key PEM"
+msgstr "TLS 私钥 PEM"
 
-msgid "Log File (--log-file)"
-msgstr "日志文件路径 (--log-file)"
+msgid "CLI: --rc-key"
+msgstr "对应 CLI：--rc-key"
 
-msgid "Log Level (--log-level)"
-msgstr "日志级别 (--log-level)"
+msgid "TLS Client CA"
+msgstr "TLS 客户端校验 CA"
 
-msgid "Bandwidth Limit (--bwlimit)"
-msgstr "带宽限速 (--bwlimit)"
+msgid "CLI: --rc-client-ca"
+msgstr "对应 CLI：--rc-client-ca"
 
-msgid "Parallel Transfers (--transfers)"
-msgstr "并发传输数 (--transfers)"
+msgid "Minimum TLS Version"
+msgstr "最低 TLS 版本"
 
-msgid "Parallel Checkers (--checkers)"
-msgstr "并发校验数 (--checkers)"
+msgid "CLI: --rc-min-tls-version"
+msgstr "对应 CLI：--rc-min-tls-version"
 
-msgid "In-Memory Buffer Size (--buffer-size)"
-msgstr "内存缓冲区大小 (--buffer-size)"
+msgid "URL Prefix"
+msgstr "URL 路径前缀"
 
-msgid "Cache Directory (--cache-dir)"
-msgstr "缓存目录 (--cache-dir)"
+msgid "CLI: --rc-baseurl"
+msgstr "对应 CLI：--rc-baseurl"
 
-msgid "Temp Directory (--temp-dir)"
-msgstr "临时目录 (--temp-dir)"
+msgid "Custom HTML Template"
+msgstr "自定义 HTML 模板"
+
+msgid "CLI: --rc-template"
+msgstr "对应 CLI：--rc-template"
+
+msgid "Auto Check WebUI Update"
+msgstr "自动检查 WebUI 更新"
+
+msgid "CLI: --rc-web-gui-update"
+msgstr "对应 CLI：--rc-web-gui-update"
+
+msgid "Force Update WebUI"
+msgstr "强制更新 WebUI"
+
+msgid "CLI: --rc-web-gui-force-update"
+msgstr "对应 CLI：--rc-web-gui-force-update"
+
+msgid "WebUI Release URL"
+msgstr "WebUI 发布源 URL"
+
+msgid "CLI: --rc-web-fetch-url"
+msgstr "对应 CLI：--rc-web-fetch-url"
+
+msgid "Serve Remote Objects"
+msgstr "启用远程对象浏览服务"
+
+msgid "CLI: --rc-serve"
+msgstr "对应 CLI：--rc-serve"
+
+msgid "Skip Reading ModTime"
+msgstr "跳过读取修改时间"
+
+msgid "CLI: --rc-serve-no-modtime"
+msgstr "对应 CLI：--rc-serve-no-modtime"
+
+msgid "Enable Prometheus Metrics"
+msgstr "启用 Prometheus 指标"
+
+msgid "CLI: --rc-enable-metrics"
+msgstr "对应 CLI：--rc-enable-metrics"
+
+msgid "Server Read Timeout"
+msgstr "服务端读超时"
+
+msgid "CLI: --rc-server-read-timeout"
+msgstr "对应 CLI：--rc-server-read-timeout"
+
+msgid "Server Write Timeout"
+msgstr "服务端写超时"
+
+msgid "CLI: --rc-server-write-timeout"
+msgstr "对应 CLI：--rc-server-write-timeout"
+
+msgid "Async Job Expire Duration"
+msgstr "异步任务过期时长"
+
+msgid "CLI: --rc-job-expire-duration"
+msgstr "对应 CLI：--rc-job-expire-duration"
+
+msgid "Async Job Expire Interval"
+msgstr "异步任务清理间隔"
+
+msgid "CLI: --rc-job-expire-interval"
+msgstr "对应 CLI：--rc-job-expire-interval"
+
+msgid "Max Request Header Bytes"
+msgstr "最大请求头字节数"
+
+msgid "CLI: --rc-max-header-bytes"
+msgstr "对应 CLI：--rc-max-header-bytes"
+
+msgid "Custom Response Headers"
+msgstr "自定义响应头"
+
+msgid "CLI: --rc-response-header"
+msgstr "对应 CLI：--rc-response-header"
+
+msgid "Bandwidth Limit"
+msgstr "带宽限速"
+
+msgid "CLI: --bwlimit"
+msgstr "对应 CLI：--bwlimit"
+
+msgid "Parallel Transfers"
+msgstr "并发传输数"
+
+msgid "CLI: --transfers"
+msgstr "对应 CLI：--transfers"
+
+msgid "Parallel Checkers"
+msgstr "并发校验数"
+
+msgid "CLI: --checkers"
+msgstr "对应 CLI：--checkers"
+
+msgid "In-Memory Buffer Size"
+msgstr "内存缓冲区大小"
+
+msgid "CLI: --buffer-size"
+msgstr "对应 CLI：--buffer-size"
+
+msgid "Cache Directory"
+msgstr "缓存目录"
+
+msgid "CLI: --cache-dir"
+msgstr "对应 CLI：--cache-dir"
+
+msgid "Temp Directory"
+msgstr "临时目录"
+
+msgid "CLI: --temp-dir"
+msgstr "对应 CLI：--temp-dir"
 
 msgid "Enable Outbound Proxy"
 msgstr "启用出站代理"
 
-msgid "Proxy Address (HTTP/SOCKS5)"
-msgstr "代理地址 (HTTP/SOCKS5)"
+msgid "Proxy Address"
+msgstr "代理地址"
 
-msgid "No Proxy List (NO_PROXY)"
-msgstr "不走代理列表 (NO_PROXY)"
+msgid "HTTP or SOCKS5 proxy URL."
+msgstr "HTTP 或 SOCKS5 代理地址。"
+
+msgid "No Proxy List"
+msgstr "不走代理列表"
+
+msgid "Environment: NO_PROXY"
+msgstr "环境变量：NO_PROXY"
 
 msgid "Run As User"
 msgstr "运行用户"
@@ -195,20 +312,23 @@ msgstr "运行用户"
 msgid "Run As Group"
 msgstr "运行用户组"
 
-msgid "Process Nice Priority (-20 ~ 19)"
-msgstr "进程 Nice 优先级 (-20 ~ 19)"
+msgid "Process Nice Priority"
+msgstr "进程优先级"
+
+msgid "Range: -20 to 19."
+msgstr "范围：-20 ~ 19。"
 
 msgid "Extra CLI Arguments"
-msgstr "附加自定义 CLI 参数"
+msgstr "附加 CLI 参数"
 
-msgid "One argument per entry, passed directly to \"rclone rcd\"."
-msgstr "每行一个参数，直接追加至 rclone rcd 命令行。"
+msgid "One argument per entry, appended directly to the command line."
+msgstr "每行一个参数，直接追加至命令行启动参数中。"
 
-msgid "Rclone Configuration (rclone.conf)"
-msgstr "Rclone 配置文件 (rclone.conf)"
+msgid "Rclone Configuration"
+msgstr "Rclone 配置文件"
 
-msgid "Editing file: "
-msgstr "正在编辑文件："
+msgid "Current file: "
+msgstr "当前文件："
 
 msgid "Save Config"
 msgstr "保存配置"
@@ -219,11 +339,8 @@ msgstr "保存并重启"
 msgid "Saved: "
 msgstr "已保存："
 
-msgid "Save failed: "
-msgstr "保存失败："
-
-msgid "Saved and restarted Rclone."
-msgstr "配置已保存并重启 Rclone。"
+msgid "Saved and restarted service."
+msgstr "配置已保存并重启服务。"
 
 msgid "Operation failed: "
 msgstr "操作失败："
@@ -231,11 +348,8 @@ msgstr "操作失败："
 msgid "Rclone Logs"
 msgstr "Rclone 运行日志"
 
-msgid "Showing latest 200 lines (newest first) from: "
-msgstr "显示最近 200 行（最新在前），来源："
-
-msgid "Log file is empty."
-msgstr "日志文件为空。"
+msgid "Showing latest 200 lines (newest first):"
+msgstr "显示最近 200 行（最新在前）："
 
 msgid "Refresh"
 msgstr "刷新"
@@ -248,6 +362,9 @@ msgstr "日志已清空。"
 
 msgid "Clear failed: "
 msgstr "清空失败："
+
+msgid "Log file is empty."
+msgstr "日志文件为空。"
 
 msgid "Unknown"
 msgstr "未知"
