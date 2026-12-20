@@ -8,7 +8,9 @@
 			"uci": [ "rclone-luci" ],
 			"file": {
 				"/etc/rclone/*": [ "read" ],
-				"/var/log/rclone*": [ "read" ],
+				"/var/log/*": [ "read" ],
+				"/tmp/*": [ "read" ],
+				"/mnt/*": [ "read" ],
 				"/usr/bin/rclone": [ "exec" ]
 			}
 		},
@@ -16,7 +18,9 @@
 			"uci": [ "rclone-luci" ],
 			"file": {
 				"/etc/rclone/*": [ "write" ],
-				"/var/log/rclone*": [ "write" ],
+				"/var/log/*": [ "write" ],
+				"/tmp/*": [ "write" ],
+				"/mnt/*": [ "write" ],
 				"/etc/init.d/rclone-luci": [ "exec" ],
 				"/bin/mkdir": [ "exec" ]
 			}

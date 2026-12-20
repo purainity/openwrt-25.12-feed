@@ -78,8 +78,8 @@ msgstr "对应 CLI：--rc-web-gui-no-open-browser"
 msgid "Local WebUI Static Directory"
 msgstr "本地前端静态目录"
 
-msgid "CLI: --rc-files. Example: /www/rclone-webui-react."
-msgstr "对应 CLI：--rc-files。例如：/www/rclone-webui-react。"
+msgid "CLI: --rc-files. Example: /www/rclone-webui-angular."
+msgstr "对应 CLI：--rc-files。例如：/www/rclone-webui-angular。"
 
 msgid "Config File Path"
 msgstr "配置文件路径"

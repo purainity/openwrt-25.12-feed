@@ -80,6 +80,9 @@ start_service() {
 	if [ "$run_from_memory" -eq 1 ]; then
 		"$CTL" ram-load
 		active_work="$RAM_WORK"
+	elif [ -d "${RAM_WORK}/data" ]; then
+		"$CTL" writeback >/dev/null 2>&1 || true
+		rm -rf /tmp/adguardhome2-ram
 	fi
 
 	"$CTL" sync-keep

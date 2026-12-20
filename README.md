@@ -11,51 +11,51 @@
 
 ---
 
-## 收录软件包与源码 / 上游仓库清单
+## 收录软件包与源码 / 上游仓库清单（同作者归类排序）
 
 ### 一、本仓库自研维护（全量 CLI + 统一原生纯 JS UI，SDK 构建）
 
 | 软件包（含简体中文包） | 依赖核心 | 功能简介 | 源码 / 上游仓库 |
 |---|---|---|---|
-| `luci-app-adguardhome2` / `luci-i18n-adguardhome2-zh-cn` | 官方 `adguardhome`（可选 `rsync`） | 4 种 fw4/IPv6 DNS 接管（统一采用 `5553` 作为备用/上游端口：上游模式 AGH 用 `5553`，替换模式 `dnsmasq` 用 `5553`，留空支持自动互换）、内存防爆盘与无重启回写（有 `rsync` 走块级增量，无则自动降级 `cp -a`）、查询日志空间保护、计划任务截短、全量 CLI 参数、Go 调优与 procd 沙箱、带 `--check-config` 校验的 YAML 编辑器、核心/插件双日志 | 本仓库 [`packages/luci-app-adguardhome2`](packages/luci-app-adguardhome2)（核心上游：[AdguardTeam/AdGuardHome](https://github.com/AdguardTeam/AdGuardHome)） |
+| `luci-app-adguardhome2` / `luci-i18n-adguardhome2-zh-cn` | 官方 `adguardhome`（可选 `rsync`） | 4 种 fw4/IPv6 DNS 接管（统一采用 `5553` 作为备用/上游端口：上游模式 AGH 用 `5553`，替换模式 `dnsmasq` 用 `5553`，留空自动互换）、内存防爆盘与无重启回写（有 `rsync` 走块级增量，无则自动降级 `cp -a`）、查询日志空间保护、计划任务截短、全量 CLI 参数、Go 调优与 procd 沙箱、带 `--check-config` 校验的 YAML 编辑器、核心/插件双日志 | 本仓库 [`packages/luci-app-adguardhome2`](packages/luci-app-adguardhome2)（核心上游：[AdguardTeam/AdGuardHome](https://github.com/AdguardTeam/AdGuardHome)） |
 | `luci-app-cloudflared2` / `luci-i18n-cloudflared2-zh-cn` | 官方 `cloudflared` | 完整覆盖 `cloudflared tunnel` 全部 CLI 参数（Token/YAML/CLI 源站、后量子加密、压缩、Metrics、DoH 代理、附加参数）、在线 YAML 编辑器与实时日志 | 本仓库 [`packages/luci-app-cloudflared2`](packages/luci-app-cloudflared2)（核心上游：[cloudflare/cloudflared](https://github.com/cloudflare/cloudflared)） |
 | `luci-app-syncthing` / `luci-i18n-syncthing-zh-cn` | 官方 `syncthing` | 完整覆盖 `syncthing serve` CLI 参数（`--home`/`--config`/`--data` 分离、数据库维护、审计日志、全部开关）、Go 运行时调优（`GOGC`/`GOMAXPROCS`/`GOMEMLIMIT`）、一键跳转 WebUI 与实时日志 | 本仓库 [`packages/luci-app-syncthing`](packages/luci-app-syncthing)（核心上游：[syncthing/syncthing](https://github.com/syncthing/syncthing)） |
-| `luci-app-rclone` / `luci-i18n-rclone-zh-cn` | 官方 `rclone`（可选 `rclone-webui-react`） | 完整覆盖 `rclone rcd` CLI 参数（WebUI、认证与 TLS、远程对象服务、Prometheus Metrics、超时、限速/缓存/代理）、在线编辑 `rclone.conf` 与实时日志 | 本仓库 [`packages/luci-app-rclone`](packages/luci-app-rclone)（核心上游：[rclone/rclone](https://github.com/rclone/rclone)） |
+| `luci-app-rclone` / `luci-i18n-rclone-zh-cn` | 官方 `rclone` + 本源 `rclone-webui-angular` | 完整覆盖 `rclone rcd` CLI 参数（离线简体中文现代 Material WebUI、认证与 TLS、远程对象服务、Prometheus Metrics、超时、限速/缓存/代理）、在线编辑 `rclone.conf` 与实时日志 | 本仓库 [`packages/luci-app-rclone`](packages/luci-app-rclone)（核心上游：[rclone/rclone](https://github.com/rclone/rclone)） |
+| `rclone-webui-angular` | 无（纯静态前端） | 现代中文 Material Design Rclone WebUI（裁剪仅保留 `zh-CN` / `en-US`，仅约 `3.2 MB`） | 本仓库 [`packages/rclone-webui-angular`](packages/rclone-webui-angular)（前端上游：[yuudi/rclone-webui-angular](https://github.com/yuudi/rclone-webui-angular)） |
 | `ddns-go` | 无（`ca-bundle`） | 官方最新 `linux_x86_64` 预编译二进制封装 + 完整 `procd` 服务与配置 | 本仓库 [`packages/ddns-go`](packages/ddns-go)（核心上游：[jeessy2/ddns-go](https://github.com/jeessy2/ddns-go)） |
 
 ### 二、上游同步的 25.12 原生预编译 `.apk`
 
 | 软件包（含简体中文包） | 功能简介 | 上游仓库 |
 |---|---|---|
-| `bandix` / `luci-app-bandix` / `luci-i18n-bandix-zh-cn` | 基于 eBPF 的局域网终端实时网速监控、历史曲线与单机限速 | [timsaya/openwrt-bandix](https://github.com/timsaya/openwrt-bandix) + [timsaya/luci-app-bandix](https://github.com/timsaya/luci-app-bandix) |
-| `openlist2` / `luci-app-openlist2` / `luci-i18n-openlist2-zh-cn` | 紧跟上游最新版的 OpenList 多网盘聚合挂载与纯 JS LuCI | [sbwml/luci-app-openlist2](https://github.com/sbwml/luci-app-openlist2)（核心：[OpenListTeam/OpenList](https://github.com/OpenListTeam/OpenList)） |
+| `bandix` / `luci-app-bandix` / `luci-i18n-bandix-zh-cn` | 基于 eBPF 的单网口局域网终端实时网速监控、历史曲线与单机限速 | [timsaya/openwrt-bandix](https://github.com/timsaya/openwrt-bandix) + [timsaya/luci-app-bandix](https://github.com/timsaya/luci-app-bandix) |
+| `bandix-plus` / `luci-app-bandix-plus` / `luci-i18n-bandix-plus-zh-cn` | 基于 eBPF 的多网口/VLAN/PPPoE/隧道流量监控、IPv4/IPv6 区分与定时限速 | [timsaya/openwrt-bandix-plus](https://github.com/timsaya/openwrt-bandix-plus) + [timsaya/luci-app-bandix-plus](https://github.com/timsaya/luci-app-bandix-plus) |
+| `openlist2` / `luci-app-openlist2` / `luci-i18n-openlist2-zh-cn` | 紧跟上游最新版的 OpenList 多网盘聚合挂载（自带 WebDAV）与纯 JS LuCI | [sbwml/luci-app-openlist2](https://github.com/sbwml/luci-app-openlist2)（核心：[OpenListTeam/OpenList](https://github.com/OpenListTeam/OpenList)） |
 | `mosdns` / `geo2txt` / `luci-app-mosdns` / `luci-i18n-mosdns-zh-cn` | MosDNS v5 可编程插件式 DNS 转发引擎（GeoIP/GeoSite 复用官方 25.12 源） | [sbwml/luci-app-mosdns](https://github.com/sbwml/luci-app-mosdns)（核心：[IrineSistiana/mosdns](https://github.com/IrineSistiana/mosdns)） |
+| `airconnect` / `luci-app-airconnect` / `luci-i18n-airconnect-zh-cn` | 将局域网 UPnP/DLNA/Chromecast 音箱桥接为 Apple AirPlay 音箱 | [sbwml/luci-app-airconnect](https://github.com/sbwml/luci-app-airconnect)（核心：[philippe44/AirConnect](https://github.com/philippe44/AirConnect)） |
 | `easytier` / `luci-app-easytier` / `luci-i18n-easytier-zh-cn` | Rust 编写的去中心化 P2P 异地组网与管理界面 | [EasyTier/luci-app-easytier](https://github.com/EasyTier/luci-app-easytier)（核心：[EasyTier/EasyTier](https://github.com/EasyTier/EasyTier)） |
 | `rtp2httpd` / `luci-app-rtp2httpd` / `luci-i18n-rtp2httpd-zh-cn` | 高性能 C 语言 IPTV 组播 / RTSP / FCC 快切转 HTTP 服务 | [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) |
-| `airconnect` / `luci-app-airconnect` / `luci-i18n-airconnect-zh-cn` | 将局域网 UPnP/DLNA/Chromecast 音箱桥接为 Apple AirPlay 音箱 | [sbwml/luci-app-airconnect](https://github.com/sbwml/luci-app-airconnect)（核心：[philippe44/AirConnect](https://github.com/philippe44/AirConnect)） |
 | `luci-app-footstrap-files` / `luci-i18n-footstrap-files-zh-cn` | 纯 JS 现代化网页文件管理器（拖拽上传、代码高亮查找替换、十六进制编辑） | [VizzleTF/luci-app-footstrap-files](https://github.com/VizzleTF/luci-app-footstrap-files) |
-| `luci-app-log-viewer` | 纯 JS + ucode 高级系统/内核日志查看器（实时追踪、关键词过滤、高亮导出） | [gSpotx2f/luci-app-log](https://github.com/gSpotx2f/luci-app-log)（包源：[gSpotx2f/packages-openwrt](https://github.com/gSpotx2f/packages-openwrt)） |
-| `luci-app-temp-status` | 纯 JS 硬件温度传感器卡片（嵌入 LuCI 状态概览页，无需 Perl） | [gSpotx2f/luci-app-temp-status](https://github.com/gSpotx2f/luci-app-temp-status) |
-| `luci-app-cpu-status` | 纯 JS 各核 CPU 实时负载卡片（嵌入 LuCI 状态概览页） | [gSpotx2f/luci-app-cpu-status](https://github.com/gSpotx2f/luci-app-cpu-status) |
-| `luci-app-cpu-perf` | 纯 JS CPU 频率与调速策略管理 | [gSpotx2f/luci-app-cpu-perf](https://github.com/gSpotx2f/luci-app-cpu-perf) |
-| `luci-app-disks-info` | 纯 JS 磁盘分区、文件系统与 SMART 健康状态页 | [gSpotx2f/luci-app-disks-info](https://github.com/gSpotx2f/luci-app-disks-info) |
-| `luci-app-internet-detector` | 纯 JS 现代外网连通检测器与断网动作触发 | [gSpotx2f/luci-app-internet-detector](https://github.com/gSpotx2f/luci-app-internet-detector) |
+| `luci-theme-footstrap` | `footstrap-files` 同作者配套现代极简 ucode 主题 | [VizzleTF/luci-theme-footstrap](https://github.com/VizzleTF/luci-theme-footstrap) |
+| `luci-theme-aurora` | TailwindCSS v4 + ucode 现代极光主题（支持 `Ctrl+K` 全局命令面板与无刷新切页） | [eamonxg/luci-theme-aurora](https://github.com/eamonxg/luci-theme-aurora) |
+| `luci-theme-outline` | ChatGPT 设置页风格极简 ucode 主题（胶囊控件、细线卡片、无刷新切页） | [tickcount/luci-theme-outline](https://github.com/tickcount/luci-theme-outline) |
+| `luci-theme-vantage` / `luci-app-vantage`（含附属模块与中文包） | 现代高密度仪表盘 ucode 主题及配套概览插件 | [anothaDev/luci-theme-vantage](https://github.com/anothaDev/luci-theme-vantage) |
 
 ### 三、社区现代纯 JS 套件（OpenWrt 25.12 SDK 构建）
 
 | 软件包（含简体中文包） | 功能简介 | 源码 / 上游仓库 |
 |---|---|---|
-| `lucky` / `luci-app-lucky` / `luci-i18n-lucky-zh-cn` | Lucky v3 全能网络工具（DDNS / 反代 / ACME 证书 / 转发 / STUN / WOL） | [gdy666/luci-app-lucky](https://github.com/gdy666/luci-app-lucky)（核心：[gdy666/lucky](https://github.com/gdy666/lucky)） |
 | `luci-app-ddns-go` / `luci-i18n-ddns-go-zh-cn` | DDNS-GO 纯 JS LuCI 界面（配合本源 `ddns-go` 核心） | [sirpdboy/luci-app-ddns-go](https://github.com/sirpdboy/luci-app-ddns-go) |
 | `luci-app-poweroffdevice` / `luci-i18n-poweroffdevice-zh-cn` | LuCI「系统」菜单纯 JS 安全关机按钮 | [sirpdboy/luci-app-poweroffdevice](https://github.com/sirpdboy/luci-app-poweroffdevice) |
-| `luci-app-zerotier` / `luci-i18n-zerotier-zh-cn` | 适配 24.10 / 25.12 的纯 JS ZeroTier 界面（搭配官方 `zerotier` 核心） | [rabbitrogi/luci-app-zerotier](https://github.com/rabbitrogi/luci-app-zerotier) |
+| `luci-app-timecontrol` / `luci-i18n-timecontrol-zh-cn` | 纯 JS + nftables (fw4) 按设备定时上网管控 | [sirpdboy/luci-app-timecontrol](https://github.com/sirpdboy/luci-app-timecontrol) |
+| `luci-app-taskplan` / `luci-i18n-taskplan-zh-cn` | 纯 JS 开机任务 + 定时任务中心（定时重启/断网重连/自定义脚本/日志） | [sirpdboy/luci-app-taskplan](https://github.com/sirpdboy/luci-app-taskplan) |
+| `watchdog` / `luci-app-watchdog` / `luci-i18n-watchdog-zh-cn` | 纯 JS + fw4 路由安全登录看门狗（监控 LuCI / SSH 爆破并自动拉黑） | [sirpdboy/luci-app-watchdog](https://github.com/sirpdboy/luci-app-watchdog) |
 | `luci-app-socat` / `luci-i18n-socat-zh-cn` | 纯 JS + procd Socat 端口转发（搭配官方 `socat` 核心） | [sbwml/openwrt_pkgs (`luci-app-socat`)](https://github.com/sbwml/openwrt_pkgs) |
-| `luci-app-webdav` / `luci-i18n-webdav-zh-cn` | 基于官方 `nginx-mod-dav-ext` 的轻量纯 JS WebDAV 服务端 | [sbwml/luci-app-webdav](https://github.com/sbwml/luci-app-webdav) |
-| `luci-app-autoreboot` / `luci-i18n-autoreboot-zh-cn` | 纯 JS 定时自动重启路由器 | [sbwml/openwrt_pkgs (`luci-app-autoreboot`)](https://github.com/sbwml/openwrt_pkgs) |
-| `luci-app-ramfree` / `luci-i18n-ramfree-zh-cn` | 纯 JS 一键释放内核页面缓存 | [sbwml/openwrt_pkgs (`luci-app-ramfree`)](https://github.com/sbwml/openwrt_pkgs) |
+| `luci-app-autoreboot` / `luci-i18n-autoreboot-zh-cn` | 纯 JS 轻量定时自动重启路由器 | [sbwml/openwrt_pkgs (`luci-app-autoreboot`)](https://github.com/sbwml/openwrt_pkgs) |
 | `vlmcsd` / `luci-app-vlmcsd` / `luci-i18n-vlmcsd-zh-cn` | 局域网 KMS 激活服务端及纯 JS 管理界面 | [sbwml/openwrt_pkgs (`vlmcsd`, `luci-app-vlmcsd`)](https://github.com/sbwml/openwrt_pkgs)（核心：[Wind4/vlmcsd](https://github.com/Wind4/vlmcsd)） |
 | `speedtest-cli` / `luci-app-netspeedtest` / `luci-i18n-netspeedtest-zh-cn` | 网页内网 (`iperf3`) / 外网 (Ookla Speedtest) 测速套件 | [sbwml/openwrt_pkgs (`speedtest-cli`, `luci-app-netspeedtest`)](https://github.com/sbwml/openwrt_pkgs) |
-| `luci-app-timecontrol` / `luci-i18n-timecontrol-zh-cn` | 纯 JS + nftables (fw4) 按设备定时上网管控 | [sirpdboy/luci-app-timecontrol](https://github.com/sirpdboy/luci-app-timecontrol) |
+| `lucky` / `luci-app-lucky` / `luci-i18n-lucky-zh-cn` | Lucky v3 全能网络工具（DDNS / 反代 / ACME 证书 / 转发 / STUN / WOL） | [gdy666/luci-app-lucky](https://github.com/gdy666/luci-app-lucky)（核心：[gdy666/lucky](https://github.com/gdy666/lucky)） |
+| `luci-app-zerotier` / `luci-i18n-zerotier-zh-cn` | 适配 24.10 / 25.12 的纯 JS ZeroTier 界面（搭配官方 `zerotier` 核心） | [rabbitrogi/luci-app-zerotier](https://github.com/rabbitrogi/luci-app-zerotier) |
 
 ---
 
@@ -93,6 +93,7 @@ apk add luci-app-cloudflared2 luci-i18n-cloudflared2-zh-cn
 apk add luci-app-syncthing luci-i18n-syncthing-zh-cn
 apk add luci-app-rclone luci-i18n-rclone-zh-cn
 apk add bandix luci-app-bandix luci-i18n-bandix-zh-cn
+apk add bandix-plus luci-app-bandix-plus luci-i18n-bandix-plus-zh-cn
 apk add openlist2 luci-app-openlist2 luci-i18n-openlist2-zh-cn
 apk add lucky luci-app-lucky luci-i18n-lucky-zh-cn
 apk add ddns-go luci-app-ddns-go luci-i18n-ddns-go-zh-cn

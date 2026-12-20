@@ -8,7 +8,7 @@ on:
         required: true
         default: "25.12.6"
   schedule:
-    # 每天北京时间 04:00 自动检查上游更新并重建签名源
+    # 每天 UTC 20:00 (北京时间 04:00 整点；注：GitHub Actions 免费版整点调度存在平台排队延迟)
     - cron: "0 20 * * *"
 
 permissions:

@@ -8,7 +8,9 @@
 			"uci": [ "cloudflared2" ],
 			"file": {
 				"/etc/cloudflared/*": [ "read" ],
-				"/var/log/cloudflared*": [ "read" ],
+				"/var/log/*": [ "read" ],
+				"/tmp/*": [ "read" ],
+				"/mnt/*": [ "read" ],
 				"/usr/bin/cloudflared": [ "exec" ]
 			}
 		},
@@ -16,7 +18,9 @@
 			"uci": [ "cloudflared2" ],
 			"file": {
 				"/etc/cloudflared/*": [ "write" ],
-				"/var/log/cloudflared*": [ "write" ],
+				"/var/log/*": [ "write" ],
+				"/tmp/*": [ "write" ],
+				"/mnt/*": [ "write" ],
 				"/etc/init.d/cloudflared2": [ "exec" ],
 				"/bin/mkdir": [ "exec" ]
 			}

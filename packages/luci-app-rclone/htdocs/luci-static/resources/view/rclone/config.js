@@ -141,8 +141,8 @@ return view.extend({
 		o.rmempty = false;
 
 		o = s.taboption('general', form.Value, 'rc_files', _('Local WebUI Static Directory'),
-			_('CLI: --rc-files. Example: /www/rclone-webui-react.'));
-		o.placeholder = '/www/rclone-webui-react';
+			_('CLI: --rc-files. Example: /www/rclone-webui-angular.'));
+		o.placeholder = '/www/rclone-webui-angular';
 		o.rmempty = true;
 
 		o = s.taboption('general', form.Value, 'config_path', _('Config File Path'),

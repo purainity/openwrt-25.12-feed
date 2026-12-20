@@ -99,31 +99,11 @@ def fetch_github_assets(repo: str, patterns, exclude_in_archive=()):
         raise RuntimeError(f"No APK collected from {repo}@{tag}")
 
 
-def fetch_github_dir_apks(repo: str, dir_path: str, patterns):
-    print(f"\n==> Syncing {repo}/{dir_path} (Repository contents)")
-    entries = fetch_json(f"https://api.github.com/repos/{repo}/contents/{dir_path}")
-    matched = 0
-    for pat in patterns:
-        found = False
-        for e in entries:
-            name = e.get("name", "")
-            dl = e.get("download_url")
-            if dl and re.fullmatch(pat, name):
-                found = True
-                download_file(dl, os.path.join(OUT_DIR, name))
-                matched += 1
-                break
-        if not found:
-            print(f"  [WARN] Pattern not matched in {repo}/{dir_path}: {pat}")
-    if matched == 0:
-        raise RuntimeError(f"No APK collected from {repo}/{dir_path}")
-
-
 def main():
     failures = []
 
     release_jobs = [
-        # 1. Bandix (eBPF traffic monitor & rate limit)
+        # 1. timsaya: Bandix (single-interface) & Bandix Plus (multi-interface)
         ("timsaya/openwrt-bandix", [
             r"bandix-.*x86_64\.apk",
         ], ()),
@@ -131,51 +111,66 @@ def main():
             r"luci-app-bandix-.*\.apk",
             r"luci-i18n-bandix-zh-cn-.*\.apk",
         ], ()),
+        ("timsaya/openwrt-bandix-plus", [
+            r"bandix-plus-.*x86_64\.apk",
+        ], ()),
+        ("timsaya/luci-app-bandix-plus", [
+            r"luci-app-bandix-plus-.*\.apk",
+            r"luci-i18n-bandix-plus-zh-cn-.*\.apk",
+        ], ()),
 
-        # 2. sbwml/luci-app-openlist2 (latest OpenList + LuCI)
+        # 2. sbwml: OpenList2, MosDNS v5 (exclude duplicate v2ray-geoip/geosite), AirConnect
         ("sbwml/luci-app-openlist2", [
             r"openwrt-25\.12-x86_64\.tar\.gz",
         ], ()),
-
-        # 3. sbwml/luci-app-mosdns (MosDNS v5; exclude v2ray-geoip/geosite already in OpenWrt 25.12 official feed)
         ("sbwml/luci-app-mosdns", [
             r"x86_64-openwrt-25\.12\.tar\.gz",
         ], (r"^v2ray-geoip", r"^v2ray-geosite")),
+        ("sbwml/luci-app-airconnect", [
+            r"airconnect-x86_64-openwrt-25\.12\.tar\.gz",
+        ], ()),
 
-        # 4. EasyTier (decentralized P2P mesh VPN; exclude noweb variant to avoid conflict)
+        # 3. VizzleTF: Footstrap Files & Footstrap Theme
+        ("VizzleTF/luci-app-footstrap-files", [
+            r"luci-app-footstrap-files-.*\.apk",
+            r"luci-i18n-footstrap-files-zh-cn-.*\.apk",
+        ], ()),
+        ("VizzleTF/luci-theme-footstrap", [
+            r"luci-theme-footstrap-.*\.apk",
+        ], ()),
+
+        # 4. EasyTier (exclude noweb variant to avoid conflict)
         ("EasyTier/luci-app-easytier", [
             r"EasyTier-.*-x86_64-SNAPSHOT\.zip",
         ], (r"easytier-noweb",)),
 
-        # 5. rtp2httpd (modern IPTV multicast/RTSP/FCC forwarder)
+        # 5. stackia: rtp2httpd
         ("stackia/rtp2httpd", [
             r"rtp2httpd-.*x86_64\.apk",
             r"luci-app-rtp2httpd-.*\.apk",
             r"luci-i18n-rtp2httpd-zh-cn-.*\.apk",
         ], ()),
 
-        # 6. sbwml/luci-app-airconnect (DLNA/Chromecast -> AirPlay bridge)
-        ("sbwml/luci-app-airconnect", [
-            r"airconnect-x86_64-openwrt-25\.12\.tar\.gz",
+        # 6. Modern ucode 25.12 themes: Aurora, Outline, Vantage
+        ("eamonxg/luci-theme-aurora", [
+            r"luci-theme-aurora-.*\.apk",
         ], ()),
-
-        # 7. VizzleTF/luci-app-footstrap-files (pure-JS modern file manager with code highlight & hex editor)
-        ("VizzleTF/luci-app-footstrap-files", [
-            r"luci-app-footstrap-files-.*\.apk",
-            r"luci-i18n-footstrap-files-zh-cn-.*\.apk",
+        ("tickcount/luci-theme-outline", [
+            r"luci-theme-outline-.*\.apk",
         ], ()),
-    ]
-
-    dir_jobs = [
-        # 8. gSpotx2f/packages-openwrt (pure-JS system status, sensors, disks, logs, internet detector)
-        ("gSpotx2f/packages-openwrt", "25.12", [
-            r"luci-app-log-viewer-.*\.apk",
-            r"luci-app-temp-status-.*\.apk",
-            r"luci-app-cpu-status-.*\.apk",
-            r"luci-app-cpu-perf-.*\.apk",
-            r"luci-app-disks-info-.*\.apk",
-            r"luci-app-internet-detector-.*\.apk",
-        ]),
+        ("anothaDev/luci-theme-vantage", [
+            r"luci-theme-vantage-.*\.apk",
+            r"luci-i18n-vantage-theme-zh-cn-.*\.apk",
+            r"luci-app-vantage-[0-9].*\.apk",
+            r"luci-i18n-vantage-zh-cn-.*\.apk",
+            r"luci-app-vantage-aps-.*\.apk",
+            r"luci-i18n-vantage-aps-zh-cn-.*\.apk",
+            r"luci-app-vantage-tailscale-.*\.apk",
+            r"luci-i18n-vantage-tailscale-zh-cn-.*\.apk",
+            r"luci-app-vantage-traffic-.*\.apk",
+            r"luci-app-vantage-updater-.*\.apk",
+            r"luci-i18n-vantage-updater-zh-cn-.*\.apk",
+        ], ()),
     ]
 
     for repo, pats, excl in release_jobs:
@@ -184,13 +179,6 @@ def main():
         except Exception as e:
             print(f"  [ERROR] {repo}: {e}", file=sys.stderr)
             failures.append((repo, str(e)))
-
-    for repo, dpath, pats in dir_jobs:
-        try:
-            fetch_github_dir_apks(repo, dpath, pats)
-        except Exception as e:
-            print(f"  [ERROR] {repo}/{dpath}: {e}", file=sys.stderr)
-            failures.append((f"{repo}/{dpath}", str(e)))
 
     if failures:
         print("\n=== Upstream sync failures ===", file=sys.stderr)

@@ -8,8 +8,9 @@
 			"uci": [ "adguardhome2" ],
 			"file": {
 				"/etc/AdGuardHome/*": [ "read" ],
-				"/var/log/adguardhome2*": [ "read" ],
-				"/tmp/adguardhome2-yaml-check.yml": [ "read" ],
+				"/var/log/*": [ "read" ],
+				"/tmp/*": [ "read" ],
+				"/mnt/*": [ "read" ],
 				"/usr/libexec/adguardhome2-ctl": [ "exec" ]
 			}
 		},
@@ -17,8 +18,9 @@
 			"uci": [ "adguardhome2" ],
 			"file": {
 				"/etc/AdGuardHome/*": [ "write" ],
-				"/var/log/adguardhome2*": [ "write" ],
-				"/tmp/adguardhome2-yaml-check.yml": [ "write" ],
+				"/var/log/*": [ "write" ],
+				"/tmp/*": [ "write" ],
+				"/mnt/*": [ "write" ],
 				"/etc/init.d/adguardhome2": [ "exec" ],
 				"/usr/libexec/adguardhome2-ctl": [ "exec" ],
 				"/bin/mkdir": [ "exec" ]
