@@ -5,7 +5,14 @@ STOP=10
 
 PROG=/usr/bin/syncthing
 CONF=syncthing-luci
+PLUGIN_LOG=/var/log/syncthing-plugin.log
 USE_PROCD=1
+
+log_event() {
+	mkdir -p "$(dirname "$PLUGIN_LOG")" 2>/dev/null || true
+	printf '%s [syncthing] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >> "$PLUGIN_LOG"
+	logger -t syncthing-luci "$*"
+}
 
 append_extra_arg() {
 	[ -n "$1" ] && procd_append_param command "$1"
@@ -27,7 +34,10 @@ start_service() {
 	local user group nice gc maxprocs memlimit
 
 	config_get_bool enabled syncthing enabled 0
-	[ "$enabled" -eq 1 ] || return 0
+	if [ "$enabled" -ne 1 ]; then
+		log_event "Service disabled in config"
+		return 0
+	fi
 
 	# 协调停用原厂 /etc/init.d/syncthing，避免端口与目录冲突
 	if [ -x /etc/init.d/syncthing ]; then
@@ -129,4 +139,9 @@ start_service() {
 	procd_set_param stdout 0
 	procd_set_param stderr 1
 	procd_close_instance
+	log_event "Started syncthing (gui=${gui_address}, home=${cfg_dir:-$home}, user=${user})"
+}
+
+stop_service() {
+	log_event "Stopping syncthing service"
 }

@@ -351,6 +351,21 @@ return view.extend({
 		o.datatype = 'range(-20,19)';
 		o.default = '0';
 
+		o = s.taboption('runtime', form.Value, 'gogc', _('Go GC Percent (GOGC)'),
+			_('0 uses Go default (100).'));
+		o.datatype = 'uinteger';
+		o.default = '0';
+
+		o = s.taboption('runtime', form.Value, 'gomaxprocs', _('Go Max CPU Threads (GOMAXPROCS)'),
+			_('0 uses all available cores.'));
+		o.datatype = 'uinteger';
+		o.default = '0';
+
+		o = s.taboption('runtime', form.Value, 'gomemlimit', _('Go Soft Memory Limit (GOMEMLIMIT)'),
+			_('0 disables limit. Example: 128MiB or 256MiB.'));
+		o.placeholder = '0';
+		o.rmempty = true;
+
 		o = s.taboption('runtime', form.DynamicList, 'extra_args', _('Extra CLI Arguments'),
 			_('One argument per entry, appended directly to the command line.'));
 		o.placeholder = '--vfs-cache-mode=writes';

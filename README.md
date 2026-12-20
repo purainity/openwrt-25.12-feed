@@ -18,9 +18,9 @@
 | 软件包（含简体中文包） | 依赖核心 | 功能简介 | 源码 / 上游仓库 |
 |---|---|---|---|
 | `luci-app-adguardhome2` / `luci-i18n-adguardhome2-zh-cn` | 官方 `adguardhome`（可选 `rsync`） | 4 种 fw4/IPv6 DNS 接管（统一采用 `5553` 作为备用/上游端口：上游模式 AGH 用 `5553`，替换模式 `dnsmasq` 用 `5553`，留空自动互换）、内存防爆盘与无重启回写（有 `rsync` 走块级增量，无则自动降级 `cp -a`）、查询日志空间保护、计划任务截短、全量 CLI 参数、Go 调优与 procd 沙箱、带 `--check-config` 校验的 YAML 编辑器、核心/插件双日志 | 本仓库 [`packages/luci-app-adguardhome2`](packages/luci-app-adguardhome2)（核心上游：[AdguardTeam/AdGuardHome](https://github.com/AdguardTeam/AdGuardHome)） |
-| `luci-app-cloudflared2` / `luci-i18n-cloudflared2-zh-cn` | 官方 `cloudflared` | 完整覆盖 `cloudflared tunnel` 全部 CLI 参数（Token/YAML/CLI 源站、后量子加密、压缩、Metrics、DoH 代理、附加参数）、在线 YAML 编辑器与实时日志 | 本仓库 [`packages/luci-app-cloudflared2`](packages/luci-app-cloudflared2)（核心上游：[cloudflare/cloudflared](https://github.com/cloudflare/cloudflared)） |
-| `luci-app-syncthing` / `luci-i18n-syncthing-zh-cn` | 官方 `syncthing` | 完整覆盖 `syncthing serve` CLI 参数（`--home`/`--config`/`--data` 分离、数据库维护、审计日志、全部开关）、Go 运行时调优（`GOGC`/`GOMAXPROCS`/`GOMEMLIMIT`）、一键跳转 WebUI 与实时日志 | 本仓库 [`packages/luci-app-syncthing`](packages/luci-app-syncthing)（核心上游：[syncthing/syncthing](https://github.com/syncthing/syncthing)） |
-| `luci-app-rclone` / `luci-i18n-rclone-zh-cn` | 官方 `rclone` + 本源 `rclone-webui-angular` | 完整覆盖 `rclone rcd` CLI 参数（离线简体中文现代 Material WebUI、认证与 TLS、远程对象服务、Prometheus Metrics、超时、限速/缓存/代理）、在线编辑 `rclone.conf` 与实时日志 | 本仓库 [`packages/luci-app-rclone`](packages/luci-app-rclone)（核心上游：[rclone/rclone](https://github.com/rclone/rclone)） |
+| `luci-app-cloudflared2` / `luci-i18n-cloudflared2-zh-cn` | 官方 `cloudflared` | 完整覆盖 `cloudflared tunnel` 全部 CLI 参数（Token/YAML/CLI 源站、后量子加密、压缩、Metrics、DoH 代理）、Go 运行时调优、在线 YAML 编辑器与核心/插件双日志 | 本仓库 [`packages/luci-app-cloudflared2`](packages/luci-app-cloudflared2)（核心上游：[cloudflare/cloudflared](https://github.com/cloudflare/cloudflared)） |
+| `luci-app-syncthing` / `luci-i18n-syncthing-zh-cn` | 官方 `syncthing` | 完整覆盖 `syncthing serve` CLI 参数（`--home`/`--config`/`--data` 分离、数据库维护、审计日志、全部开关）、Go 运行时调优、一键跳转 WebUI 与核心/插件双日志 | 本仓库 [`packages/luci-app-syncthing`](packages/luci-app-syncthing)（核心上游：[syncthing/syncthing](https://github.com/syncthing/syncthing)） |
+| `luci-app-rclone` / `luci-i18n-rclone-zh-cn` | 官方 `rclone` + 本源 `rclone-webui-angular` | 完整覆盖 `rclone rcd` CLI 参数（离线简体中文现代 Material WebUI、认证与 TLS、远程对象服务、Prometheus Metrics、超时、限速/缓存/代理）、Go 运行时调优、在线编辑 `rclone.conf` 与核心/插件双日志 | 本仓库 [`packages/luci-app-rclone`](packages/luci-app-rclone)（核心上游：[rclone/rclone](https://github.com/rclone/rclone)） |
 | `rclone-webui-angular` | 无（纯静态前端） | 现代中文 Material Design Rclone WebUI（裁剪仅保留 `zh-CN` / `en-US`，仅约 `3.2 MB`） | 本仓库 [`packages/rclone-webui-angular`](packages/rclone-webui-angular)（前端上游：[yuudi/rclone-webui-angular](https://github.com/yuudi/rclone-webui-angular)） |
 | `ddns-go` | 无（`ca-bundle`） | 官方最新 `linux_x86_64` 预编译二进制封装 + 完整 `procd` 服务与配置 | 本仓库 [`packages/ddns-go`](packages/ddns-go)（核心上游：[jeessy2/ddns-go](https://github.com/jeessy2/ddns-go)） |
 
@@ -36,10 +36,11 @@
 | `easytier` / `luci-app-easytier` / `luci-i18n-easytier-zh-cn` | Rust 编写的去中心化 P2P 异地组网与管理界面 | [EasyTier/luci-app-easytier](https://github.com/EasyTier/luci-app-easytier)（核心：[EasyTier/EasyTier](https://github.com/EasyTier/EasyTier)） |
 | `rtp2httpd` / `luci-app-rtp2httpd` / `luci-i18n-rtp2httpd-zh-cn` | 高性能 C 语言 IPTV 组播 / RTSP / FCC 快切转 HTTP 服务 | [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd) |
 | `luci-app-footstrap-files` / `luci-i18n-footstrap-files-zh-cn` | 纯 JS 现代化网页文件管理器（拖拽上传、代码高亮查找替换、十六进制编辑） | [VizzleTF/luci-app-footstrap-files](https://github.com/VizzleTF/luci-app-footstrap-files) |
-| `luci-theme-footstrap` | `footstrap-files` 同作者配套现代极简 ucode 主题 | [VizzleTF/luci-theme-footstrap](https://github.com/VizzleTF/luci-theme-footstrap) |
 | `luci-theme-aurora` | TailwindCSS v4 + ucode 现代极光主题（支持 `Ctrl+K` 全局命令面板与无刷新切页） | [eamonxg/luci-theme-aurora](https://github.com/eamonxg/luci-theme-aurora) |
+| `luci-theme-shadcn` | 基于 `shadcn/ui` 设计语言的极简现代 ucode 主题 | [eamonxg/luci-theme-shadcn](https://github.com/eamonxg/luci-theme-shadcn) |
 | `luci-theme-outline` | ChatGPT 设置页风格极简 ucode 主题（胶囊控件、细线卡片、无刷新切页） | [tickcount/luci-theme-outline](https://github.com/tickcount/luci-theme-outline) |
 | `luci-theme-vantage` / `luci-app-vantage`（含附属模块与中文包） | 现代高密度仪表盘 ucode 主题及配套概览插件 | [anothaDev/luci-theme-vantage](https://github.com/anothaDev/luci-theme-vantage) |
+| `luci-theme-proton2025` | 现代深/浅双色 ucode 主题，自带多文件 `.apk` 批量上传安装增强 | [ChesterGoodiny/luci-theme-proton2025](https://github.com/ChesterGoodiny/luci-theme-proton2025) |
 
 ### 三、社区现代纯 JS 套件（OpenWrt 25.12 SDK 构建）
 

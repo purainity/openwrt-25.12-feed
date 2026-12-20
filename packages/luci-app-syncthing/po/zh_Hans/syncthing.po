@@ -237,6 +237,12 @@ msgstr "每行一个参数，直接追加至命令行启动参数中。"
 msgid "Syncthing Logs"
 msgstr "Syncthing 运行日志"
 
+msgid "Core Log"
+msgstr "核心日志"
+
+msgid "Plugin Events Log"
+msgstr "插件日志"
+
 msgid "Showing latest 200 lines (newest first):"
 msgstr "显示最近 200 行（最新在前）："
 

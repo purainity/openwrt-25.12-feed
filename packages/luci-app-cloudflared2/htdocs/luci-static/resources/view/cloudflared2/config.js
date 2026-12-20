@@ -101,7 +101,7 @@ return view.extend({
 		s.tab('general', _('General Settings'));
 		s.tab('origin', _('Local Origin & Proxy'));
 		s.tab('advanced', _('Advanced Settings'));
-		s.tab('runtime', _('DoH Proxy & Extra CLI'));
+		s.tab('runtime', _('Runtime & Performance'));
 
 		// --- Tab 1: General Settings ---
 		var o = s.taboption('general', form.Flag, 'enabled', _('Enable'));
@@ -278,7 +278,7 @@ return view.extend({
 			_('CLI: --proxy-no-happy-eyeballs'));
 		o.rmempty = true;
 
-		// --- Tab 3: Advanced Settings ---
+		// --- Tab 3: Advanced Settings (Edge, Metrics & DoH Proxy) ---
 		o = s.taboption('advanced', form.Value, 'edge_bind_address', _('Edge Bind Address'),
 			_('CLI: --edge-bind-address'));
 		o.datatype = 'ipaddr';
@@ -362,40 +362,66 @@ return view.extend({
 			_('CLI: --trace-output'));
 		o.rmempty = true;
 
-		// --- Tab 4: DoH Proxy & Extra CLI ---
-		o = s.taboption('runtime', form.Flag, 'proxy_dns', _('Enable DNS-over-HTTPS Proxy'),
+		o = s.taboption('advanced', form.Flag, 'proxy_dns', _('Enable DNS-over-HTTPS Proxy'),
 			_('CLI: --proxy-dns'));
 		o.rmempty = true;
 
-		o = s.taboption('runtime', form.Value, 'proxy_dns_address', _('DoH Listen Address'),
+		o = s.taboption('advanced', form.Value, 'proxy_dns_address', _('DoH Listen Address'),
 			_('CLI: --proxy-dns-address'));
 		o.placeholder = '127.0.0.1';
 		o.depends('proxy_dns', '1');
 		o.rmempty = true;
 
-		o = s.taboption('runtime', form.Value, 'proxy_dns_port', _('DoH Listen Port'),
+		o = s.taboption('advanced', form.Value, 'proxy_dns_port', _('DoH Listen Port'),
 			_('CLI: --proxy-dns-port'));
 		o.datatype = 'port';
 		o.placeholder = '5053';
 		o.depends('proxy_dns', '1');
 		o.rmempty = true;
 
-		o = s.taboption('runtime', form.DynamicList, 'proxy_dns_upstream', _('DoH Upstream URLs'),
+		o = s.taboption('advanced', form.DynamicList, 'proxy_dns_upstream', _('DoH Upstream URLs'),
 			_('CLI: --proxy-dns-upstream'));
 		o.placeholder = 'https://1.1.1.1/dns-query';
 		o.depends('proxy_dns', '1');
 		o.rmempty = true;
 
-		o = s.taboption('runtime', form.DynamicList, 'proxy_dns_bootstrap', _('DoH Bootstrap Servers'),
+		o = s.taboption('advanced', form.DynamicList, 'proxy_dns_bootstrap', _('DoH Bootstrap Servers'),
 			_('CLI: --proxy-dns-bootstrap'));
 		o.placeholder = 'https://1.1.1.1/dns-query';
 		o.depends('proxy_dns', '1');
 		o.rmempty = true;
 
-		o = s.taboption('runtime', form.Value, 'proxy_dns_max_upstream_conns', _('DoH Max Upstream Connections'),
+		o = s.taboption('advanced', form.Value, 'proxy_dns_max_upstream_conns', _('DoH Max Upstream Connections'),
 			_('CLI: --proxy-dns-max-upstream-conns'));
 		o.datatype = 'uinteger';
 		o.depends('proxy_dns', '1');
+		o.rmempty = true;
+
+		// --- Tab 4: Runtime & Performance (Identical across all 4 apps) ---
+		o = s.taboption('runtime', form.Value, 'user', _('Run As User'));
+		o.default = 'root';
+
+		o = s.taboption('runtime', form.Value, 'group', _('Run As Group'));
+		o.default = 'root';
+
+		o = s.taboption('runtime', form.Value, 'nice', _('Process Nice Priority'),
+			_('Range: -20 to 19.'));
+		o.datatype = 'range(-20,19)';
+		o.default = '0';
+
+		o = s.taboption('runtime', form.Value, 'gogc', _('Go GC Percent (GOGC)'),
+			_('0 uses Go default (100).'));
+		o.datatype = 'uinteger';
+		o.default = '0';
+
+		o = s.taboption('runtime', form.Value, 'gomaxprocs', _('Go Max CPU Threads (GOMAXPROCS)'),
+			_('0 uses all available cores.'));
+		o.datatype = 'uinteger';
+		o.default = '0';
+
+		o = s.taboption('runtime', form.Value, 'gomemlimit', _('Go Soft Memory Limit (GOMEMLIMIT)'),
+			_('0 disables limit. Example: 128MiB or 256MiB.'));
+		o.placeholder = '0';
 		o.rmempty = true;
 
 		o = s.taboption('runtime', form.DynamicList, 'extra_args', _('Extra CLI Arguments'),

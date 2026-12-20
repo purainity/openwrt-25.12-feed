@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
 自动拉取上游已发布 OpenWrt 25.12 x86_64 预编译 .apk 软件包。
-用法: python3 scripts/fetch-upstream-apks.py <输出目录>
+用法: python3 scripts/fetch-upstream-apks.py <输出目录> [SDK目录]
 """
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -14,6 +15,7 @@ import urllib.request
 import zipfile
 
 OUT_DIR = sys.argv[1] if len(sys.argv) > 1 else "work/apks"
+SDK_DIR = sys.argv[2] if len(sys.argv) > 2 else "sdk"
 os.makedirs(OUT_DIR, exist_ok=True)
 
 HEADERS = {"User-Agent": "openwrt-25.12-feed-builder/1.0"}
@@ -99,6 +101,26 @@ def fetch_github_assets(repo: str, patterns, exclude_in_archive=()):
         raise RuntimeError(f"No APK collected from {repo}@{tag}")
 
 
+def fetch_apk_feed_packages(repo_url: str, pkg_names):
+    print(f"\n==> Syncing APK feed {repo_url}")
+    apk_bin = os.path.join(SDK_DIR, "staging_dir", "host", "bin", "apk")
+    if not os.path.isfile(apk_bin):
+        raise RuntimeError(f"host apk binary not found at {apk_bin}")
+    cmd = [
+        apk_bin, "fetch",
+        "--repositories-file", "/dev/null",
+        "--repository", repo_url,
+        "--allow-untrusted",
+        "--output", OUT_DIR,
+        *pkg_names,
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"apk fetch failed: {res.stderr.strip() or res.stdout.strip()}")
+    if res.stdout.strip():
+        print(res.stdout.strip())
+
+
 def main():
     failures = []
 
@@ -130,13 +152,10 @@ def main():
             r"airconnect-x86_64-openwrt-25\.12\.tar\.gz",
         ], ()),
 
-        # 3. VizzleTF: Footstrap Files & Footstrap Theme
+        # 3. VizzleTF: Footstrap Files (luci-theme-footstrap is already in OpenWrt 25.12 official luci feed)
         ("VizzleTF/luci-app-footstrap-files", [
             r"luci-app-footstrap-files-.*\.apk",
             r"luci-i18n-footstrap-files-zh-cn-.*\.apk",
-        ], ()),
-        ("VizzleTF/luci-theme-footstrap", [
-            r"luci-theme-footstrap-.*\.apk",
         ], ()),
 
         # 4. EasyTier (exclude noweb variant to avoid conflict)
@@ -151,7 +170,7 @@ def main():
             r"luci-i18n-rtp2httpd-zh-cn-.*\.apk",
         ], ()),
 
-        # 6. Modern ucode 25.12 themes: Aurora, Outline, Vantage
+        # 6. Modern ucode 25.12 themes: Aurora, Outline, Vantage, Proton2025
         ("eamonxg/luci-theme-aurora", [
             r"luci-theme-aurora-.*\.apk",
         ], ()),
@@ -171,6 +190,16 @@ def main():
             r"luci-app-vantage-updater-.*\.apk",
             r"luci-i18n-vantage-updater-zh-cn-.*\.apk",
         ], ()),
+        ("ChesterGoodiny/luci-theme-proton2025", [
+            r"luci-theme-proton2025-.*\.apk",
+        ], ()),
+    ]
+
+    # Direct APK feed sync (for packages distributed via upstream signed APK feeds rather than GitHub Releases)
+    apk_feed_jobs = [
+        ("https://openwrt.eamonxg.fun/snapshots/apk/packages.adb", [
+            "luci-theme-shadcn",
+        ]),
     ]
 
     for repo, pats, excl in release_jobs:
@@ -179,6 +208,13 @@ def main():
         except Exception as e:
             print(f"  [ERROR] {repo}: {e}", file=sys.stderr)
             failures.append((repo, str(e)))
+
+    for repo_url, pkgs in apk_feed_jobs:
+        try:
+            fetch_apk_feed_packages(repo_url, pkgs)
+        except Exception as e:
+            print(f"  [ERROR] {repo_url}: {e}", file=sys.stderr)
+            failures.append((repo_url, str(e)))
 
     if failures:
         print("\n=== Upstream sync failures ===", file=sys.stderr)

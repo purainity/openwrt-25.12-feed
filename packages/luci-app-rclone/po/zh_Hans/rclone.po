@@ -318,6 +318,30 @@ msgstr "进程优先级"
 msgid "Range: -20 to 19."
 msgstr "范围：-20 ~ 19。"
 
+msgid "Go GC Percent (GOGC)"
+msgstr "Go GC 阈值 (GOGC)"
+
+msgid "0 uses Go default (100)."
+msgstr "0 使用 Go 默认值 (100)。"
+
+msgid "Go Max CPU Threads (GOMAXPROCS)"
+msgstr "Go 最大 CPU 线程数 (GOMAXPROCS)"
+
+msgid "0 uses all available cores."
+msgstr "0 表示使用全部可用核心。"
+
+msgid "Go Soft Memory Limit (GOMEMLIMIT)"
+msgstr "Go 软内存上限 (GOMEMLIMIT)"
+
+msgid "0 disables limit. Example: 128MiB or 256MiB."
+msgstr "0 表示不限制，例如 128MiB 或 256MiB。"
+
+msgid "Core Log"
+msgstr "核心日志"
+
+msgid "Plugin Events Log"
+msgstr "插件日志"
+
 msgid "Extra CLI Arguments"
 msgstr "附加 CLI 参数"
 
