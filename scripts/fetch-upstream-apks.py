@@ -106,19 +106,31 @@ def fetch_apk_feed_packages(repo_url: str, pkg_names):
     apk_bin = os.path.join(SDK_DIR, "staging_dir", "host", "bin", "apk")
     if not os.path.isfile(apk_bin):
         raise RuntimeError(f"host apk binary not found at {apk_bin}")
-    cmd = [
-        apk_bin, "fetch",
-        "--repositories-file", "/dev/null",
-        "--repository", repo_url,
-        "--allow-untrusted",
-        "--output", OUT_DIR,
-        *pkg_names,
-    ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
-    if res.returncode != 0:
-        raise RuntimeError(f"apk fetch failed: {res.stderr.strip() or res.stdout.strip()}")
-    if res.stdout.strip():
-        print(res.stdout.strip())
+    base_url = repo_url.rsplit("/", 1)[0]
+    tmp = tempfile.mkdtemp(prefix="adb_")
+    try:
+        adb_path = os.path.join(tmp, "packages.adb")
+        download_file(repo_url, adb_path)
+        for pkg in pkg_names:
+            cmd = [
+                apk_bin,
+                "--no-network",
+                "--repositories-file", "/dev/null",
+                "--repository", adb_path,
+                "--allow-untrusted",
+                "search", "-x", pkg,
+            ]
+            res = subprocess.run(cmd, capture_output=True, text=True)
+            if res.returncode != 0:
+                raise RuntimeError(f"apk search {pkg} failed: {res.stderr.strip() or res.stdout.strip()}")
+            hits = [line.strip() for line in res.stdout.splitlines() if line.strip()]
+            if not hits:
+                raise RuntimeError(f"Package {pkg} not found in {repo_url}")
+            nv = hits[-1]
+            apk_fn = f"{nv}.apk"
+            download_file(f"{base_url}/{apk_fn}", os.path.join(OUT_DIR, apk_fn))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def main():
@@ -170,7 +182,7 @@ def main():
             r"luci-i18n-rtp2httpd-zh-cn-.*\.apk",
         ], ()),
 
-        # 6. Modern ucode 25.12 themes: Aurora, Outline, Vantage, Proton2025
+        # 6. Modern ucode 25.12 themes (all Chinese-ready): Aurora, Outline, Vantage, Proton2025, Material3, Fluent, UniWrt, Graphite, Aether
         ("eamonxg/luci-theme-aurora", [
             r"luci-theme-aurora-.*\.apk",
         ], ()),
@@ -192,6 +204,25 @@ def main():
         ], ()),
         ("ChesterGoodiny/luci-theme-proton2025", [
             r"luci-theme-proton2025-.*\.apk",
+        ], ()),
+        ("michioxd/luci-theme-material3", [
+            r"luci-theme-material3-.*\.apk",
+        ], ()),
+        ("LazuliKao/luci-theme-fluent", [
+            r"luci-theme-fluent-.*\.apk",
+            r"luci-i18n-fluent-zh-cn-.*\.apk",
+        ], ()),
+        ("ox1d3x3/uniwrt-luci", [
+            r"luci-theme-uniwrt-[0-9].*\.apk",
+            r"luci-i18n-uniwrt-zh-cn-.*\.apk",
+        ], ()),
+        ("Zakkaus/luci-theme-graphite", [
+            r"luci-theme-graphite-.*\.apk",
+            r"luci-i18n-graphite-zh-cn-.*\.apk",
+        ], ()),
+        ("mindwolf80/luci-theme-aether", [
+            r"luci-theme-aether-.*\.apk",
+            r"luci-i18n-aether-zh-cn-.*\.apk",
         ], ()),
     ]
 

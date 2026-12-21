@@ -41,6 +41,11 @@
 | `luci-theme-outline` | ChatGPT 设置页风格极简 ucode 主题（胶囊控件、细线卡片、无刷新切页） | [tickcount/luci-theme-outline](https://github.com/tickcount/luci-theme-outline) |
 | `luci-theme-vantage` / `luci-app-vantage`（含附属模块与中文包） | 现代高密度仪表盘 ucode 主题及配套概览插件 | [anothaDev/luci-theme-vantage](https://github.com/anothaDev/luci-theme-vantage) |
 | `luci-theme-proton2025` | 现代深/浅双色 ucode 主题，自带多文件 `.apk` 批量上传安装增强 | [ChesterGoodiny/luci-theme-proton2025](https://github.com/ChesterGoodiny/luci-theme-proton2025) |
+| `luci-theme-material3` | Google Material Design 3 现代 ucode 主题（复用 LuCI 原生完整中文） | [michioxd/luci-theme-material3](https://github.com/michioxd/luci-theme-material3) |
+| `luci-theme-fluent` / `luci-i18n-fluent-zh-cn` | 微软 Fluent 2 (Windows 11 风格) 现代 ucode 主题与配置面板 | [LazuliKao/luci-theme-fluent](https://github.com/LazuliKao/luci-theme-fluent) |
+| `luci-theme-uniwrt` / `luci-i18n-uniwrt-zh-cn` | 仿 Ubiquiti UniFi OS 企业级风格 ucode 主题与网络拓扑页 | [ox1d3x3/uniwrt-luci](https://github.com/ox1d3x3/uniwrt-luci) |
+| `luci-theme-graphite` / `luci-i18n-graphite-zh-cn` | 极致克制的工业灰层级设计 ucode 主题（内置 6 套深浅调色盘） | [Zakkaus/luci-theme-graphite](https://github.com/Zakkaus/luci-theme-graphite) |
+| `luci-theme-aether` / `luci-i18n-aether-zh-cn` | 深/浅双色动态侧边栏 ucode 主题与实时状态图表 | [mindwolf80/luci-theme-aether](https://github.com/mindwolf80/luci-theme-aether) |
 
 ### 三、社区现代纯 JS 套件（OpenWrt 25.12 SDK 构建）
 
