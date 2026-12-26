@@ -82,6 +82,41 @@ rm -rf "$CUSTOM_DIR/_lucky"
 # 5) rabbitrogi/luci-app-zerotier (24.10/25.12 纯 JS ZeroTier)
 git clone --depth=1 https://github.com/rabbitrogi/luci-app-zerotier.git "$CUSTOM_DIR/luci-app-zerotier"
 
+# 6) Tokisaki-Galaxy/luci-app-tailscale-community -> luci-app-tailscale2 (去 -community 并以 2 后缀避让官方滞后 CalVer 版)
+TS_VER="$(curl -fsSL https://api.github.com/repos/Tokisaki-Galaxy/luci-app-tailscale-community/releases/latest | python3 -c 'import sys,json; print(json.load(sys.stdin)["tag_name"].lstrip("v"))' || echo "4.6.0")"
+echo "  luci-app-tailscale2 upstream version: $TS_VER"
+git clone --depth=1 https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community.git "$CUSTOM_DIR/_tailscale2"
+mv "$CUSTOM_DIR/_tailscale2/luci-app-tailscale-community" "$CUSTOM_DIR/luci-app-tailscale2"
+rm -rf "$CUSTOM_DIR/_tailscale2"
+sed -i "s|^include \$(TOPDIR)/rules.mk|include \$(TOPDIR)/rules.mk\nPKG_NAME:=luci-app-tailscale2\nPKG_VERSION:=${TS_VER}\nPKG_RELEASE:=1|" "$CUSTOM_DIR/luci-app-tailscale2/Makefile"
+mv "$CUSTOM_DIR/luci-app-tailscale2/root/usr/share/luci/menu.d/luci-app-tailscale-community.json" \
+   "$CUSTOM_DIR/luci-app-tailscale2/root/usr/share/luci/menu.d/luci-app-tailscale2.json"
+mv "$CUSTOM_DIR/luci-app-tailscale2/root/usr/share/rpcd/acl.d/luci-app-tailscale-community.json" \
+   "$CUSTOM_DIR/luci-app-tailscale2/root/usr/share/rpcd/acl.d/luci-app-tailscale2.json"
+sed -i 's/"luci-app-tailscale-community"/"luci-app-tailscale2"/g' \
+   "$CUSTOM_DIR/luci-app-tailscale2/root/usr/share/rpcd/acl.d/luci-app-tailscale2.json"
+for pof in "$CUSTOM_DIR"/luci-app-tailscale2/po/*/community.po; do
+  [ -f "$pof" ] && mv "$pof" "$(dirname "$pof")/tailscale2.po"
+done
+[ -f "$CUSTOM_DIR/luci-app-tailscale2/po/templates/community.pot" ] && \
+  mv "$CUSTOM_DIR/luci-app-tailscale2/po/templates/community.pot" "$CUSTOM_DIR/luci-app-tailscale2/po/templates/tailscale2.pot"
+
+# 7) pymumu/luci-app-smartdns -> luci-app-smartdns2 (纯 JS 48.5，以 2 后缀避让官方滞后的 1.2023.42)
+git clone --depth=1 https://github.com/pymumu/luci-app-smartdns.git "$CUSTOM_DIR/luci-app-smartdns2"
+sed -i 's|^PKG_NAME:=luci-app-smartdns$|PKG_NAME:=luci-app-smartdns2|' "$CUSTOM_DIR/luci-app-smartdns2/Makefile"
+mv "$CUSTOM_DIR/luci-app-smartdns2/root/usr/share/luci/menu.d/luci-app-smartdns.json" \
+   "$CUSTOM_DIR/luci-app-smartdns2/root/usr/share/luci/menu.d/luci-app-smartdns2.json"
+mv "$CUSTOM_DIR/luci-app-smartdns2/root/usr/share/rpcd/acl.d/luci-app-smartdns.json" \
+   "$CUSTOM_DIR/luci-app-smartdns2/root/usr/share/rpcd/acl.d/luci-app-smartdns2.json"
+sed -i 's/"luci-app-smartdns"/"luci-app-smartdns2"/g' \
+   "$CUSTOM_DIR/luci-app-smartdns2/root/usr/share/luci/menu.d/luci-app-smartdns2.json" \
+   "$CUSTOM_DIR/luci-app-smartdns2/root/usr/share/rpcd/acl.d/luci-app-smartdns2.json"
+for pof in "$CUSTOM_DIR"/luci-app-smartdns2/po/*/smartdns.po; do
+  [ -f "$pof" ] && mv "$pof" "$(dirname "$pof")/smartdns2.po"
+done
+[ -f "$CUSTOM_DIR/luci-app-smartdns2/po/templates/smartdns.pot" ] && \
+  mv "$CUSTOM_DIR/luci-app-smartdns2/po/templates/smartdns.pot" "$CUSTOM_DIR/luci-app-smartdns2/po/templates/smartdns2.pot"
+
 echo "==> 2. 仅初始化 base 与必要的 luci 基础包（避免拉入官方 packages 核心重编）"
 cd "$SDK_DIR"
 ./scripts/feeds update base luci
@@ -133,6 +168,10 @@ CONFIG_PACKAGE_luci-app-lucky=m
 CONFIG_PACKAGE_luci-i18n-lucky-zh-cn=m
 CONFIG_PACKAGE_luci-app-zerotier=m
 CONFIG_PACKAGE_luci-i18n-zerotier-zh-cn=m
+CONFIG_PACKAGE_luci-app-tailscale2=m
+CONFIG_PACKAGE_luci-i18n-tailscale2-zh-cn=m
+CONFIG_PACKAGE_luci-app-smartdns2=m
+CONFIG_PACKAGE_luci-i18n-smartdns2-zh-cn=m
 EOF
 make defconfig
 
@@ -161,6 +200,8 @@ BUILD_TARGETS=(
   "package/custom-feed/lucky"
   "package/custom-feed/luci-app-lucky"
   "package/custom-feed/luci-app-zerotier"
+  "package/custom-feed/luci-app-tailscale2"
+  "package/custom-feed/luci-app-smartdns2"
 )
 
 echo "==> 3. 逐个编译自定义 APK 包"
@@ -207,6 +248,10 @@ COLLECT_PATTERNS=(
   "luci-i18n-lucky-"
   "luci-app-zerotier"
   "luci-i18n-zerotier-"
+  "luci-app-tailscale2"
+  "luci-i18n-tailscale2-"
+  "luci-app-smartdns2"
+  "luci-i18n-smartdns2-"
 )
 
 FOUND=0

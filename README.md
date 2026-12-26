@@ -5,7 +5,7 @@
 ## 设计原则
 
 - **现代纯 JS 优先**：拒绝闭源商业组件，自研维护与新收录项目均坚持纯 JS + ucode/Shell（零额外 Go/Lua 重型运行时）。
-- **零重名冲突（`2` 后缀避让）**：凡与 OpenWrt 25.12 官方源重名的增强包（参考 `sbwml/luci-app-openlist2`），均采用 `2` 后缀命名（`luci-app-adguardhome2`、`luci-app-cloudflared2`、`openlist2`）并配独立配置与协调服务（零文件冲突），同时剔除官方源已自带的 `v2ray-geoip` / `v2ray-geosite`。无需 `@tag`，在 LuCI「系统 → 软件包」和 `apk add` 中可直接搜索、安装与一键升级，永不被官方 `26.xxx` 版本号覆盖。
+- **零重名冲突（`2` 后缀避让）**：凡与 OpenWrt 25.12 官方源重名的增强或上游追新包（参考 `sbwml/luci-app-openlist2`），均采用 `2` 后缀命名（`luci-app-adguardhome2`、`luci-app-cloudflared2`、`luci-app-tailscale2`、`luci-app-smartdns2`、`openlist2`），并剔除官方源已自带的 `v2ray-geoip` / `v2ray-geosite`。无需 `@tag`，在 LuCI「系统 → 软件包」和 `apk add` 中可直接搜索、安装与一键升级，永不被官方滞后版本或 `26.xxx` CalVer 版本号覆盖。
 - **统一原生 UI 风格 + 全量 CLI 覆盖**：自维护的 4 个 LuCI 均采用统一的 OpenWrt 原生顶置状态卡片、主题自适应 CSS 变量与多标签页排版，不覆盖官方 `/etc/init.d/*` 和 `/etc/config/*`，并尽可能暴露核心程序全部 CLI 参数、Go 运行时调优与附加自定义参数 (`extra_args`)。
 - **统一公钥严格验签**：所有 `.apk` 与 `packages.adb` 均经过 CI 端到端公钥验签门禁，路由器端无需 `--allow-untrusted`。
 
@@ -61,6 +61,8 @@
 | `vlmcsd` / `luci-app-vlmcsd` / `luci-i18n-vlmcsd-zh-cn` | 局域网 KMS 激活服务端及纯 JS 管理界面 | [sbwml/openwrt_pkgs (`vlmcsd`, `luci-app-vlmcsd`)](https://github.com/sbwml/openwrt_pkgs)（核心：[Wind4/vlmcsd](https://github.com/Wind4/vlmcsd)） |
 | `speedtest-cli` / `luci-app-netspeedtest` / `luci-i18n-netspeedtest-zh-cn` | 网页内网 (`iperf3`) / 外网 (Ookla Speedtest) 测速套件 | [sbwml/openwrt_pkgs (`speedtest-cli`, `luci-app-netspeedtest`)](https://github.com/sbwml/openwrt_pkgs) |
 | `lucky` / `luci-app-lucky` / `luci-i18n-lucky-zh-cn` | Lucky v3 全能网络工具（DDNS / 反代 / ACME 证书 / 转发 / STUN / WOL） | [gdy666/luci-app-lucky](https://github.com/gdy666/luci-app-lucky)（核心：[gdy666/lucky](https://github.com/gdy666/lucky)） |
+| `luci-app-tailscale2` / `luci-i18n-tailscale2-zh-cn` | 上游最新 `v4.x` 纯 JS + ucode Tailscale 管理面板（含 `tailscale-settings` 开机重放、`dns_mode`、Exit Node 防火墙修复，搭配官方 `tailscale` 核心，以 `2` 后缀避让官方滞后快照） | [Tokisaki-Galaxy/luci-app-tailscale-community](https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community) |
+| `luci-app-smartdns2` / `luci-i18n-smartdns2-zh-cn` | 上游最新 `48.5` 纯 JS SmartDNS 管理面板（完整对齐官方 `smartdns 48.5` 核心，以 `2` 后缀避让官方停留在 `1.2023.42` 的旧界面） | [pymumu/luci-app-smartdns](https://github.com/pymumu/luci-app-smartdns) |
 | `luci-app-zerotier` / `luci-i18n-zerotier-zh-cn` | 适配 24.10 / 25.12 的纯 JS ZeroTier 界面（搭配官方 `zerotier` 核心） | [rabbitrogi/luci-app-zerotier](https://github.com/rabbitrogi/luci-app-zerotier) |
 
 ---
@@ -98,6 +100,8 @@ apk add luci-app-adguardhome2 luci-i18n-adguardhome2-zh-cn
 apk add luci-app-cloudflared2 luci-i18n-cloudflared2-zh-cn
 apk add luci-app-syncthing luci-i18n-syncthing-zh-cn
 apk add luci-app-rclone luci-i18n-rclone-zh-cn
+apk add luci-app-tailscale2 luci-i18n-tailscale2-zh-cn
+apk add luci-app-smartdns2 luci-i18n-smartdns2-zh-cn
 apk add bandix luci-app-bandix luci-i18n-bandix-zh-cn
 apk add bandix-plus luci-app-bandix-plus luci-i18n-bandix-plus-zh-cn
 apk add openlist2 luci-app-openlist2 luci-i18n-openlist2-zh-cn
